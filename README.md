@@ -2,7 +2,7 @@
 
 <https://blog.aconcavy.dev>
 
-MarkdownからHTMLを生成する静的サイトジェネレーターです。実行時には.NET標準ライブラリやASP.NET CoreなどのMicrosoft公式ライブラリを利用し、ユニットテストにはNUnitを使用します。生成したサイトはGitHub Pagesで公開します。
+MarkdownからHTMLを生成する静的サイトジェネレーターです。`Blog.Markdown`がMarkdownを要素ツリーとして解析し、`Blog.Generator`がその要素ツリーからHTMLを生成します。生成したサイトはGitHub Pagesで公開します。
 
 ## 環境
 
@@ -11,11 +11,15 @@ MarkdownからHTMLを生成する静的サイトジェネレーターです。�
 ## プロジェクト構成
 
 - `src/Blog`: サイト本体、テーマ、ビルド／プレビューCLI
-- `src/Blog.Markdown`: 自作MarkdownパーサーとHTMLレンダラー
-- `src/Blog.Generator`: コンテンツ読み込み、ページ・フィード・サイトマップ生成、プレビューサーバー
+- `src/Blog.Markdown`: Markdownを要素ツリーに変換するパーサー
+- `src/Blog.Generator`: Markdown要素のHTMLレンダリング、コンテンツ読み込み、ページ・フィード・サイトマップ生成、プレビューサーバー
 - `tests/Blog.Markdown.Tests`、`tests/Blog.Generator.Tests`: NUnitによるユニットテスト
 
-3つのプロジェクトは独立しており、ジェネレーターはMarkdownパーサーに依存しません。サイト本体がそれぞれを組み合わせます。
+3つのプロジェクトは責務を分離しています。`Blog.Generator`は`Blog.Markdown`を参照して要素ツリーをHTML化し、`Blog`が設定・テンプレートとともに両者を組み合わせます。
+
+## Markdown
+
+パーサーは外部Markdownライブラリを使わず、GFMの構文を解析します。公開APIの`Markdown.Parse`／`MarkdownParser.Parse`は`MarkdownDocument`と`MarkdownElement`のツリーを返し、HTML文字列は返しません。構文、AST、オプション、利用例は[`src/Blog.Markdown/README.md`](src/Blog.Markdown/README.md)を参照してください。HTMLのエスケープ、URL解決、GFMのdisallowed raw HTML tag filterは`Blog.Generator`の`MarkdownHtmlRenderer`が担当します。
 
 ## 設定とテンプレート
 
@@ -33,7 +37,7 @@ dotnet test Blog.sln
 dotnet run --project src/Blog/Blog.csproj -- build
 ```
 
-テストは`dotnet test Blog.sln`で実行します。
+テストは`dotnet test Blog.sln`で実行します。Markdown構文とGFM拡張の単体テストに加え、`Blog.Generator.Tests`に代表的なGFM HTML出力例を含めています。
 
 既定設定ファイルは`src/Blog/settings.yml`で、生成先は`src/Blog/output`です。設定内のパスは設定ファイルからの相対パスです。CLIの`--output`で出力先を変える場合、そのパスはプロジェクトルートから解決されます。独自の設定ファイルは`--settings`で選べます。
 

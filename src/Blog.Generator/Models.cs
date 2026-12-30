@@ -1,10 +1,5 @@
 ﻿namespace Blog.Generator;
 
-public interface IContentConverter
-{
-    string Convert(string markdown);
-}
-
 public sealed record SitePost(
     string Title,
     string Slug,

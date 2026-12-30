@@ -4,4 +4,8 @@
         <TargetFramework>$(TargetFramework)</TargetFramework>
     </PropertyGroup>
 
+    <ItemGroup>
+        <EmbeddedResource Include="Parsing/Inlines/entities.json" LogicalName="Blog.Markdown.entities.json"/>
+    </ItemGroup>
+
 </Project>

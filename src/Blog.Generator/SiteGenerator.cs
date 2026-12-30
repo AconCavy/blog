@@ -1,18 +1,15 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text;
 using System.Xml.Linq;
+using Blog.Markdown;
 
 namespace Blog.Generator;
 
 public sealed class SiteGenerator
 {
-    public async Task GenerateAsync(
-        SiteSettings settings,
-        IContentConverter converter,
-        CancellationToken cancellationToken = default)
+    public async Task GenerateAsync(SiteSettings settings, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(settings);
-        ArgumentNullException.ThrowIfNull(converter);
         if (settings.IndexPageSize < 1) throw new ArgumentOutOfRangeException(nameof(settings.IndexPageSize));
         if (settings.TagPageSize < 1) throw new ArgumentOutOfRangeException(nameof(settings.TagPageSize));
         if (!Directory.Exists(settings.InputPath))
@@ -22,22 +19,13 @@ public sealed class SiteGenerator
         var outputDirectory = Path.GetFullPath(settings.OutputPath);
         var themeDirectory = Path.GetFullPath(settings.ThemeDirectory);
         if (IsSameOrChild(outputDirectory, inputDirectory) || IsSameOrChild(outputDirectory, themeDirectory))
-            throw new InvalidOperationException("The output directory must not be the input or theme directory, or one of their children.");
+            throw new InvalidOperationException(
+                "The output directory must not be the input or theme directory, or one of their children.");
 
         var templateEngine = new TemplateEngine(Path.Combine(settings.ThemeDirectory, "templates"));
         var culture = GetDisplayCulture(settings.DateTimeDisplayCulture);
         var posts = ContentLoader.LoadPosts(inputDirectory)
-            .Select(item => new SitePost(
-                item.Title,
-                item.Slug,
-                item.SourcePath,
-                $"/posts/{item.Slug}/",
-                item.Published,
-                item.Updated,
-                item.Tags,
-                converter.Convert(item.Markdown),
-                converter.Convert(item.ExcerptMarkdown),
-                string.IsNullOrWhiteSpace(item.Lead) ? string.Empty : converter.Convert(item.Lead)))
+            .Select(item => CreateSitePost(item))
             .OrderByDescending(post => post.Published)
             .ThenBy(post => post.Title, StringComparer.OrdinalIgnoreCase)
             .ToArray();
@@ -47,7 +35,8 @@ public sealed class SiteGenerator
         if (Directory.Exists(outputDirectory)) Directory.Delete(outputDirectory, recursive: true);
         Directory.CreateDirectory(outputDirectory);
         await CopyTemplateDirectoryAsync(settings.ThemeInputPath, outputDirectory, cancellationToken);
-        await CopyTemplateDirectoryAsync(Path.Combine(inputDirectory, "posts", "assets"), Path.Combine(outputDirectory, "assets"), cancellationToken);
+        await CopyTemplateDirectoryAsync(Path.Combine(inputDirectory, "posts", "assets"),
+            Path.Combine(outputDirectory, "assets"), cancellationToken);
 
         foreach (var post in posts)
         {
@@ -62,7 +51,8 @@ public sealed class SiteGenerator
         var indexPages = Math.Max(1, (int)Math.Ceiling(posts.Length / (double)settings.IndexPageSize));
         for (var pageNumber = 1; pageNumber <= indexPages; pageNumber++)
         {
-            var pagePosts = posts.Skip((pageNumber - 1) * settings.IndexPageSize).Take(settings.IndexPageSize).ToArray();
+            var pagePosts = posts.Skip((pageNumber - 1) * settings.IndexPageSize).Take(settings.IndexPageSize)
+                .ToArray();
             var route = pageNumber == 1 ? "/" : $"/page/{pageNumber}/";
             var title = pageNumber == 1 ? "Home" : $"Home - {pageNumber}";
             var pagination = CreatePagination("/", pageNumber, indexPages);
@@ -72,7 +62,8 @@ public sealed class SiteGenerator
                 ["tags"] = tags.Select(ToTagModel).ToArray(),
                 ["pagination"] = pagination
             };
-            var content = RenderTemplatePage(templateEngine, settings, "index", title, route, model, pageNumber, indexPages);
+            var content = RenderTemplatePage(templateEngine, settings, "index", title, route, model, pageNumber,
+                indexPages);
             await WriteTemplateRouteAsync(outputDirectory, route, content, cancellationToken);
             if (pageNumber > 1)
                 await WriteTemplateTextAsync(outputDirectory, $"page/{pageNumber}.html", content, cancellationToken);
@@ -87,7 +78,12 @@ public sealed class SiteGenerator
                 ["posts"] = group.Select(post => ToPostModel(post, settings, culture)).ToArray()
             }).ToArray();
         var postsContent = RenderTemplatePage(templateEngine, settings, "posts", "Posts", "/posts/",
-            new Dictionary<string, object?> { ["years"] = yearGroups, ["posts"] = posts.Select(post => ToPostModel(post, settings, culture)).ToArray(), ["tags"] = tags.Select(ToTagModel).ToArray() });
+            new Dictionary<string, object?>
+            {
+                ["years"] = yearGroups,
+                ["posts"] = posts.Select(post => ToPostModel(post, settings, culture)).ToArray(),
+                ["tags"] = tags.Select(ToTagModel).ToArray()
+            });
         await WriteTemplateRouteAsync(outputDirectory, "/posts/", postsContent, cancellationToken);
         await WriteTemplateTextAsync(outputDirectory, "posts.html", postsContent, cancellationToken);
         siteRoutes.Add(("/posts/", null));
@@ -100,11 +96,13 @@ public sealed class SiteGenerator
 
         foreach (var tag in tags)
         {
-            var taggedPosts = posts.Where(post => post.Tags.Contains(tag.Name, StringComparer.OrdinalIgnoreCase)).ToArray();
+            var taggedPosts = posts.Where(post => post.Tags.Contains(tag.Name, StringComparer.OrdinalIgnoreCase))
+                .ToArray();
             var tagPages = Math.Max(1, (int)Math.Ceiling(taggedPosts.Length / (double)settings.TagPageSize));
             for (var pageNumber = 1; pageNumber <= tagPages; pageNumber++)
             {
-                var pagePosts = taggedPosts.Skip((pageNumber - 1) * settings.TagPageSize).Take(settings.TagPageSize).ToArray();
+                var pagePosts = taggedPosts.Skip((pageNumber - 1) * settings.TagPageSize).Take(settings.TagPageSize)
+                    .ToArray();
                 var route = pageNumber == 1 ? $"/tags/{tag.Slug}/" : $"/tags/{tag.Slug}/{pageNumber}/";
                 var title = pageNumber == 1 ? tag.Name : $"{tag.Name} - {pageNumber}";
                 var model = new Dictionary<string, object?>
@@ -114,7 +112,8 @@ public sealed class SiteGenerator
                     ["tags"] = tags.Select(ToTagModel).ToArray(),
                     ["pagination"] = CreatePagination($"/tags/{tag.Slug}/", pageNumber, tagPages)
                 };
-                var content = RenderTemplatePage(templateEngine, settings, "tag", title, route, model, pageNumber, tagPages);
+                var content = RenderTemplatePage(templateEngine, settings, "tag", title, route, model, pageNumber,
+                    tagPages);
                 await WriteTemplateRouteAsync(outputDirectory, route, content, cancellationToken);
                 var alias = pageNumber == 1 ? $"tags/{tag.Slug}.html" : $"tags/{tag.Slug}/{pageNumber}.html";
                 await WriteTemplateTextAsync(outputDirectory, alias, content, cancellationToken);
@@ -126,17 +125,50 @@ public sealed class SiteGenerator
         await WriteTemplateSitemapAsync(outputDirectory, settings, siteRoutes, posts, cancellationToken);
     }
 
+    private static SitePost CreateSitePost(LoadedContent item)
+    {
+        var renderer = new MarkdownHtmlRenderer();
+        var renderOptions = new MarkdownHtmlRendererOptions(UrlResolver: ResolveAssetUrl);
+        var document = MarkdownParser.Parse(item.Markdown);
+        var excerpt = document.Blocks.FirstOrDefault(block => block.Type == MarkdownElementType.Paragraph);
+        var excerptHtml = excerpt is null
+            ? renderer.Render(document, renderOptions)
+            : renderer.Render(new MarkdownDocument([excerpt]), renderOptions);
+        return new SitePost(
+            item.Title,
+            item.Slug,
+            item.SourcePath,
+            $"/posts/{item.Slug}/",
+            item.Published,
+            item.Updated,
+            item.Tags,
+            renderer.Render(document, renderOptions),
+            excerptHtml,
+            string.IsNullOrWhiteSpace(item.Lead)
+                ? string.Empty
+                : renderer.Render(MarkdownParser.Parse(item.Lead), renderOptions));
+    }
+
+    private static string ResolveAssetUrl(string url)
+    {
+        if (url.StartsWith("./assets/", StringComparison.OrdinalIgnoreCase)) return "/assets/" + url[9..];
+        if (url.StartsWith("assets/", StringComparison.OrdinalIgnoreCase)) return "/assets/" + url[7..];
+        return url;
+    }
+
     private static IReadOnlyList<SiteTag> BuildTemplateTags(IEnumerable<SitePost> posts) => posts
         .SelectMany(post => post.Tags)
         .GroupBy(tag => tag.Trim(), StringComparer.OrdinalIgnoreCase)
         .Where(group => group.Key.Length > 0)
-        .Select(group => new SiteTag(group.First(), Slug.Create(group.First()), group.Count(), $"/tags/{Slug.Create(group.First())}/"))
+        .Select(group => new SiteTag(group.First(), Slug.Create(group.First()), group.Count(),
+            $"/tags/{Slug.Create(group.First())}/"))
         .Where(tag => tag.Slug.Length > 0)
         .OrderByDescending(tag => tag.Count)
         .ThenBy(tag => tag.Name, StringComparer.OrdinalIgnoreCase)
         .ToArray();
 
-    private static IReadOnlyDictionary<string, object?> ToPostModel(SitePost post, SiteSettings settings, CultureInfo culture) =>
+    private static IReadOnlyDictionary<string, object?> ToPostModel(SitePost post, SiteSettings settings,
+        CultureInfo culture) =>
         new Dictionary<string, object?>
         {
             ["title"] = post.Title,
@@ -167,9 +199,12 @@ public sealed class SiteGenerator
         ["route"] = tag.Route
     };
 
-    private static IReadOnlyDictionary<string, object?> CreatePagination(string rootRoute, int pageNumber, int totalPages)
+    private static IReadOnlyDictionary<string, object?> CreatePagination(string rootRoute, int pageNumber,
+        int totalPages)
     {
-        string RouteFor(int number) => number == 1 ? rootRoute : rootRoute == "/" ? $"/page/{number}/" : $"{rootRoute.TrimEnd('/')}/{number}/";
+        string RouteFor(int number) => number == 1 ? rootRoute :
+            rootRoute == "/" ? $"/page/{number}/" : $"{rootRoute.TrimEnd('/')}/{number}/";
+
         return new Dictionary<string, object?>
         {
             ["pageNumber"] = pageNumber,
@@ -220,8 +255,10 @@ public sealed class SiteGenerator
 
     private static bool IsSameOrChild(string path, string parent)
     {
-        var normalizedParent = Path.GetFullPath(parent).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-        return string.Equals(path.TrimEnd(Path.DirectorySeparatorChar), parent.TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase) ||
+        var normalizedParent =
+            Path.GetFullPath(parent).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        return string.Equals(path.TrimEnd(Path.DirectorySeparatorChar), parent.TrimEnd(Path.DirectorySeparatorChar),
+                   StringComparison.OrdinalIgnoreCase) ||
                path.StartsWith(normalizedParent, StringComparison.OrdinalIgnoreCase);
     }
 
@@ -243,15 +280,18 @@ public sealed class SiteGenerator
                     feedPosts.Select(post => new XElement("item",
                         new XElement("title", post.Title),
                         new XElement("link", new Uri(siteUri, post.Route.TrimStart('/'))),
-                        new XElement("guid", new XAttribute("isPermaLink", "true"), new Uri(siteUri, post.Route.TrimStart('/'))),
+                        new XElement("guid", new XAttribute("isPermaLink", "true"),
+                            new Uri(siteUri, post.Route.TrimStart('/'))),
                         new XElement("pubDate", post.Published.ToString("r", CultureInfo.InvariantCulture)),
                         new XElement("description", post.ExcerptHtml)))));
-            await WriteTemplateTextAsync(outputDirectory, "feed.rss", new XDocument(new XDeclaration("1.0", "utf-8", null), rss).ToString(), cancellationToken);
+            await WriteTemplateTextAsync(outputDirectory, "feed.rss",
+                new XDocument(new XDeclaration("1.0", "utf-8", null), rss).ToString(), cancellationToken);
         }
 
         if (!settings.FeedAtom) return;
         XNamespace atom = "http://www.w3.org/2005/Atom";
-        var updated = feedPosts.Select(post => post.Updated ?? post.Published).DefaultIfEmpty(DateTimeOffset.UtcNow).Max();
+        var updated = feedPosts.Select(post => post.Updated ?? post.Published).DefaultIfEmpty(DateTimeOffset.UtcNow)
+            .Max();
         var feed = new XElement(atom + "feed",
             new XElement(atom + "title", settings.SiteTitle),
             new XElement(atom + "id", siteUri),
@@ -262,9 +302,11 @@ public sealed class SiteGenerator
                 new XElement(atom + "id", new Uri(siteUri, post.Route.TrimStart('/'))),
                 new XElement(atom + "link", new XAttribute("href", new Uri(siteUri, post.Route.TrimStart('/')))),
                 new XElement(atom + "published", post.Published.ToString("O", CultureInfo.InvariantCulture)),
-                new XElement(atom + "updated", (post.Updated ?? post.Published).ToString("O", CultureInfo.InvariantCulture)),
+                new XElement(atom + "updated",
+                    (post.Updated ?? post.Published).ToString("O", CultureInfo.InvariantCulture)),
                 new XElement(atom + "summary", new XAttribute("type", "html"), post.ExcerptHtml))));
-        await WriteTemplateTextAsync(outputDirectory, "feed.atom", new XDocument(new XDeclaration("1.0", "utf-8", null), feed).ToString(), cancellationToken);
+        await WriteTemplateTextAsync(outputDirectory, "feed.atom",
+            new XDocument(new XDeclaration("1.0", "utf-8", null), feed).ToString(), cancellationToken);
     }
 
     private static async Task WriteTemplateSitemapAsync(
@@ -277,30 +319,37 @@ public sealed class SiteGenerator
         XNamespace sitemap = "http://www.sitemaps.org/schemas/sitemap/0.9";
         var siteUri = new Uri(settings.BaseUrl.TrimEnd('/') + "/");
         var urls = routes.Select(route => (route.Route, route.Updated))
-            .Concat(posts.Select(post => (Route: post.Route, Updated: (DateTimeOffset?)(post.Updated ?? post.Published))))
+            .Concat(
+                posts.Select(post => (Route: post.Route, Updated: (DateTimeOffset?)(post.Updated ?? post.Published))))
             .DistinctBy(item => item.Route)
             .Select(item => new XElement(sitemap + "url",
                 new XElement(sitemap + "loc", new Uri(siteUri, item.Route.TrimStart('/')).ToString()),
-                item.Updated is { } updated ? new XElement(sitemap + "lastmod", updated.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)) : null));
+                item.Updated is { } updated
+                    ? new XElement(sitemap + "lastmod", updated.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))
+                    : null));
         var document = new XDocument(new XDeclaration("1.0", "utf-8", null), new XElement(sitemap + "urlset", urls));
         await WriteTemplateTextAsync(outputDirectory, "sitemap.xml", document.ToString(), cancellationToken);
     }
 
-    private static async Task WriteTemplateRouteAsync(string outputDirectory, string route, string content, CancellationToken cancellationToken)
+    private static async Task WriteTemplateRouteAsync(string outputDirectory, string route, string content,
+        CancellationToken cancellationToken)
     {
         var relativePath = route.Trim('/').Replace('/', Path.DirectorySeparatorChar);
         var filePath = relativePath.Length == 0 ? "index.html" : Path.Combine(relativePath, "index.html");
         await WriteTemplateTextAsync(outputDirectory, filePath, content, cancellationToken);
     }
 
-    private static async Task WriteTemplateTextAsync(string outputDirectory, string relativePath, string content, CancellationToken cancellationToken)
+    private static async Task WriteTemplateTextAsync(string outputDirectory, string relativePath, string content,
+        CancellationToken cancellationToken)
     {
         var destination = Path.Combine(outputDirectory, relativePath.Replace('/', Path.DirectorySeparatorChar));
         Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-        await File.WriteAllTextAsync(destination, content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false), cancellationToken);
+        await File.WriteAllTextAsync(destination, content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
+            cancellationToken);
     }
 
-    private static async Task CopyTemplateDirectoryAsync(string sourceDirectory, string destinationDirectory, CancellationToken cancellationToken)
+    private static async Task CopyTemplateDirectoryAsync(string sourceDirectory, string destinationDirectory,
+        CancellationToken cancellationToken)
     {
         if (!Directory.Exists(sourceDirectory)) return;
         var sourceRoot = Path.GetFullPath(sourceDirectory);

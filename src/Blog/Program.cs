@@ -1,5 +1,4 @@
-﻿using System.Text.RegularExpressions;
-using Blog.Generator;
+﻿using Blog.Generator;
 
 namespace Blog;
 
@@ -16,12 +15,13 @@ public static class Program
 
             if (command is not ("build" or "preview"))
             {
-                Console.Error.WriteLine("Usage: Blog [build|preview] [--settings <file>] [--output <directory>] [--port <port>]");
+                Console.Error.WriteLine(
+                    "Usage: Blog [build|preview] [--settings <file>] [--output <directory>] [--port <port>]");
                 return 1;
             }
 
             var settings = SiteSettings.Load(options.SettingsPath).WithOverrides(options.OutputPath, options.Port);
-            await new SiteGenerator().GenerateAsync(settings, new MarkdownContentConverter());
+            await new SiteGenerator().GenerateAsync(settings);
             Console.WriteLine($"Generated site at {settings.OutputPath}");
             if (command != "preview") return 0;
 
@@ -39,6 +39,7 @@ public static class Program
             {
                 return 0;
             }
+
             return 0;
         }
         catch (Exception exception)
@@ -62,11 +63,13 @@ public static class Program
                     settingsPath = Path.GetFullPath(args[++index], rootDirectory);
                     break;
                 case "--output":
-                    if (index + 1 >= args.Count) throw new ArgumentException("The --output option requires a directory.");
+                    if (index + 1 >= args.Count)
+                        throw new ArgumentException("The --output option requires a directory.");
                     outputDirectory = Path.GetFullPath(args[++index], rootDirectory);
                     break;
                 case "--port":
-                    if (index + 1 >= args.Count || !int.TryParse(args[++index], out var parsedPort) || parsedPort is <= 0 or > 65535)
+                    if (index + 1 >= args.Count || !int.TryParse(args[++index], out var parsedPort) ||
+                        parsedPort is <= 0 or > 65535)
                         throw new ArgumentException("The --port option requires a port between 1 and 65535.");
                     port = parsedPort;
                     break;
@@ -89,19 +92,9 @@ public static class Program
                 current = current.Parent;
             }
         }
+
         throw new DirectoryNotFoundException("Could not find Blog.sln from the current directory.");
     }
 
     private sealed record CommandOptions(string SettingsPath, string? OutputPath, int? Port);
-}
-
-internal sealed class MarkdownContentConverter : IContentConverter
-{
-    private static readonly Regex RelativeAssetsPattern = new(@"\]\((?:\./)?assets/", RegexOptions.Compiled | RegexOptions.IgnoreCase);
-
-    public string Convert(string markdown)
-    {
-        var normalized = RelativeAssetsPattern.Replace(markdown, "](/assets/");
-        return global::Blog.Markdown.Markdown.ToHtml(normalized);
-    }
 }

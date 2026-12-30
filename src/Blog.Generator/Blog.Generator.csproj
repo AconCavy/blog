@@ -4,4 +4,8 @@
         <TargetFramework>$(TargetFramework)</TargetFramework>
     </PropertyGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\Blog.Markdown\Blog.Markdown.csproj"/>
+    </ItemGroup>
+
 </Project>
