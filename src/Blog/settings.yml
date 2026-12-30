@@ -1,13 +1,8 @@
-InputPaths: ../../input
+InputPath: ../../input
+OutputPath: output
+ThemePath: theme
 Host: blog.aconcavy.dev
 LinksUseHttps: true
-LinkLowercase: true
-UseCache: false
-DateTimeInputCulture: ja-JP
-DateTimeDisplayCulture: ja-JP
-MirrorResources: true
-
-GitHubOwner: AconCavy
-GitHubName: blog
-GitHubToken: => Config.FromSetting<string>("GITHUB_TOKEN")
-GitHubBranch: gh-pages
+SiteTitle: acon.log
+Description: acon.log
+Copyright: acon.log

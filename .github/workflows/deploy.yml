@@ -8,9 +8,15 @@ on:
     paths:
       - 'input/**'
       - 'src/**'
+      - 'tests/**'
+      - 'Blog.sln'
+      - 'Directory.Build.props'
+      - '.github/workflows/deploy.yml'
 
 jobs:
   build:
+    permissions:
+      contents: write
 
     runs-on: ubuntu-latest
 
@@ -19,8 +25,13 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.x
+        dotnet-version: 11.0.x
+    - name: Test
+      run: dotnet test Blog.sln
+    - name: Generate site
+      run: dotnet run --project ./src/Blog/Blog.csproj -- build
     - name: Deploy
-      run: dotnet run --project ./src/Blog -- deploy
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./src/Blog/output

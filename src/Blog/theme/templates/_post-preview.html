@@ -1,0 +1,9 @@
+<article class="post-card">
+<h2><a href="{{route}}">{{title}}</a></h2>
+<p class="post-meta"><time datetime="{{published}}">{{publishedDisplay}}</time></p>
+<div class="post-excerpt">
+{{#leadHtml}}{{{leadHtml}}}{{/leadHtml}}
+{{^leadHtml}}{{{excerptHtml}}}{{/leadHtml}}
+</div>
+{{#hasTags}}<ul class="tag-list">{{#tags}}<li><a href="{{route}}">{{name}}</a></li>{{/tags}}</ul>{{/hasTags}}
+</article>

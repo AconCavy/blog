@@ -2,13 +2,13 @@
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
-        <TargetFramework>net8.0</TargetFramework>
-        <Nullable>enable</Nullable>
-        <ImplicitUsings>enable</ImplicitUsings>
+        <TargetFramework>$(TargetFramework)</TargetFramework>
+        <DefaultItemExcludes>$(DefaultItemExcludes);output\**</DefaultItemExcludes>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Statiq.Web" Version="1.0.0-beta.60" />
+        <ProjectReference Include="..\Blog.Markdown\Blog.Markdown.csproj" />
+        <ProjectReference Include="..\Blog.Generator\Blog.Generator.csproj" />
     </ItemGroup>
 
 </Project>

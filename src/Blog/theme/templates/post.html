@@ -1,0 +1,4 @@
+<h1>{{post.title}}</h1>
+<p class="post-meta"><time datetime="{{post.published}}">{{post.publishedDisplay}}</time></p>
+{{#post.hasTags}}<ul class="tag-list">{{#post.tags}}<li><a href="{{route}}">{{name}}</a></li>{{/post.tags}}</ul>{{/post.hasTags}}
+<article class="post-content">{{{post.contentHtml}}}</article>
