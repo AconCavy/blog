@@ -1,0 +1,7 @@
+@model dynamic
+<ul class="tag-cloud">
+    @foreach (var tag in Model.tags)
+    {
+        <li><a href="@tag.route">@tag.name (@tag.count)</a></li>
+    }
+</ul>

@@ -1,0 +1,12 @@
+{
+  "Site": {
+    "InputPath": "../../input",
+    "OutputPath": "output",
+    "ThemePath": "theme",
+    "Host": "blog.aconcavy.dev",
+    "LinksUseHttps": true,
+    "SiteTitle": "acon.log",
+    "Description": "acon.log",
+    "Copyright": "acon.log"
+  }
+}

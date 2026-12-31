@@ -1,0 +1,3 @@
+@model dynamic
+<h1>@Model.page.title</h1>
+@await Html.PartialAsync("_tag-cloud", (object)Model)

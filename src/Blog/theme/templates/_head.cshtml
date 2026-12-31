@@ -1,0 +1,39 @@
+@model dynamic
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="@Model.page.description">
+<title>@Model.page.pageTitle</title>
+<link rel="canonical" href="@Model.page.canonicalUrl">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="@Model.page.ogType">
+<meta property="og:site_name" content="@Model.site.SiteTitle">
+<meta property="og:title" content="@Model.page.pageTitle">
+<meta property="og:description" content="@Model.page.description">
+<meta property="og:url" content="@Model.page.canonicalUrl">
+<meta property="og:image" content="@Model.page.socialImageUrl">
+<meta property="og:image:alt" content="@Model.site.SiteTitle">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="@Model.page.pageTitle">
+<meta name="twitter:description" content="@Model.page.description">
+<meta name="twitter:image" content="@Model.page.socialImageUrl">
+<meta name="twitter:image:alt" content="@Model.site.SiteTitle">
+@if (Model.page.isArticle)
+{
+    <meta property="article:published_time" content="@Model.post.published">
+    @if (!string.IsNullOrEmpty(Model.post.updated))
+    {
+        <meta property="article:modified_time" content="@Model.post.updated">
+    }
+
+    @foreach (var tag in Model.post.tags)
+    {
+        <meta property="article:tag" content="@tag.name">
+    }
+}
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->

@@ -1,0 +1,3 @@
+gfm-spec.txt text eol=lf
+gfm-public.html -text
+gfm-public-examples.json text eol=lf

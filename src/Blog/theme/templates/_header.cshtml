@@ -1,0 +1,12 @@
+@model dynamic
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">@Model.site.SiteTitle</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+            @if (Model.site.FeedAtom)
+            {
+                <a href="/feed.atom">Feed</a>
+            }
+        </nav>
+    </div>
+</header>

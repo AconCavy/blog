@@ -1,0 +1,31 @@
+@model dynamic
+<div class="home-layout">
+    <section class="home-posts" aria-labelledby="home-title">
+        <h1 id="home-title">@Model.page.title</h1>
+        <div class="post-list">
+            @if (Model.posts.Length > 0)
+            {
+                @foreach (var post in Model.posts)
+                {
+                    @await Html.PartialAsync("_post-preview", (object)post)
+                }
+            }
+            else
+            {
+                <p>No posts found.</p>
+            }
+        </div>
+        @if (Model.pagination.totalPages > 1 && (Model.pagination.hasNewer || Model.pagination.hasOlder))
+        {
+            <nav class="pagination" aria-label="Pagination">@await Html.PartialAsync("_pagination", (object)Model)</nav>
+        }
+    </section>
+    <aside class="home-sidebar" aria-label="Profile and tags">
+        @await Html.PartialAsync("_profile", (object)Model)
+        <section class="tag-section" aria-labelledby="tag-section-title">
+            <h2 id="tag-section-title">Tags</h2>
+            @await Html.PartialAsync("_tag-cloud", (object)Model)
+            <a class="all-tags-link" href="/tags/">All tags</a>
+        </section>
+    </aside>
+</div>

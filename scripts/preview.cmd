@@ -1,8 +1,4 @@
 @echo off
-
-set SCRIPT_PATH=%~dp0
-pushd %SCRIPT_PATH%..
-set ROOT_PATH=%CD%
-popd
-
-call dotnet run --project %ROOT_PATH%/src/Blog -- preview
+setlocal
+set "ROOT_PATH=%~dp0.."
+dotnet watch --project "%ROOT_PATH%\src\Blog\Blog.csproj" run -- preview

@@ -1,0 +1,27 @@
+@model dynamic
+<article class="post-card">
+    <h2><a href="@Model.route">@Model.title</a></h2>
+    <p class="post-meta">
+        <time datetime="@Model.published">@Model.publishedDisplay</time>
+    </p>
+    <div class="post-excerpt">
+        @{ var leadHtml = (string?)Model.leadHtml; }
+        @if (!string.IsNullOrEmpty(leadHtml))
+        {
+            @Html.Raw(leadHtml)
+        }
+        else
+        {
+            @Html.Raw(Model.excerptHtml)
+        }
+    </div>
+    @if (Model.hasTags)
+    {
+        <ul class="tag-list">
+            @foreach (var tag in Model.tags)
+            {
+                <li><a href="@tag.route">@tag.name</a></li>
+            }
+        </ul>
+    }
+</article>
