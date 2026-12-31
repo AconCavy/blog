@@ -72,7 +72,10 @@ internal sealed partial class InternalParser
         var html = _source.AsSpan(index, match.Length);
         if (!_allowMalformedHtmlComments && html.StartsWith("<!--", StringComparison.Ordinal) &&
             !IsValidHtmlComment(html)) return false;
-        Add(MarkdownElementType.HtmlInline, html.ToString());
+        var sourceRange = _sourceOffset >= 0
+            ? new Range(_sourceOffset + index, _sourceOffset + index + match.Length)
+            : (Range?)null;
+        Add(new HtmlInlineElement(sourceRange is null ? html.ToString() : null, sourceRange));
         index += match.Length;
         return true;
     }

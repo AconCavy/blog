@@ -4,23 +4,34 @@ namespace Blog.Markdown.Parsing.Blocks;
 
 internal sealed partial class BlockParser(MarkdownExtensions extensions, bool legacyCmarkHtmlComments)
 {
-    private readonly record struct Line(string Text, bool HasNewline, bool CanSetext = true);
+    private readonly record struct Line(
+        string Text,
+        bool HasNewline,
+        bool CanSetext = true,
+        int SourceStart = -1,
+        int SourceEnd = -1);
 
     private readonly Dictionary<string, (string Url, string? Title)> _references = new(StringComparer.Ordinal);
+    private string _source = string.Empty;
 
     public MarkdownDocument Parse(string source)
     {
         source = source.Replace("\r\n", "\n").Replace('\r', '\n').Replace('\0', '\uFFFD');
+        _source = source;
         var parts = source.Split('\n');
         var lines = new List<Line>(parts.Length);
+        var sourceOffset = 0;
         for (var i = 0; i < parts.Length; i++)
         {
+            var hasNewline = i < parts.Length - 1;
+            var sourceStart = sourceOffset;
+            sourceOffset += parts[i].Length + (hasNewline ? 1 : 0);
             if (i == parts.Length - 1 && parts[i].Length == 0) break;
-            lines.Add(new Line(parts[i], i < parts.Length - 1));
+            lines.Add(new Line(parts[i], hasNewline, SourceStart: sourceStart, SourceEnd: sourceOffset));
         }
 
         var blocks = ParseBlocks(lines);
-        return new MarkdownDocument([.. blocks.Select(ResolveInlines)]);
+        return new MarkdownDocument(source, [.. blocks.Select(ResolveInlines)]);
     }
 
     private List<MarkdownElement> ParseBlocks(List<Line> lines) => ParseBlocks(lines, out _);
@@ -49,61 +60,74 @@ internal sealed partial class BlockParser(MarkdownExtensions extensions, bool le
 
             if (pendingBlank) separatedByBlank = true;
             pendingBlank = false;
+            var blockStart = i;
             if (TryHeading(text, out var heading))
             {
-                blocks.Add(heading);
                 i++;
+                blocks.Add(WithSourceRange(heading, lines, blockStart, i));
                 continue;
             }
 
             if (IsThematicBreak(text))
             {
-                blocks.Add(new MarkdownElement(MarkdownElementType.ThematicBreak, []));
                 i++;
+                blocks.Add(WithSourceRange(new ThematicBreakElement(), lines, blockStart, i));
                 continue;
             }
 
             if (TryFence(text, out var fence))
             {
-                blocks.Add(ParseFence(lines, ref i, fence));
+                blocks.Add(WithSourceRange(ParseFence(lines, ref i, fence), lines, blockStart, i));
                 continue;
             }
 
             if (IndentWidth(text) >= 4)
             {
-                blocks.Add(ParseIndentedCode(lines, ref i));
+                blocks.Add(WithSourceRange(ParseIndentedCode(lines, ref i), lines, blockStart, i));
                 continue;
             }
 
             if (TryHtmlStart(text, false, out var end))
             {
-                blocks.Add(ParseHtml(lines, ref i, end));
+                blocks.Add(WithSourceRange(ParseHtml(lines, ref i, end), lines, blockStart, i));
                 continue;
             }
 
             if (TryQuote(text, out _))
             {
-                blocks.Add(ParseQuote(lines, ref i));
+                blocks.Add(WithSourceRange(ParseQuote(lines, ref i), lines, blockStart, i));
                 continue;
             }
 
             if (TryListMarker(text, out var marker))
             {
-                blocks.Add(ParseList(lines, ref i, marker));
+                blocks.Add(WithSourceRange(ParseList(lines, ref i, marker), lines, blockStart, i));
                 continue;
             }
 
             if (extensions.HasFlag(MarkdownExtensions.Tables) && i + 1 < lines.Count &&
                 TryTableHeader(text, lines[i + 1].Text, out var headers, out var alignments))
             {
-                blocks.Add(ParseTable(lines, ref i, headers, alignments));
+                blocks.Add(WithSourceRange(ParseTable(lines, ref i, headers, alignments), lines, blockStart, i));
                 continue;
             }
 
-            blocks.Add(ParseParagraph(lines, ref i));
+            blocks.Add(WithSourceRange(ParseParagraph(lines, ref i), lines, blockStart, i));
         }
 
         return blocks;
+    }
+
+    private MarkdownElement WithSourceRange(MarkdownElement element, List<Line> lines, int start, int end)
+    {
+        if (start >= end || lines[start].SourceStart < 0 || lines[end - 1].SourceEnd < lines[start].SourceStart)
+            return element;
+        var sourceRange = new Range(lines[start].SourceStart, lines[end - 1].SourceEnd);
+        if (element is HtmlBlockElement { Literal: { } literal } &&
+            _source.AsSpan(lines[start].SourceStart, lines[end - 1].SourceEnd - lines[start].SourceStart)
+                .SequenceEqual(literal.AsSpan()))
+            element = new HtmlBlockElement(SourceRange: sourceRange);
+        return element with { SourceRange = sourceRange };
     }
 
     private static bool StartsInterruptingBlock(string text)

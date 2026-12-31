@@ -17,8 +17,9 @@ internal sealed partial class BlockParser
             if (lines[i].CanSetext && setext.Success)
             {
                 i++;
-                return new MarkdownElement(MarkdownElementType.Heading, [],
-                    string.Join("\n", content).TrimEnd(' ', '\t'), Level: setext.Groups[1].Value[0] == '=' ? 1 : 2);
+                return new HeadingElement(
+                    [new TextElement(string.Join("\n", content).TrimEnd(' ', '\t'))],
+                    setext.Groups[1].Value[0] == '=' ? 1 : 2);
             }
 
             if (StartsInterruptingBlock(text)) break;
@@ -26,7 +27,6 @@ internal sealed partial class BlockParser
             i++;
         }
 
-        return new MarkdownElement(MarkdownElementType.Paragraph, [],
-            string.Join("\n", content).TrimEnd(' ', '\t'));
+        return new ParagraphElement([new TextElement(string.Join("\n", content).TrimEnd(' ', '\t'))]);
     }
 }

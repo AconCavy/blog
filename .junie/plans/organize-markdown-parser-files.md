@@ -11,7 +11,7 @@ sessionId: session-261230-192506-flzf
 - 対象: ブロック解析とインライン解析を専用ディレクトリ／名前空間へ整理し、巨大な実装ファイルを責務別に分割する。
 - 対象: 必要な`partial`宣言、利用側のusing、埋め込み文字参照リソース設定の調整。
 - 対象外: Markdown構文仕様、AST/API、GFMオプション、HTMLレンダラー、テスト期待値の変更。
-- `MarkdownParser.cs`を唯一の公開解析入口とし、`Markdown.cs`の重複ファサードは削除する。`Syntax.cs`は公開AST・設定契約としてルートに維持する。
+- `MarkdownParser.cs`を唯一の公開解析入口とし、`Markdown.cs`の重複ファサードは削除する。公開AST要素型は`MarkdownElements.cs`へ抽出し、`Syntax.cs`には設定と文書契約を維持する。
 
 # Technical Design
 
@@ -43,7 +43,8 @@ src/Blog.Markdown/
       entities.json
       entities.NOTICE.md
   MarkdownParser.cs                 namespace Blog.Markdown
-  Syntax.cs                         namespace Blog.Markdown
+  MarkdownElements.cs               namespace Blog.Markdown (AST element types)
+  Syntax.cs                         namespace Blog.Markdown (options and document)
 ```
 
 各ファイルの責務は次のとおり。
@@ -135,3 +136,16 @@ graph LR
 - `src/Blog.Markdown/Markdown.cs`を削除する。
 - `Markdown.Parse`を利用しているテストとドキュメントを`MarkdownParser.Parse`へ更新する。
 - Markdownテストとソリューションビルドを実行し、解析結果が変わらないことを確認する。
+
+### ✓ Step 9: Markdown AST要素型をSyntax.csから抽出
+`MarkdownElement`の基底型・派生型と関連するAST列挙型を`MarkdownElements.cs`へ移し、公開契約と解析結果を変えない。
+- `MarkdownElementType`、`MarkdownAlignment`、`MarkdownElement`派生型、および内部の`LegacyMarkdownElement`を同じ`Blog.Markdown`名前空間の`MarkdownElements.cs`へ移す。
+- `Syntax.cs`には`MarkdownExtensions`、`MarkdownParserOptions`、`MarkdownDocument`を残す。
+- 型名、可視性、コンストラクター、プロパティ、名前空間を維持し、必要なusingのみ調整する。
+- Markdownテスト、Generatorテスト、ソリューションビルドで挙動と参照解決を確認する。
+
+### ✓ Step 10: LegacyMarkdownElementを削除
+ブロック解析を型付きAST要素で構築し、移行用の`LegacyMarkdownElement`をなくす。
+- ブロック解析の中間表現・変換経路を確認し、`LegacyMarkdownElement`の全利用を具体的なAST要素または必要な内部構築処理へ移す。
+- `LegacyMarkdownElement`と`ToElement`を削除し、公開API・解析結果を維持する。
+- Markdownテスト、GFM仕様テスト、ソリューションビルドで回帰を確認する。

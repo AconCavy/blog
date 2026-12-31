@@ -56,9 +56,9 @@ internal sealed partial class InternalParser
             node = next;
         }
 
-        bracket.Node.Value =
-            new MarkdownElement(bracket.Image ? MarkdownElementType.Image : MarkdownElementType.Link, children,
-                Url: url, Title: title);
+        bracket.Node.Value = bracket.Image
+            ? new ImageElement(children, url, title)
+            : new LinkElement(children, url, title);
         if (!bracket.Image)
             foreach (var previous in _brackets)
                 if (!previous.Image)

@@ -8,7 +8,7 @@ internal sealed partial class InternalParser
     {
         if (_source[index] == '\\' && index + 1 < _source.Length && IsLineEnding(_source[index + 1]))
         {
-            Add(MarkdownElementType.HardLineBreak);
+            Add(new HardLineBreakElement());
             index = SkipLineEnding(index + 1);
             SkipIndent(ref index);
             return true;
@@ -16,7 +16,7 @@ internal sealed partial class InternalParser
 
         if (!IsLineEnding(_source[index])) return false;
         var spaces = RemoveTrailingSpaces(index);
-        Add(spaces >= 2 ? MarkdownElementType.HardLineBreak : MarkdownElementType.SoftLineBreak);
+        Add(spaces >= 2 ? new HardLineBreakElement() : new SoftLineBreakElement());
         index = SkipLineEnding(index);
         SkipIndent(ref index);
         return true;
@@ -28,6 +28,7 @@ internal sealed partial class InternalParser
         while (start > 0 && _source[start - 1] == ' ') start--;
         var count = index - start;
         _text.Length -= count;
+        if (_textHasSourceMapping && _textSourceEnd >= 0) _textSourceEnd -= count;
         return count;
     }
 

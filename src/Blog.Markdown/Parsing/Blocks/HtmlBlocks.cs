@@ -15,7 +15,7 @@ internal sealed partial class BlockParser
         RegexOptions.Compiled)]
     private static partial Regex HtmlCompleteTag { get; }
 
-    private static MarkdownElement ParseHtml(List<Line> lines, ref int i, string? end)
+    private static HtmlBlockElement ParseHtml(List<Line> lines, ref int i, string? end)
     {
         var content = new StringBuilder();
         while (i < lines.Count)
@@ -28,7 +28,7 @@ internal sealed partial class BlockParser
             if (end is not null && line.Text.Contains(end, StringComparison.OrdinalIgnoreCase)) break;
         }
 
-        return new MarkdownElement(MarkdownElementType.HtmlBlock, [], content.ToString());
+        return new HtmlBlockElement(content.ToString());
     }
 
     private static bool TryHtmlStart(string text, bool interrupting, out string? end)

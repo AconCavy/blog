@@ -2,7 +2,7 @@
 
 internal sealed partial class BlockParser
 {
-    private MarkdownElement ParseQuote(List<Line> lines, ref int i)
+    private BlockQuoteElement ParseQuote(List<Line> lines, ref int i)
     {
         var inner = new List<Line>();
         var allowLazy = false;
@@ -11,7 +11,7 @@ internal sealed partial class BlockParser
             var line = lines[i];
             if (TryQuote(line.Text, out var content))
             {
-                inner.Add(new Line(content, line.HasNewline, line.CanSetext));
+                inner.Add(new Line(content, line.HasNewline, line.CanSetext, line.SourceStart, line.SourceEnd));
                 allowLazy = MayContinueParagraph(content);
                 i++;
             }
@@ -23,7 +23,7 @@ internal sealed partial class BlockParser
             else break;
         }
 
-        return new MarkdownElement(MarkdownElementType.BlockQuote, ParseBlocks(inner));
+        return new BlockQuoteElement(ParseBlocks(inner));
     }
 
     private static bool TryQuote(string text, out string content)

@@ -9,17 +9,19 @@ public sealed class NamedCharacterReferenceTests
     [Test]
     public void DecodesPreviouslyUnsupportedNamesInTextAndLinks()
     {
-        var paragraph = MarkdownParser.Parse("&Acy; &Afr; &AMP; &NotEqualTilde; [x](/&Acy; \"&Afr;\")").Blocks.Single();
-        Assert.That(paragraph.Children[0].Text, Is.EqualTo("\u0410 \U0001D504 & \u2242\u0338 "));
-        Assert.That(paragraph.Children[1].Url, Is.EqualTo("/\u0410"));
-        Assert.That(paragraph.Children[1].Title, Is.EqualTo("\U0001D504"));
+        var document = MarkdownParser.Parse("&Acy; &Afr; &AMP; &NotEqualTilde; [x](/&Acy; \"&Afr;\")");
+        var paragraph = document.Blocks.Single();
+        Assert.That(document.GetText(paragraph.Children[0]), Is.EqualTo("\u0410 \U0001D504 & \u2242\u0338 "));
+        var link = (LinkElement)paragraph.Children[1];
+        Assert.That(link.Url, Is.EqualTo("/\u0410"));
+        Assert.That(link.Title, Is.EqualTo("\U0001D504"));
     }
 
     [Test]
     public void DecodesNamesInReferenceDefinitions()
     {
         var paragraph = MarkdownParser.Parse("[x][ref]\n\n[ref]: /&Acy; \"&NotEqualTilde;\"").Blocks.Single();
-        var link = paragraph.Children.Single();
+        var link = (LinkElement)paragraph.Children.Single();
         Assert.That(link.Url, Is.EqualTo("/\u0410"));
         Assert.That(link.Title, Is.EqualTo("\u2242\u0338"));
     }
@@ -28,7 +30,7 @@ public sealed class NamedCharacterReferenceTests
     public void ReferenceDefinitionsUseTheSameEntityTableAsInlineLinks()
     {
         var paragraph = MarkdownParser.Parse("[x][ref]\n\n[ref]: /&Dcaron; \"&ngE;\"").Blocks.Single();
-        var link = paragraph.Children.Single();
+        var link = (LinkElement)paragraph.Children.Single();
         Assert.That(link.Url, Is.EqualTo("/\u010E"));
         Assert.That(link.Title, Is.EqualTo("\u2267\u0338"));
     }
@@ -36,19 +38,20 @@ public sealed class NamedCharacterReferenceTests
     [Test]
     public void PreservesInvalidEscapedAndCodeSpanReferences()
     {
-        var paragraph = MarkdownParser.Parse("&notAnEntity; &AMP &Amp; \\&Acy; `&Acy;` &#0; &#xD800; &#1114112; &#x41;")
-            .Blocks.Single();
-        Assert.That(paragraph.Children[0].Text, Is.EqualTo("&notAnEntity; &AMP &Amp; &Acy; "));
+        var document = MarkdownParser.Parse("&notAnEntity; &AMP &Amp; \\&Acy; `&Acy;` &#0; &#xD800; &#1114112; &#x41;");
+        var paragraph = document.Blocks.Single();
+        Assert.That(document.GetText(paragraph.Children[0]), Is.EqualTo("&notAnEntity; &AMP &Amp; &Acy; "));
         Assert.That(paragraph.Children[1].Type, Is.EqualTo(MarkdownElementType.CodeSpan));
-        Assert.That(paragraph.Children[1].Text, Is.EqualTo("&Acy;"));
-        Assert.That(paragraph.Children[2].Text, Is.EqualTo(" \uFFFD \uFFFD \uFFFD A"));
+        Assert.That(document.GetText(paragraph.Children[1]), Is.EqualTo("&Acy;"));
+        Assert.That(document.GetText(paragraph.Children[2]), Is.EqualTo(" \uFFFD \uFFFD \uFFFD A"));
     }
 
     [Test]
     public void UsesHtml5ValuesAndDecodesOnlyOnce()
     {
-        var paragraph = MarkdownParser.Parse("&lang; &rang; &apos; &QUOT; &amp;amp;").Blocks.Single();
-        Assert.That(paragraph.Children.Single().Text, Is.EqualTo("\u27E8 \u27E9 ' \" &amp;"));
+        var document = MarkdownParser.Parse("&lang; &rang; &apos; &QUOT; &amp;amp;");
+        var paragraph = document.Blocks.Single();
+        Assert.That(document.GetText(paragraph.Children.Single()), Is.EqualTo("\u27E8 \u27E9 ' \" &amp;"));
     }
 
     [Test]
@@ -72,8 +75,9 @@ public sealed class NamedCharacterReferenceTests
         foreach (var entry in entries)
         {
             var expected = entry.Value.GetProperty("characters").GetString();
-            var actual = MarkdownParser.Parse(entry.Name).Blocks.Single().Children.Single();
-            Assert.That(actual.Text, Is.EqualTo(expected), entry.Name);
+            var document = MarkdownParser.Parse(entry.Name);
+            var actual = document.Blocks.Single().Children.Single();
+            Assert.That(document.GetText(actual), Is.EqualTo(expected), entry.Name);
         }
     }
 }

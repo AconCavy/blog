@@ -15,53 +15,31 @@ public sealed record MarkdownParserOptions(
     MarkdownExtensions Extensions = MarkdownExtensions.Gfm,
     bool LegacyCmarkHtmlComments = false);
 
-public enum MarkdownElementType
+public sealed record MarkdownDocument(string Source, IReadOnlyList<MarkdownElement> Blocks)
 {
-    Paragraph,
-    Heading,
-    ThematicBreak,
-    CodeBlock,
-    HtmlBlock,
-    BlockQuote,
-    List,
-    ListItem,
-    Table,
-    TableRow,
-    TableCell,
-    Text,
-    CodeSpan,
-    Emphasis,
-    Strong,
-    Strikethrough,
-    Link,
-    Image,
-    HtmlInline,
-    SoftLineBreak,
-    HardLineBreak,
-    TaskMarker
+    public MarkdownDocument(IReadOnlyList<MarkdownElement> blocks) : this(string.Empty, blocks)
+    {
+    }
+
+    public ReadOnlySpan<char> GetSourceSpan(MarkdownElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+        if (element.SourceRange is not { } range)
+            throw new InvalidOperationException("The Markdown element does not have a source range.");
+
+        var start = range.Start.GetOffset(Source.Length);
+        var end = range.End.GetOffset(Source.Length);
+        if (start < 0 || end < start || end > Source.Length)
+            throw new InvalidOperationException("The Markdown element source range is outside the document.");
+        return Source.AsSpan(start, end - start);
+    }
+
+    public ReadOnlySpan<char> GetTextSpan(MarkdownElement element)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+        if (element is MarkdownLiteralElement { Literal: not null } literal) return literal.Literal.AsSpan();
+        return element.SourceRange is { } ? GetSourceSpan(element) : ReadOnlySpan<char>.Empty;
+    }
+
+    public string GetText(MarkdownElement element) => GetTextSpan(element).ToString();
 }
-
-public enum MarkdownAlignment
-{
-    None,
-    Left,
-    Center,
-    Right
-}
-
-public sealed record MarkdownElement(
-    MarkdownElementType Type,
-    IReadOnlyList<MarkdownElement> Children,
-    string Text = "",
-    string? Url = null,
-    string? Title = null,
-    int Level = 0,
-    bool IsOrdered = false,
-    int Start = 1,
-    bool IsTight = true,
-    bool IsTask = false,
-    bool? IsChecked = null,
-    bool IsHeader = false,
-    IReadOnlyList<MarkdownAlignment>? Alignments = null);
-
-public sealed record MarkdownDocument(IReadOnlyList<MarkdownElement> Blocks);

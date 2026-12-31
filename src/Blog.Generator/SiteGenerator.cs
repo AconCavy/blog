@@ -158,7 +158,7 @@ public sealed class SiteGenerator
         var excerpt = document.Blocks.FirstOrDefault(block => block.Type == MarkdownElementType.Paragraph);
         var excerptHtml = excerpt is null
             ? renderer.Render(document, renderOptions)
-            : renderer.Render(new MarkdownDocument([excerpt]), renderOptions);
+            : renderer.Render(new MarkdownDocument(document.Source, [excerpt]), renderOptions);
         return new SitePost(
             item.Title,
             item.Slug,

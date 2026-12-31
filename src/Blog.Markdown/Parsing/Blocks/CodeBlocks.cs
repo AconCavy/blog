@@ -14,7 +14,7 @@ internal sealed partial class BlockParser
         return fence.Success && (fence.Groups[1].Value[0] != '`' || !fence.Groups[2].Value.Contains('`'));
     }
 
-    private MarkdownElement ParseFence(List<Line> lines, ref int i, Match opening)
+    private CodeBlockElement ParseFence(List<Line> lines, ref int i, Match opening)
     {
         var marker = opening.Groups[1].Value;
         var indentation = opening.Groups[1].Index;
@@ -39,10 +39,10 @@ internal sealed partial class BlockParser
             i++;
         }
 
-        return new MarkdownElement(MarkdownElementType.CodeBlock, [], content.ToString(), Title: info);
+        return new CodeBlockElement(content.ToString(), info);
     }
 
-    private static MarkdownElement ParseIndentedCode(List<Line> lines, ref int i)
+    private static CodeBlockElement ParseIndentedCode(List<Line> lines, ref int i)
     {
         var content = new List<Line>();
         while (i < lines.Count && (IsBlank(lines[i].Text) || IndentWidth(lines[i].Text) >= 4))
@@ -57,6 +57,6 @@ internal sealed partial class BlockParser
             i--;
         }
 
-        return new MarkdownElement(MarkdownElementType.CodeBlock, [], JoinLines(content));
+        return new CodeBlockElement(JoinLines(content));
     }
 }

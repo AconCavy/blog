@@ -81,9 +81,10 @@ internal sealed partial class InternalParser
                     node = next;
                 }
 
-                var type = closer.Character == '~' ? MarkdownElementType.Strikethrough :
-                    use == 2 ? MarkdownElementType.Strong : MarkdownElementType.Emphasis;
-                _nodes.AddBefore(closer.Node, new MarkdownElement(type, children));
+                MarkdownElement element = closer.Character == '~'
+                    ? new StrikethroughElement(children)
+                    : use == 2 ? new StrongElement(children) : new EmphasisElement(children);
+                _nodes.AddBefore(closer.Node, element);
                 opening.Count -= use;
                 closer.Count -= use;
                 opening.Node.Value = Text(new string(opening.Character, opening.Count));

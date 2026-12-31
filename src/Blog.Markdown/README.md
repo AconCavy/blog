@@ -21,9 +21,9 @@ var document = MarkdownParser.Parse("""
 
 foreach (var block in document.Blocks)
 {
-    if (block.Type == MarkdownElementType.Heading)
+    if (block is HeadingElement heading)
     {
-        Console.WriteLine($"Heading level {block.Level}");
+        Console.WriteLine($"Heading level {heading.Level}");
     }
 }
 ```
@@ -57,29 +57,41 @@ var tablesOnly = MarkdownParser.Parse(
     new MarkdownParserOptions(MarkdownExtensions.Tables));
 ```
 
-## 要素ツリー
+## 要素ツリーとソース範囲
 
-`MarkdownDocument.Blocks` はトップレベルのブロック要素です。ブロックの入れ子やインライン要素は `MarkdownElement.Children`
-をたどります。すべての要素に `Type`、`Children`、`Text`、`Url`、`Title`、`Level`、リスト状態、テーブル配置などのプロパティがありますが、実際に値を持つプロパティは
-`Type` によって異なります。
+`MarkdownDocument.Source` は解析用に改行とNULを正規化したソース文字列です。`Blocks` はトップレベルのブロック要素で、ブロックの入れ子やインライン要素は `MarkdownElement.Children` をたどります。
+
+`MarkdownElement` は抽象基底レコードです。各要素は `ParagraphElement`、`HeadingElement`、`LinkElement` など構文固有の派生型で表現され、基底型の `Type` も対応する `MarkdownElementType` 値を保持します。構文固有の値へアクセスするときは派生型として判定してください。
+
+要素の文字列値は、元ソースの連続した範囲から取得できる場合は `SourceRange` に保持されます。エスケープ／文字参照のデコード、コードスパンの正規化などで変換された値や、合成された値は `Literal` に保持されます。どちらの表現でも `document.GetTextSpan(element)` で `ReadOnlySpan<char>` を取得でき、文字列が必要なら `document.GetText(element)` を使います。後者は文字列を生成します。元ソース上の範囲そのものを得るには `document.GetSourceSpan(element)` を使います。
+
+```csharp
+var text = document.Blocks[0].Children[0];
+ReadOnlySpan<char> value = document.GetTextSpan(text);
+Console.WriteLine(value.ToString());
+```
+
+`SourceRange` が `null` の場合は、要素に元ソース上の連続した対応範囲がありません。構造要素では `SourceRange` がブロック全体の記法範囲を示すことがありますが、`GetTextSpan` は `Literal` がある場合にその意味上の値を優先します。
 
 | 要素種別                              | 主な内容                                                                                                                    |
 |---------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
-| `Paragraph`、`Heading`                | インライン要素を `Children` に持ちます。見出しの段階は `Level`（1〜6）です。                                                |
-| `ThematicBreak`、`HtmlBlock`          | 水平線要素、または生HTMLブロックです。HTMLブロックのソースは `Text` に保持します。                                          |
-| `CodeBlock`                           | コード本体は `Text`、フェンスの情報文字列は `Title` に保持します。                                                          |
-| `BlockQuote`                          | 内部のブロックを `Children` に持ちます。                                                                                    |
-| `List`、`ListItem`                    | リスト項目を `Children` に持ちます。リストには `IsOrdered`、`Start`、`IsTight`、項目には `IsTask`、`IsChecked` があります。 |
-| `Table`、`TableRow`、`TableCell`      | `Table` の子は行、行の子はセルです。ヘッダー行の `IsHeader` は `true`、列の配置は `Table.Alignments` にあります。           |
-| `Text`、`CodeSpan`                    | インライン文字列は `Text` に保持します。                                                                                    |
-| `Emphasis`、`Strong`、`Strikethrough` | 子要素を `Children` に持ちます。                                                                                            |
-| `Link`、`Image`                       | ラベル／代替テキストを `Children`、宛先を `Url`、任意のタイトルを `Title` に保持します。                                    |
-| `HtmlInline`                          | 生HTMLのソースを `Text` に保持します。                                                                                      |
-| `SoftLineBreak`、`HardLineBreak`      | 段落内の通常改行、強制改行です。                                                                                            |
-| `TaskMarker`                          | タスクリスト項目のチェック状態を `IsChecked` に保持します。                                                                 |
+| 派生型                                                                 | 主な内容                                                                                                                      |
+|------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| `ParagraphElement`、`HeadingElement`                                   | インライン要素を `Children` に持ちます。見出しの段階は `HeadingElement.Level`（1〜6）です。                                   |
+| `ThematicBreakElement`、`HtmlBlockElement`                             | 水平線要素、または生HTMLブロックです。HTMLブロックの内容は `GetTextSpan` で取得します。                                       |
+| `CodeBlockElement`                                                     | コード本体は `GetTextSpan`、フェンスの情報文字列は `Info` から取得します。                                                    |
+| `BlockQuoteElement`                                                    | 内部のブロックを `Children` に持ちます。                                                                                      |
+| `ListElement`、`ListItemElement`                                       | リスト項目を `Children` に持ちます。リストには `IsOrdered`、`Start`、`IsTight`、項目には `IsTask`、`IsChecked` があります。   |
+| `TableElement`、`TableRowElement`、`TableCellElement`                  | `TableElement` の子は行、行の子はセルです。最初の行がヘッダーで、列の配置は `TableElement.Alignments` にあります。             |
+| `TextElement`、`CodeSpanElement`                                       | インライン文字列は `GetTextSpan` で取得します。                                                                                |
+| `EmphasisElement`、`StrongElement`、`StrikethroughElement`             | 子要素を `Children` に持ちます。                                                                                              |
+| `LinkElement`、`ImageElement`                                          | ラベル／代替テキストを `Children`、宛先を `Url`、任意のタイトルを `Title` に保持します。                                      |
+| `HtmlInlineElement`                                                    | 生HTMLのソースを `GetTextSpan` で取得します。                                                                                 |
+| `SoftLineBreakElement`、`HardLineBreakElement`                         | 段落内の通常改行、強制改行です。                                                                                              |
+| `TaskMarkerElement`                                                    | タスクリスト項目のチェック状態を `IsChecked` に保持します。                                                                   |
 
-例として `**important**` は `Strong` 要素の下に `Text("important")` を持ち、`[site](https://example.test)` は `Url`
-に宛先を持つ `Link` 要素になります。解析結果にHTMLタグを含む文字列へ変換する処理はありません。
+例として `**important**` は `StrongElement` の下に文字列値 `important` を持ち、`[site](https://example.test)` は `Url`
+に宛先を持つ `LinkElement` になります。解析結果にHTMLタグを含む文字列へ変換する処理はありません。
 
 ## HTMLレンダリング
 

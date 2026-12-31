@@ -71,10 +71,8 @@ public sealed class MarkdownHtmlRendererTests
     [Test]
     public void RenderPercentEncodesUnsafeUrlCharacters()
     {
-        var link = new MarkdownElement(MarkdownElementType.Link,
-            [new MarkdownElement(MarkdownElementType.Text, [], "link")], Url: "/a b/日本");
-        var html = _renderer.Render(new MarkdownDocument(
-            [new MarkdownElement(MarkdownElementType.Paragraph, [link])]));
+        var link = new LinkElement([new TextElement("link")], "/a b/日本");
+        var html = _renderer.Render(new MarkdownDocument([new ParagraphElement([link])]));
 
         Assert.That(html, Is.EqualTo("<p><a href=\"/a%20b/%E6%97%A5%E6%9C%AC\">link</a></p>\n"));
     }
@@ -82,7 +80,7 @@ public sealed class MarkdownHtmlRendererTests
     [Test]
     public void RenderEmptyCodeBlockDoesNotInsertContent()
     {
-        var document = new MarkdownDocument([new MarkdownElement(MarkdownElementType.CodeBlock, [])]);
+        var document = new MarkdownDocument([new CodeBlockElement()]);
 
         Assert.That(_renderer.Render(document), Is.EqualTo("<pre><code></code></pre>\n"));
     }
@@ -90,10 +88,9 @@ public sealed class MarkdownHtmlRendererTests
     [Test]
     public void RenderTableWithoutBodyRowsOmitsTbody()
     {
-        var cell = new MarkdownElement(MarkdownElementType.TableCell,
-            [new MarkdownElement(MarkdownElementType.Text, [], "header")]);
-        var header = new MarkdownElement(MarkdownElementType.TableRow, [cell], IsHeader: true);
-        var document = new MarkdownDocument([new MarkdownElement(MarkdownElementType.Table, [header])]);
+        var cell = new TableCellElement([new TextElement("header")]);
+        var header = new TableRowElement([cell]);
+        var document = new MarkdownDocument([new TableElement([header])]);
 
         Assert.That(_renderer.Render(document),
             Is.EqualTo("<table>\n<thead>\n<tr>\n<th>header</th>\n</tr>\n</thead>\n</table>\n"));
@@ -102,11 +99,10 @@ public sealed class MarkdownHtmlRendererTests
     [Test]
     public void RenderListItemBeginningWithBlockQuoteStartsOnNewLine()
     {
-        var paragraph = new MarkdownElement(MarkdownElementType.Paragraph,
-            [new MarkdownElement(MarkdownElementType.Text, [], "quote")]);
-        var quote = new MarkdownElement(MarkdownElementType.BlockQuote, [paragraph]);
-        var item = new MarkdownElement(MarkdownElementType.ListItem, [quote]);
-        var document = new MarkdownDocument([new MarkdownElement(MarkdownElementType.List, [item])]);
+        var paragraph = new ParagraphElement([new TextElement("quote")]);
+        var quote = new BlockQuoteElement([paragraph]);
+        var item = new ListItemElement([quote]);
+        var document = new MarkdownDocument([new ListElement([item])]);
 
         Assert.That(_renderer.Render(document),
             Is.EqualTo("<ul>\n<li>\n<blockquote>\n<p>quote</p>\n</blockquote>\n</li>\n</ul>\n"));

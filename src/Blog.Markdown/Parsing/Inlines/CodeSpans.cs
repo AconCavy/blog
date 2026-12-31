@@ -43,7 +43,7 @@ internal sealed partial class InternalParser
                     normalized.Length--;
                 }
 
-                Add(MarkdownElementType.CodeSpan, normalized.ToString());
+                Add(new CodeSpanElement(normalized.ToString()));
                 index = end;
                 return true;
             }

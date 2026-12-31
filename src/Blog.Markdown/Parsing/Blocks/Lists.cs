@@ -16,14 +16,18 @@ internal sealed partial class BlockParser
     [GeneratedRegex(@"^( {0,3})(?:([*+-])|([0-9]{1,9})([.)]))(?=$|[ \t])", RegexOptions.Compiled)]
     private static partial Regex Marker { get; }
 
-    private MarkdownElement ParseList(List<Line> lines, ref int i, ListMarker first)
+    private ListElement ParseList(List<Line> lines, ref int i, ListMarker first)
     {
         var items = new List<MarkdownElement>();
         var loose = false;
         while (i < lines.Count && !IsThematicBreak(lines[i].Text) && TryListMarker(lines[i].Text, out var marker) &&
                SameList(first, marker))
         {
-            var inner = new List<Line> { new(marker.Content, lines[i].HasNewline) };
+            var inner = new List<Line>
+            {
+                new(marker.Content, lines[i].HasNewline, SourceStart: lines[i].SourceStart,
+                    SourceEnd: lines[i].SourceEnd)
+            };
             var allowLazy = MayContinueParagraph(marker.Content);
             var pendingBlank = false;
             i++;
@@ -33,7 +37,7 @@ internal sealed partial class BlockParser
                 if (IsBlank(line.Text))
                 {
                     pendingBlank = true;
-                    inner.Add(new Line("", line.HasNewline));
+                    inner.Add(new Line("", line.HasNewline, SourceStart: line.SourceStart, SourceEnd: line.SourceEnd));
                     i++;
                     continue;
                 }
@@ -49,7 +53,7 @@ internal sealed partial class BlockParser
                 if (IndentWidth(line.Text) >= marker.ContentIndent)
                 {
                     var content = RemoveIndent(line.Text, marker.ContentIndent);
-                    inner.Add(new Line(content, line.HasNewline, line.CanSetext));
+                    inner.Add(new Line(content, line.HasNewline, line.CanSetext, line.SourceStart, line.SourceEnd));
                     allowLazy = MayContinueParagraph(content);
                     pendingBlank = false;
                     i++;
@@ -80,25 +84,22 @@ internal sealed partial class BlockParser
             var isTask = false;
             bool? isChecked = null;
             if (extensions.HasFlag(MarkdownExtensions.TaskList) && children.Count > 0 &&
-                children[0].Type == MarkdownElementType.Paragraph)
+                children[0] is ParagraphElement paragraph &&
+                paragraph.Children.FirstOrDefault() is TextElement { Literal: { } value })
             {
-                var paragraph = children[0];
-                var value = paragraph.Text;
                 if (value.Length >= 4 && value[0] == '[' && (value[1] == ' ' || value[1] is 'x' or 'X') &&
                     value[2] == ']' && value[3] is ' ' or '\t')
                 {
                     isTask = true;
                     isChecked = value[1] != ' ';
-                    children[0] = paragraph with { Text = value[3..] };
+                    children[0] = paragraph with { Children = [new TextElement(value[3..])] };
                 }
             }
 
-            items.Add(new MarkdownElement(MarkdownElementType.ListItem, children, IsTask: isTask,
-                IsChecked: isChecked));
+            items.Add(new ListItemElement(children, isTask, isChecked));
         }
 
-        return new MarkdownElement(MarkdownElementType.List, items, IsOrdered: first.Ordered, Start: first.Start,
-            IsTight: !loose);
+        return new ListElement(items, first.Ordered, first.Start, !loose);
     }
 
     private static bool TryListMarker(string text, out ListMarker marker)

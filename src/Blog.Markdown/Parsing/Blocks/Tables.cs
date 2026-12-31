@@ -4,28 +4,51 @@ namespace Blog.Markdown.Parsing.Blocks;
 
 internal sealed partial class BlockParser
 {
-    private MarkdownElement ParseTable(List<Line> lines, ref int i, List<string> headers,
+    private TableElement ParseTable(List<Line> lines, ref int i, List<string> headers,
         List<MarkdownAlignment> alignments)
     {
-        var rows = new List<MarkdownElement> { TableRow(headers, true) };
+        var rows = new List<MarkdownElement> { TableRow(headers, lines[i]) };
         i += 2;
         while (i < lines.Count && !IsBlank(lines[i].Text) && !StartsInterruptingBlock(lines[i].Text))
         {
-            var cells = SplitTableRow(lines[i].Text);
+            var line = lines[i];
+            var cells = SplitTableRow(line.Text);
             while (cells.Count < headers.Count) cells.Add("");
             if (cells.Count > headers.Count) cells.RemoveRange(headers.Count, cells.Count - headers.Count);
-            rows.Add(TableRow(cells, false));
+            rows.Add(TableRow(cells, line));
             i++;
         }
 
-        return new MarkdownElement(MarkdownElementType.Table, rows, Alignments: alignments);
+        return new TableElement(rows, alignments);
     }
 
-    private static MarkdownElement TableRow(List<string> cells, bool header) =>
-        new(MarkdownElementType.TableRow,
-            cells.Select(cell => new MarkdownElement(MarkdownElementType.TableCell, [],
-                    TrimTableWhitespace(cell.AsSpan()).ToString()))
-                .ToArray(), IsHeader: header);
+    private static TableRowElement TableRow(List<string> cells, Line sourceLine)
+    {
+        var children = new List<MarkdownElement>(cells.Count);
+        var searchOffset = 0;
+        foreach (var cell in cells)
+        {
+            var value = TrimTableWhitespace(cell.AsSpan());
+            Range? sourceRange = null;
+            if (!value.IsEmpty && sourceLine.SourceStart >= 0)
+            {
+                var matchOffset = sourceLine.Text.AsSpan(searchOffset)
+                    .IndexOf(value, StringComparison.Ordinal);
+                if (matchOffset >= 0)
+                {
+                    var start = searchOffset + matchOffset;
+                    sourceRange = new Range(sourceLine.SourceStart + start, sourceLine.SourceStart + start + value.Length);
+                    searchOffset = start + value.Length;
+                }
+            }
+
+            children.Add(sourceRange is null
+                ? new TableCellElement([new TextElement(value.ToString())])
+                : new TableCellElement([], sourceRange));
+        }
+
+        return new TableRowElement(children);
+    }
 
     private static bool TryTableHeader(string header, string delimiter, out List<string> cells,
         out List<MarkdownAlignment> alignments)
