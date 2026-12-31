@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 332&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC332</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20231210-abc332/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC332">
+<meta property="og:description" content="AtCoder Beginner Contest 332&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20231210-abc332/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC332">
+<meta name="twitter:description" content="AtCoder Beginner Contest 332&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2023-12-10">
+        <meta property="article:modified_time" content="2023-12-10">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC332</h1>
+<p class="post-meta">
+    <time datetime="2023-12-10">2023&#x5E74;12&#x6708;10&#x65E5;&#x65E5;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 332の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<details>
+<summary>Scannerクラス</summary>
+<pre><code class="language-csharp">public static class Scanner
+{
+    public static T Scan&lt;T&gt;() where T : IConvertible =&gt; Convert&lt;T&gt;(ScanStringArray()[0]);
+    public static (T1, T2) Scan&lt;T1, T2&gt;() where T1 : IConvertible where T2 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]));
+    }
+    public static (T1, T2, T3) Scan&lt;T1, T2, T3&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]));
+    }
+    public static (T1, T2, T3, T4) Scan&lt;T1, T2, T3, T4&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]));
+    }
+    public static (T1, T2, T3, T4, T5) Scan&lt;T1, T2, T3, T4, T5&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]));
+    }
+    public static (T1, T2, T3, T4, T5, T6) Scan&lt;T1, T2, T3, T4, T5, T6&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible where T6 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]), Convert&lt;T6&gt;(input[5]));
+    }
+    public static IEnumerable&lt;T&gt; ScanEnumerable&lt;T&gt;() where T : IConvertible =&gt; ScanStringArray().Select(Convert&lt;T&gt;);
+    private static string[] ScanStringArray()
+    {
+        var line = Console.ReadLine()?.Trim() ?? string.Empty;
+        return string.IsNullOrEmpty(line) ? Array.Empty&lt;string&gt;() : line.Split(' ');
+    }
+    private static T Convert&lt;T&gt;(string value) where T : IConvertible =&gt; (T)System.Convert.ChangeType(value, typeof(T));
+}
+</code></pre>
+</details>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc332">https://atcoder.jp/contests/abc332</a></p>
+<h3><a href="https://atcoder.jp/contests/abc332/tasks/abc332_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/abc332/submissions/48363459">コンテスト提出</a></p>
+<p><code>P[i]*Q[i]</code>の総和を求め、総和が<code>S</code>未満であれば送料の<code>K</code>を足したものが答えになります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, S, K) = Scanner.Scan&lt;int, int, int&gt;();
+    long answer = 0;
+    for (var i = 0; i &lt; N; i++)
+    {
+        var (P, Q) = Scanner.Scan&lt;long, long&gt;();
+        answer += P * Q;
+    }
+
+    if (answer &lt; S) answer += K;
+    Console.WriteLine(answer);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc332/tasks/abc332_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/abc332/submissions/48367804">コンテスト提出</a></p>
+<p>手順を愚直にシミュレートします。<br />
+現在のグラスの水の量を<code>cg</code>、現在のマグカップの水の量を<code>cm</code>としたとき、<code>cg==G</code>ならば<code>cg=0</code>、そうでなく<code>cm==0</code>ならば<code>cm=M</code>、それ以外のとき<code>d=Min(G-cg,cm)</code>としたとき、<code>cg+=d</code>かつ<code>cm-=d</code>になります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (K, G, M) = Scanner.Scan&lt;int, long, long&gt;();
+    long cg = 0;
+    long cm = 0;
+    while (K-- &gt; 0)
+    {
+        if (cg == G) cg = 0;
+        else if (cm == 0) cm = M;
+        else
+        {
+            var d = Math.Min(G - cg, cm);
+            cg += d;
+            cm -= d;
+        }
+    }
+
+    Console.WriteLine($&quot;{cg} {cm}&quot;);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc332/tasks/abc332_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/abc332/submissions/48379127">コンテスト提出</a></p>
+<p>次のような小問題を定義したとき、新しく購入するTシャツの数<code>x</code>を二部探索します。</p>
+<pre><code class="language-text">x枚のロゴ入りのTシャツを買うことでN日間過ごすことができるか。
+無地のTシャツの枚数をa、ロゴ入りのTシャツの枚数をbとする。
+初期値a=M、b=xとする。
+各iについて次を判定する。
+
+- S[i]が0のとき、a=M、b=xにする。
+- S[i]が1のとき、a&gt;0ならばa-=1する。そうでないとき、b&gt;0ならばb-=1する。それ以外のときはTシャツがないので、x枚ではN日間過ごすことができない。
+- S[i]が2のとき、b&gt;0ならばb-=1する。それ以外のときはTシャツがないので、x枚ではN日間過ごすことができない。
+
+1&lt;=i&lt;=Nにおいてa&gt;=0かつb&gt;=0を満たすことができれば、x枚でN日間過ごすことができる。
+</code></pre>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var S = Scanner.Scan&lt;string&gt;();
+
+    bool F(int x)
+    {
+        var a = M;
+        var b = x;
+
+        for (var i = 0; i &lt; N; i++)
+        {
+            if (S[i] == '0')
+            {
+                a = M;
+                b = x;
+            }
+            else if (S[i] == '1')
+            {
+                if (a &gt; 0) a--;
+                else if (b &gt; 0) b--;
+                else return false;
+            }
+            else
+            {
+                if (b &gt; 0) b--;
+                else return false;
+            }
+        }
+
+        return true;
+    }
+
+    var answer = BinarySearch&lt;int&gt;(-1, N, F);
+    Console.WriteLine(answer);
+}
+
+public static T BinarySearch&lt;T&gt;(T ng, T ok, Func&lt;T, bool&gt; f) where T : INumber&lt;T&gt; =&gt; BinarySearch(ng, ok, f, T.One);
+
+public static T BinarySearch&lt;T&gt;(T ng, T ok, Func&lt;T, bool&gt; f, T eps) where T : INumber&lt;T&gt;
+{
+    var one = T.One;
+    var two = one + one;
+    while (T.Abs(ok - ng) &gt; eps)
+    {
+        var m = ng + (ok - ng) / two;
+        if (f(m)) ok = m;
+        else ng = m;
+    }
+
+    return ok;
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc332/tasks/abc332_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/abc332/submissions/48406663">復習提出</a></p>
+<p>行<code>x</code>と行<code>y</code>を入れ替えたとき、各列における要素の順番が変わるだけで、要素の集合が変わることはありません。<br />
+同様に、列<code>x</code>と列<code>y</code>を入れ替えたとき、各行における要素の順番が変わるだけで、要素の集合が変わることはありません。<br />
+このことから、行を入れ替える操作と列を入れ替える操作は、それぞれ独立していることがわかります。<br />
+よって、<code>A</code>の行を並べ替える順列と、<code>A</code>の列の並べ替えの順列を全探索し、行と列を並べ替えたものが<code>B</code>と一致しているかを判定します。<br />
+ある数列をバブルソートしたとき、隣り合う2項の交換回数はその数列の転倒数と一致するので、<code>B</code>と一致するような<code>A</code>の行番号の順列の転倒数と、列番号の順列の転倒数の和が、その並べ替えにおける<code>A</code>を<code>B</code>に一致させる交換回数になります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (H, W) = Scanner.Scan&lt;int, int&gt;();
+    var A = new int[H][].Select(_ =&gt; Scanner.ScanEnumerable&lt;int&gt;().ToArray()).ToArray();
+    var B = new int[H][].Select(_ =&gt; Scanner.ScanEnumerable&lt;int&gt;().ToArray()).ToArray();
+    const int Inf = 1 &lt;&lt; 30;
+    var answer = Inf;
+    foreach (var oAH in Permutation.Generate(H))
+    {
+        foreach (var oAW in Permutation.Generate(W))
+        {
+            var ok = true;
+            for (var i = 0; i &lt; H &amp;&amp; ok; i++)
+            {
+                for (var j = 0; j &lt; W &amp;&amp; ok; j++)
+                {
+                    ok &amp;= A[oAH[i]][oAW[j]] == B[i][j];
+                }
+            }
+
+            if (!ok) continue;
+
+            var inv = 0;
+            var ftH = new FenwickTree&lt;int&gt;(H);
+            var ftW = new FenwickTree&lt;int&gt;(W);
+            for (var i = 0; i &lt; H; i++)
+            {
+                inv += i - ftH.Sum(oAH[i] + 1);
+                ftH.Add(oAH[i], 1);
+            }
+
+            for (var j = 0; j &lt; W; j++)
+            {
+                inv += j - ftW.Sum(oAW[j] + 1);
+                ftW.Add(oAW[j], 1);
+            }
+
+            answer = Math.Min(answer, inv);
+        }
+    }
+
+    if (answer == Inf) answer = -1;
+    Console.WriteLine(answer);
+}
+
+public class FenwickTree&lt;T&gt;
+    where T : struct, IAdditionOperators&lt;T, T, T&gt;, ISubtractionOperators&lt;T, T, T&gt;, IComparisonOperators&lt;T, T, bool&gt;
+{
+    public int Length { get; }
+    private readonly T[] _data;
+
+    public FenwickTree(int length)
+    {
+        if (length &lt; 0) throw new ArgumentOutOfRangeException(nameof(length));
+        Length = length;
+        _data = new T[length];
+    }
+
+    public void Add(int index, T value)
+    {
+        if (index &lt; 0 || Length &lt;= index) throw new ArgumentOutOfRangeException(nameof(index));
+        index++;
+        while (index &lt;= Length)
+        {
+            _data[index - 1] += value;
+            index += index &amp; -index;
+        }
+    }
+
+    public T Sum(int length)
+    {
+        if (length &lt; 0 || Length &lt; length) throw new ArgumentOutOfRangeException(nameof(length));
+        T s = default;
+        while (length &gt; 0)
+        {
+            s += _data[length - 1];
+            length -= length &amp; -length;
+        }
+
+        return s;
+    }
+
+    public T Sum(int left, int right)
+    {
+        if (left &lt; 0 || right &lt; left || Length &lt; right) throw new ArgumentOutOfRangeException();
+        return Sum(right) - Sum(left);
+    }
+
+    public int LowerBound(T value) =&gt; Bound(value, (x, y) =&gt; x &lt;= y);
+    public int UpperBound(T value) =&gt; Bound(value, (x, y) =&gt; x &lt; y);
+
+    private int Bound(T value, Func&lt;T, T, bool&gt; compare)
+    {
+        if (Length == 0 || compare(value, _data[0])) return 0;
+        var x = 0;
+        var r = 1;
+        while (r &lt; Length) r &lt;&lt;= 1;
+        for (var k = r; k &gt; 0; k &gt;&gt;= 1)
+        {
+            if (x + k - 1 &gt;= Length || compare(value, _data[x + k - 1])) continue;
+            value -= _data[x + k - 1];
+            x += k;
+        }
+
+        return x;
+    }
+}
+
+public static class Permutation
+{
+    public static bool NextPermutation(Span&lt;int&gt; indices)
+    {
+        var n = indices.Length;
+        var (i, j) = (n - 2, n - 1);
+        while (i &gt;= 0 &amp;&amp; indices[i] &gt;= indices[i + 1]) i--;
+        if (i == -1) return false;
+        while (j &gt; i &amp;&amp; indices[j] &lt;= indices[i]) j--;
+        (indices[i], indices[j]) = (indices[j], indices[i]);
+        indices[(i + 1)..].Reverse();
+        return true;
+    }
+
+    public static bool PreviousPermutation(Span&lt;int&gt; indices)
+    {
+        var n = indices.Length;
+        var (i, j) = (n - 2, n - 1);
+        while (i &gt;= 0 &amp;&amp; indices[i] &lt;= indices[i + 1]) i--;
+        if (i == -1) return false;
+        indices[(i + 1)..].Reverse();
+        while (j &gt; i &amp;&amp; indices[j - 1] &lt; indices[i]) j--;
+        (indices[i], indices[j]) = (indices[j], indices[i]);
+        return true;
+    }
+
+    public static IEnumerable&lt;IReadOnlyList&lt;int&gt;&gt; Generate(int n)
+    {
+        return Inner();
+
+        IEnumerable&lt;IReadOnlyList&lt;int&gt;&gt; Inner()
+        {
+            var indices = new int[n];
+            for (var i = 0; i &lt; indices.Length; i++) indices[i] = i;
+            do { yield return indices; } while (NextPermutation(indices));
+        }
+    }
+
+    public static IEnumerable&lt;IReadOnlyList&lt;int&gt;&gt; GenerateDescending(int n)
+    {
+        return Inner();
+
+        IEnumerable&lt;IReadOnlyList&lt;int&gt;&gt; Inner()
+        {
+            var indices = new int[n];
+            for (var i = 0; i &lt; indices.Length; i++) indices[i] = n - 1 - i;
+            do { yield return indices; } while (PreviousPermutation(indices));
+        }
+    }
+}
+</code></pre>
+</details>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

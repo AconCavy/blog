@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 251&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC251</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20220514-abc251/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC251">
+<meta property="og:description" content="AtCoder Beginner Contest 251&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20220514-abc251/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC251">
+<meta name="twitter:description" content="AtCoder Beginner Contest 251&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2022-05-14">
+        <meta property="article:modified_time" content="2022-05-14">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC251</h1>
+<p class="post-meta">
+    <time datetime="2022-05-14">2022&#x5E74;5&#x6708;14&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 251の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc251">https://atcoder.jp/contests/abc251</a></p>
+<h3><a href="https://atcoder.jp/contests/abc251/tasks/abc251_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/abc251/submissions/31659858">コンテスト提出</a></p>
+<p><code>S</code>を繰り返して長さ6以上の文字列を作成し、長さ6の文字を<code>SubString</code>や<code>Range</code>で作成します。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    var answer = S;
+    while (answer.Length &lt; 6)
+    {
+        answer += S;
+    }
+
+    answer = answer[0..6];
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc251/tasks/abc251_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/abc251/submissions/31659934">コンテスト提出</a></p>
+<p><code>1&lt;=i,j,k&lt;=N</code>の組み合わせのうち、<code>A[i]</code>、<code>A[i]+A[j]</code>、<code>A[i]+A[j]+A[k]</code>かつ<code>W</code>以下になる組み合わせを全探索し、重複をなくしたものが答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, W) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var set = new HashSet&lt;int&gt;();
+    for (var i = 0; i &lt; N; i++)
+    {
+        set.Add(A[i]);
+        for (var j = i + 1; j &lt; N; j++)
+        {
+            set.Add(A[i] + A[j]);
+            for (var k = j + 1; k &lt; N; k++)
+            {
+                set.Add(A[i] + A[j] + A[k]);
+            }
+        }
+    }
+
+    var answer = set.Count(x =&gt; x &lt;= W);
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc251/tasks/abc251_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/abc251/submissions/31664269">コンテスト提出</a></p>
+<p>各文字列において2番目以降のスコアを無視したとき、スコアが最大の文字列が何番目にでてくるかを解答します。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var sub = new (string S, int T)[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var (s, t) = Scanner.Scan&lt;string, int&gt;();
+        sub[i] = (s, t);
+    }
+
+    var dict = new Dictionary&lt;string, int&gt;();
+
+    for (var i = N - 1; i &gt;= 0; i--)
+    {
+        var (s, t) = sub[i];
+        dict[s] = t;
+    }
+
+    var max = -1;
+    var result = &quot;&quot;;
+    foreach (var (s, t) in dict)
+    {
+        if (max &lt; t)
+        {
+            max = t;
+            result = s;
+        }
+    }
+
+    for (var i = 0; i &lt; N; i++)
+    {
+        if (result == sub[i].S)
+        {
+            Console.WriteLine(i + 1);
+            return;
+        }
+    }
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc251/tasks/abc251_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/abc251/submissions/31695211">復習提出</a></p>
+<ul>
+<li>なにこれ?????????</li>
+<li>フィボナッチ数列とかでどうにかならないか</li>
+<li><code>W=100,000</code>が解ければよさそう</li>
+</ul>
+<p><code>1-100</code>、<code>100-10000</code>、<code>10000-1000000</code>をカバーできれば全ての範囲をカバーできるようです。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var W = Scanner.Scan&lt;int&gt;();
+    var list = new List&lt;int&gt;();
+
+    for (var i = 1; i &lt;= 100; i++)
+    {
+        list.Add(i);
+        list.Add(i * 100);
+        list.Add(i * 10000);
+    }
+
+    Console.WriteLine(list.Count);
+    Console.WriteLine(string.Join(&quot; &quot;, list));
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc251/tasks/abc251_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/abc251/submissions/31695236">復習提出</a></p>
+<ul>
+<li>二部探索?</li>
+<li>動的計画法?</li>
+<li><code>i=1</code>と<code>i=N</code>の処理をどうするか</li>
+</ul>
+<p><code>i=1</code>を採用したときと<code>i=N</code>を採用したときの2つのパターンで動的計画法を解くことが解法でした。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var A = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    const long inf = (long)1e18;
+
+    var answer = inf;
+    for (var k = 0; k &lt; 2; k++)
+    {
+        var dp = new long[N + 10, 2];
+        if (k == 0)
+        {
+            dp[1, 0] = 0;
+            dp[1, 1] = inf;
+        }
+        else
+        {
+            dp[1, 0] = inf;
+            dp[1, 1] = A[0];
+        }
+
+        for (var i = 1; i &lt; N; i++)
+        {
+            dp[i + 1, 0] = dp[i, 1];
+            dp[i + 1, 1] = Math.Min(dp[i, 0], dp[i, 1]) + A[i];
+        }
+
+        if (k == 0) answer = Math.Min(answer, dp[N, 1]);
+        else answer = Math.Min(answer, Math.Min(dp[N, 0], dp[N, 1]));
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

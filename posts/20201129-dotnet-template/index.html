@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="&#x7AF6;&#x30D7;&#x30ED;&#x7528;&#x306E;&#x30D7;&#x30ED;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30C6;&#x30F3;&#x30D7;&#x30EC;&#x30FC;&#x30C8; &#x3092;&#x6574;&#x5099;&#x3057;&#x305F;&#x306E;&#x3067;&#x3001; dotnet new &#x306E;&#x30AB;&#x30B9;&#x30BF;&#x30E0;&#x30C6;&#x30F3;&#x30D7;&#x30EC;&#x30FC;&#x30C8;&#x4F5C;&#x6210;&#x306E;&#x5099;&#x5FD8;&#x9332;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - dotnet new&#x306E;&#x30AB;&#x30B9;&#x30BF;&#x30E0;&#x30C6;&#x30F3;&#x30D7;&#x30EC;&#x30FC;&#x30C8;</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20201129-dotnet-template/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - dotnet new&#x306E;&#x30AB;&#x30B9;&#x30BF;&#x30E0;&#x30C6;&#x30F3;&#x30D7;&#x30EC;&#x30FC;&#x30C8;">
+<meta property="og:description" content="&#x7AF6;&#x30D7;&#x30ED;&#x7528;&#x306E;&#x30D7;&#x30ED;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30C6;&#x30F3;&#x30D7;&#x30EC;&#x30FC;&#x30C8; &#x3092;&#x6574;&#x5099;&#x3057;&#x305F;&#x306E;&#x3067;&#x3001; dotnet new &#x306E;&#x30AB;&#x30B9;&#x30BF;&#x30E0;&#x30C6;&#x30F3;&#x30D7;&#x30EC;&#x30FC;&#x30C8;&#x4F5C;&#x6210;&#x306E;&#x5099;&#x5FD8;&#x9332;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20201129-dotnet-template/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - dotnet new&#x306E;&#x30AB;&#x30B9;&#x30BF;&#x30E0;&#x30C6;&#x30F3;&#x30D7;&#x30EC;&#x30FC;&#x30C8;">
+<meta name="twitter:description" content="&#x7AF6;&#x30D7;&#x30ED;&#x7528;&#x306E;&#x30D7;&#x30ED;&#x30B8;&#x30A7;&#x30AF;&#x30C8;&#x30C6;&#x30F3;&#x30D7;&#x30EC;&#x30FC;&#x30C8; &#x3092;&#x6574;&#x5099;&#x3057;&#x305F;&#x306E;&#x3067;&#x3001; dotnet new &#x306E;&#x30AB;&#x30B9;&#x30BF;&#x30E0;&#x30C6;&#x30F3;&#x30D7;&#x30EC;&#x30FC;&#x30C8;&#x4F5C;&#x6210;&#x306E;&#x5099;&#x5FD8;&#x9332;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2020-11-29">
+        <meta property="article:modified_time" content="2020-12-08">
+        <meta property="article:tag" content="dotnet">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>dotnet new&#x306E;&#x30AB;&#x30B9;&#x30BF;&#x30E0;&#x30C6;&#x30F3;&#x30D7;&#x30EC;&#x30FC;&#x30C8;</h1>
+<p class="post-meta">
+    <time datetime="2020-11-29">2020&#x5E74;11&#x6708;29&#x65E5;&#x65E5;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/dotnet/">dotnet</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p><a href="https://github.com/AconCavy/CompetitiveProgrammingTemplateCSharp">競プロ用のプロジェクトテンプレート</a>を整備したので、<code>dotnet new</code>のカスタムテンプレート作成の備忘録です。</p>
+<h2>dotnet new のカスタムテンプレートとは</h2>
+<p>公式の情報は<a href="https://docs.microsoft.com/ja-jp/dotnet/core/tools/custom-templates">こちら</a></p>
+<p>.NETのプロジェクトを作成する際、<code>dotnet</code>コマンドを利用してプロジェクトを生成します。
+例えば、コンソールアプリケーションを作成する場合、</p>
+<pre><code class="language-sh">dotnet new console -n Sample
+</code></pre>
+<p>のようなコマンドを実行することで、<code>Sample</code>という名称のプロジェクトが作成されます。
+これは、<code>dotnet new</code>コマンドで、<code>console</code>というデフォルトテンプレートを使ってプロジェクトを生成するという意味になります。</p>
+<p>この<code>dotnet new</code>コマンドに、プロジェクトやスクリプトをカスタムテンプレートとして登録しておくことで、プロジェクトやファイルの作成を使いまわすことができます。</p>
+<p>既定のテンプレートとして、<code>dotnet new</code>コマンドに<code>-l|--list</code>オプションをつけて実行すると、現在インストールされている<code>dotnet new</code>コマンドで生成できるテンプレートを確認することができます。</p>
+<pre><code class="language-sh">dotnet new -l
+</code></pre>
+<h2>作ってみる</h2>
+<p>テンプレートの基本として、テンプレート化したいプロジェクトのディレクトリ下に、<code>.template.config</code>のディレクトリを作成し、さらにその下に、<code>template.json</code>を作成します。
+そして、<code>template.json</code>にプロパティを設定し、<code>dotnet new</code>コマンドを使ってインストールすることで、テンプレートを使うことができるようになります。</p>
+<pre><code class="language-sh">dotnet new -i path-to-template
+</code></pre>
+<p>競技プロ用のプロジェクトテンプレートでは、次の3つをテンプレートとして準備します。</p>
+<ul>
+<li>プロジェクト</li>
+<li>解答用のクラス</li>
+<li>テスト用のクラス</li>
+</ul>
+<h3>プロジェクトのテンプレート</h3>
+<p>プロジェクトでは、解答用のクラスとテスト用クラスを配置するための骨組みとしてのプロジェクトを生成するようにします。</p>
+<pre><code class="language-text">Template.Project/
+    |
+    |- Tasks/
+    |    |
+    |    |- Tasks.csproj
+    |
+    |- Tests/
+    |    |
+    |    |- Tester.cs
+    |    |- Tests.csproj
+    |
+    |- Template.Project.sln
+</code></pre>
+<p>このプロジェクトをベースとして、<code>Project/</code>下に<code>.template.config/</code>ディレクトリを作成し、その下に<code>template.json</code>を作成します。</p>
+<pre><code class="language-text">Template.Project/
+    |
+    |- .template.config
+    |    |
+    |    |- template.json
+    ...
+</code></pre>
+<p><code>template.json</code>では、次のメンバを記述します。</p>
+<table>
+<thead>
+<tr>
+<th align="center">メンバ</th>
+<th align="left">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code>$schema</code></td>
+<td align="left"><code>template.json</code>のスキーマ</td>
+</tr>
+<tr>
+<td align="center"><code>author</code></td>
+<td align="left">テンプレートの作成者</td>
+</tr>
+<tr>
+<td align="center"><code>classfication</code></td>
+<td align="left">テンプレートの種類</td>
+</tr>
+<tr>
+<td align="center"><code>tags</code></td>
+<td align="left">テンプレートのタグ</td>
+</tr>
+<tr>
+<td align="center"><code>identity</code></td>
+<td align="left">テンプレートの識別子</td>
+</tr>
+<tr>
+<td align="center"><code>name</code></td>
+<td align="left">テンプレートの名前</td>
+</tr>
+<tr>
+<td align="center"><code>shortName</code></td>
+<td align="left"><code>dotnet new</code> で指定する際の名前 (例: <code>dotnet new cpproj</code>)</td>
+</tr>
+<tr>
+<td align="center"><code>sourceName</code></td>
+<td align="left">テンプレート使用時に置き換える文字列  (<code>dotnet new</code>コマンドに、<code>-n|--name</code>オプションで名前を指定することで、指定された文字列を全てその名前に置換することができます)</td>
+</tr>
+<tr>
+<td align="center"><code>preferNameDirectory</code></td>
+<td align="left">出力先ディレクトリがない場合テンプレートのディレクトリを作成するか (既定値: false)</td>
+</tr>
+</tbody>
+</table>
+<p>例えば、上記のプロジェクトでは次のような<code>json</code>を記述します。</p>
+<pre><code class="language-json">{
+    &quot;$schema&quot;: &quot;http://json.schemastore.org/template&quot;,
+    &quot;author&quot;: &quot;AconCavy&quot;,
+    &quot;classifications&quot;: [
+        &quot;C#&quot;,
+        &quot;Console&quot;
+    ],
+    &quot;tags&quot;: {
+        &quot;language&quot;: &quot;C#&quot;,
+        &quot;type&quot;: &quot;project&quot;
+    },
+    &quot;name&quot;: &quot;Template Project&quot;,
+    &quot;identity&quot;: &quot;AconCavy.Template.Project&quot;,
+    &quot;shortName&quot;: &quot;cpproj&quot;,
+    &quot;sourceName&quot;: &quot;Template.Project&quot;,
+    &quot;preferNameDirectory&quot;: true
+}
+</code></pre>
+<p><code>sourceName</code>に設定した文字列は、テンプレート以下のすべての対象の文字列が置換されるため、<code>dotnet new cpproj -n Sample</code>を実行した場合、<code>Template.Project/</code>ディレクトリ、<code>Template.Project.sln</code>が<code>Sample/</code>ディレクトリ、<code>Sample.sln</code>に置換されて生成されます。ファイル内の文字列も置換されるため注意が必要です。</p>
+<p>この状態で、<code>dotnet new -i path-to-template</code>コマンドでインストールし、<code>dotnet new cpproj -n Sample</code>を実行することで、上記のプロジェクトテンプレートをもとに以下のようなプロジェクトが生成されます。</p>
+<pre><code class="language-text">Sample/
+    |
+    |- Tasks/
+    |    |
+    |    |- Tasks.csproj
+    |
+    |- Tests/
+    |    |
+    |    |- Tester.cs
+    |    |- Tests.csproj
+    |
+    |- Sample.sln
+</code></pre>
+<h4>コマンドの追加オプション</h4>
+<p>また、<code>Task.csproj</code>と<code>Tests.csproj</code>のターゲットフレームワークをテンプレート生成時に指定できるようにするため、<code>dotnet new cpproj</code>コマンドにオプションを追加します。</p>
+<p>まず、<code>.template.config</code>下に<code>dotnetcli.host.json</code>を追加します。
+<code>symbolInfo</code>メンバに、<code>longName</code>のオプションに<code>framework</code>を、<code>shortName</code>に<code>f</code>をもった<code>Framework</code>というメンバを追加します。
+追加することで、<code>dotnet new cpproj</code>にオプションとして、<code>-f|--framework</code>のオプションを付与することができるようになります。</p>
+<pre><code class="language-json">{
+    &quot;$schema&quot;: &quot;http://json.schemastore.org/dotnetcli.host&quot;,
+    &quot;symbolInfo&quot;: {
+        &quot;Framework&quot;: {
+            &quot;longName&quot;: &quot;framework&quot;,
+            &quot;shortName&quot;: &quot;f&quot;
+        }
+    }
+}
+</code></pre>
+<p>次に<code>template.json</code>に<code>symbols</code>というメンバを追加し、ここに先ほど定義した<code>Framework</code>メンバを追加します。
+ここではオプションの振る舞いを定義します。</p>
+<p>今回はターゲットフレームワークを<code>.NET 5</code>と<code>.NET Core 3.1</code>を選択肢として定義します。
+<code>datatype</code>を<code>choice</code>にして、<code>choices</code>に選択肢を定義します。
+<code>csproj</code>の<code>TargetFramework</code>に指定する文字列として、<code>.NET 5</code>の場合は<code>net5.0</code>、<code>.NET Core 3.1</code>の場合は<code>netcoreapp3.1</code>を<code>choice</code>に設定します。
+<code>replaces</code>に置換する文字列を、<code>defaultValue</code>にオプションを指定しない場合の文字列を設定します。</p>
+<pre><code class="language-json">{
+    ...
+    &quot;symbols&quot;: {
+        &quot;Framework&quot;: {
+            &quot;type&quot;: &quot;parameter&quot;,
+            &quot;description&quot;: &quot;The target framework for the project.&quot;,
+            &quot;datatype&quot;: &quot;choice&quot;,
+            &quot;choices&quot;: [
+                {
+                    &quot;choice&quot;: &quot;net5.0&quot;,
+                    &quot;description&quot;: &quot;Target net5.0&quot;
+                },
+                {
+                    &quot;choice&quot;: &quot;netcoreapp3.1&quot;,
+                    &quot;description&quot;: &quot;Target netcoreapp3.1&quot;
+                }
+            ],
+            &quot;replaces&quot;: &quot;netcoreapp3.1&quot;,
+            &quot;defaultValue&quot;: &quot;netcoreapp3.1&quot;
+        }
+    },
+    ...
+}
+</code></pre>
+<p>そして、<code>Tasks.csproj</code>と<code>Tests.csproj</code>の<code>TargetFramework</code>に<code>replaces</code>で設定した文字列を設定します。</p>
+<pre><code class="language-xml">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    ...
+    &lt;TargetFramework&gt;netcoreapp3.1&lt;/TargetFramework&gt;
+    ...
+  &lt;/PropertyGroup&gt;
+  ...
+
+&lt;/Project&gt;
+
+</code></pre>
+<p>この状態で、<code>dotnet new cpproj -n Sample -f net5.0</code>を実行することで、<code>TargetFramework</code>に<code>net5.0</code>が設定されたプロジェクトを生成することができます。</p>
+<h3>解答用のクラスとテスト用のクラスのテンプレート</h3>
+<p>単一のファイルのみ生成するように、テンプレートを構築します。</p>
+<pre><code class="language-text">Template.Solver/
+    |
+    |- .template.config/
+    |    |
+    |    |- template.json
+    |
+    |- Template.Solver.cs
+
+Template.Tests/
+    |
+    |- .template.config/
+    |    |
+    |    |- template.json
+    |
+    |- Template.TestsTests.cs
+</code></pre>
+<p>プロジェクトのテンプレートの作り方と同様に、<code>template.json</code>を記述しますが、単一ファイルのみ生成させるため、<code>preferNameDirectory</code>を削除、または<code>false</code>にします。</p>
+<p>解答用の<code>sourceName</code>を<code>Template.Solver</code>に、テスト用の<code>sourceName</code>を<code>Template.Tests</code>にすることで、<code>dotnet new</code>コマンドの<code>-n|--name</code>オプションに<code>Sample</code>を指定すると、それぞれ<code>Sample.cs</code>と<code>SampleTests.cs</code>が生成されます。</p>
+<h3>プロジェクトのパッケージ化</h3>
+<p>テンプレートが3つ用意できましたが、テンプレートをインストールする際にはそれぞれ個別にインストールが必要となります。
+そのため、3つのテンプレートまとめて、1つの<code>nuget</code>パッケージを生成します。
+3つのディレクトリを一つのディレクトリにまとめ、そのディレクトリと同じ階層に<code>csproj</code>ファイルを生成します。</p>
+<pre><code class="language-text">CPTemplate/
+    |
+    |- content/
+    |    |
+    |    |- Template.Project/
+    |    |- Template.Solver/
+    |    |- Template.Tests/
+    |
+    |- CPTemplate.csproj
+</code></pre>
+<p>ディレクトリを整理したら、<code>CPTemplate.csproj</code>を編集し、ビルド情報を定義します。</p>
+<table>
+<thead>
+<tr>
+<th align="center">メンバ</th>
+<th align="left">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><code>PackageType</code></td>
+<td align="left"><code>nuget</code>パッケージタイプ</td>
+</tr>
+<tr>
+<td align="center"><code>PackageVersion</code></td>
+<td align="left">パッケージのバージョン</td>
+</tr>
+<tr>
+<td align="center"><code>PackageId</code></td>
+<td align="left">パッケージの識別子</td>
+</tr>
+<tr>
+<td align="center"><code>Title</code></td>
+<td align="left">パッケージの名称</td>
+</tr>
+<tr>
+<td align="center"><code>Authors</code></td>
+<td align="left">パッケージの作成者</td>
+</tr>
+<tr>
+<td align="center"><code>Description</code></td>
+<td align="left">パッケージの説明</td>
+</tr>
+<tr>
+<td align="center"><code>PackageTags</code></td>
+<td align="left">パッケージのタグ</td>
+</tr>
+<tr>
+<td align="center"><code>TargetFramework</code></td>
+<td align="left">パッケージをビルドするためのターゲットフレームワーク</td>
+</tr>
+<tr>
+<td align="center"><code>PackageProjectUrl</code></td>
+<td align="left">プロジェクトURL</td>
+</tr>
+<tr>
+<td align="center"><code>IncludeBuildOutput</code></td>
+<td align="left">ビルド時に生成されるファイルをパッケージに含めるか</td>
+</tr>
+<tr>
+<td align="center"><code>ContentTargetFolders</code></td>
+<td align="left">パッケージ化するプロジェクトのルートが<code>content</code>か<code>contentFiles</code>以外の場合は設定する</td>
+</tr>
+<tr>
+<td align="center"><code>Content</code></td>
+<td align="left">パッケージに含めるファイルや除くファイルを設定する</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-xml">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;PackageType&gt;Template&lt;/PackageType&gt;
+    &lt;PackageVersion&gt;1.0&lt;/PackageVersion&gt;
+    &lt;PackageId&gt;AconCavy.Templates&lt;/PackageId&gt;
+    &lt;Title&gt;Templates&lt;/Title&gt;
+    &lt;Authors&gt;AconCavy&lt;/Authors&gt;
+    &lt;Description&gt;sample template.&lt;/Description&gt;
+    &lt;PackageTags&gt;dotnet-new;templates;competitive-programming&lt;/PackageTags&gt;
+    &lt;TargetFramework&gt;netcoreapp3.1&lt;/TargetFramework&gt;
+    &lt;PackageProjectUrl&gt;https://github.com/AconCavy/CompetitiveProgrammingTemplateCSharp&lt;/PackageProjectUrl&gt;
+
+    &lt;IncludeBuildOutput&gt;false&lt;/IncludeBuildOutput&gt;
+    &lt;ContentTargetFolders&gt;content&lt;/ContentTargetFolders&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;Content Include=&quot;content/**/*&quot; Exclude=&quot;content/**/bin/**;content/**/obj/**&quot; /&gt;
+    &lt;Compile Remove=&quot;**/*&quot; /&gt;
+  &lt;/ItemGroup&gt;
+
+&lt;/Project&gt;
+</code></pre>
+<p>また、それぞれのテンプレートの<code>template.json</code>に<code>groupIdentity</code>を追加します。</p>
+<pre><code class="language-json">// Project
+&quot;groupIdentity&quot;: &quot;AconCavy.Templates.Project&quot;
+
+// Solver
+&quot;groupIdentity&quot;: &quot;AconCavy.Templates.Solver&quot;
+
+// Tests
+&quot;groupIdentity&quot;: &quot;AconCavy.Templates.Tests&quot;
+</code></pre>
+<p><code>dotnet pack</code>コマンドを実行することで<code>nuget</code>パッケージを生成することができます。</p>
+<pre><code class="language-sh">dotnet pack
+</code></pre>
+<p>実行後、<code>bin/Debug/</code>下に<code>{PackageId}.{PackageVersion}.nupkg</code>が生成されます。</p>
+<pre><code class="language-text">CPTemplate/
+    |
+    |- bin/
+    |    |
+    |    |- Debug/
+    |    |    |
+    |    |    |- AconCavy.Templates.1.0.0.nupkg
+    ...
+</code></pre>
+<p>この<code>nupkg</code>を<code>dotnet new</code>コマンドでインストールすることで、3つのテンプレートを1回でインストールすることができます。</p>
+<pre><code class="language-sh">dotnet new -i ./bin/Debug/AconCavy.Templates.1.0.0.nupkg
+</code></pre>
+<h2>まとめ</h2>
+<p><code>dotnet new</code>のカスタムテンプレートの作り方と、テンプレートのパッケージ化の手順をまとめました。</p>
+<ul>
+<li>テンプレートのルートに<code>.template.config</code>ディレクトリを作成し、内に<code>template.json</code>を作成する。</li>
+<li>テンプレートが複数ある場合は1つのディレクトリにまとめ、<code>dotnet pack</code>コマンドでパッケージ化する。</li>
+</ul>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

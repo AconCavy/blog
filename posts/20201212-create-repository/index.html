@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="&#x30EA;&#x30DD;&#x30B8;&#x30C8;&#x30EA;&#x3092;&#x4F5C;&#x6210;&#x3057;&#x305F;&#x3068;&#x304D;&#x306B;&#x3084;&#x3063;&#x3066;&#x304A;&#x304F;&#x3068;&#x5F8C;&#x3005;&#x697D;&#x306B;&#x306A;&#x308B;&#x304B;&#x3082;&#x3057;&#x308C;&#x306A;&#x3044;&#x3053;&#x3068;&#x3092;&#x307E;&#x3068;&#x3081;&#x305F;&#x30E1;&#x30E2;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - &#x30EA;&#x30DD;&#x30B8;&#x30C8;&#x30EA;&#x3092;&#x4F5C;&#x6210;&#x3057;&#x305F;&#x3068;&#x304D;&#x306B;&#x3084;&#x3063;&#x3066;&#x304A;&#x304D;&#x305F;&#x3044;&#x3053;&#x3068;</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20201212-create-repository/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - &#x30EA;&#x30DD;&#x30B8;&#x30C8;&#x30EA;&#x3092;&#x4F5C;&#x6210;&#x3057;&#x305F;&#x3068;&#x304D;&#x306B;&#x3084;&#x3063;&#x3066;&#x304A;&#x304D;&#x305F;&#x3044;&#x3053;&#x3068;">
+<meta property="og:description" content="&#x30EA;&#x30DD;&#x30B8;&#x30C8;&#x30EA;&#x3092;&#x4F5C;&#x6210;&#x3057;&#x305F;&#x3068;&#x304D;&#x306B;&#x3084;&#x3063;&#x3066;&#x304A;&#x304F;&#x3068;&#x5F8C;&#x3005;&#x697D;&#x306B;&#x306A;&#x308B;&#x304B;&#x3082;&#x3057;&#x308C;&#x306A;&#x3044;&#x3053;&#x3068;&#x3092;&#x307E;&#x3068;&#x3081;&#x305F;&#x30E1;&#x30E2;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20201212-create-repository/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - &#x30EA;&#x30DD;&#x30B8;&#x30C8;&#x30EA;&#x3092;&#x4F5C;&#x6210;&#x3057;&#x305F;&#x3068;&#x304D;&#x306B;&#x3084;&#x3063;&#x3066;&#x304A;&#x304D;&#x305F;&#x3044;&#x3053;&#x3068;">
+<meta name="twitter:description" content="&#x30EA;&#x30DD;&#x30B8;&#x30C8;&#x30EA;&#x3092;&#x4F5C;&#x6210;&#x3057;&#x305F;&#x3068;&#x304D;&#x306B;&#x3084;&#x3063;&#x3066;&#x304A;&#x304F;&#x3068;&#x5F8C;&#x3005;&#x697D;&#x306B;&#x306A;&#x308B;&#x304B;&#x3082;&#x3057;&#x308C;&#x306A;&#x3044;&#x3053;&#x3068;&#x3092;&#x307E;&#x3068;&#x3081;&#x305F;&#x30E1;&#x30E2;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2020-12-12">
+        <meta property="article:modified_time" content="2020-12-13">
+        <meta property="article:tag" content="Git">
+        <meta property="article:tag" content="GitHub">
+        <meta property="article:tag" content="GitHub Actions">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>&#x30EA;&#x30DD;&#x30B8;&#x30C8;&#x30EA;&#x3092;&#x4F5C;&#x6210;&#x3057;&#x305F;&#x3068;&#x304D;&#x306B;&#x3084;&#x3063;&#x3066;&#x304A;&#x304D;&#x305F;&#x3044;&#x3053;&#x3068;</h1>
+<p class="post-meta">
+    <time datetime="2020-12-12">2020&#x5E74;12&#x6708;12&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/git/">Git</a></li>
+            <li><a href="/tags/github/">GitHub</a></li>
+            <li><a href="/tags/github-actions/">GitHub Actions</a></li>
+    </ul>
+<article class="post-content"><h2>これ何</h2>
+<p>リポジトリを作成したときにやっておくと後々楽になるかもしれないことをまとめたメモです。</p>
+<h2>開発環境ごとの差異をなくすために</h2>
+<p>開発者によってOSやエディタ等の開発環境が異なるのでルールを決めます。</p>
+<h3>git config</h3>
+<p>WindowsとMacOS / LinuxではOSにより行の終端が異なるため、何も変更していないつもりでも、OSが異なるとdiffが発生してしまう場合があります。それを避けるために、Gitの設定でbranchをcheckoutしたときに、ファイルをどの形式で認識するかを設定します。</p>
+<p><code>core.autocrlf</code>を<code>true</code>にすると、ファイル形式が<code>CRLF</code>と<code>LF</code>のどちらであってもcheckout時に<code>CRLF</code>に変換され、commit時には自動的に<code>LF</code>へと変換されます。
+また、<code>core.autocrlf</code>を<code>input</code>にすると、<code>LF</code>のままcheckoutとcommitが行われます。
+そのため、Windowsでは<code>true</code>、MacOS / Linuxでは<code>input</code>を指定しておくといいでしょう。</p>
+<ul>
+<li>Windows</li>
+</ul>
+<pre><code class="language-powershell">git config --global core.autocrlf true
+</code></pre>
+<ul>
+<li>Mac OS / Linux</li>
+</ul>
+<pre><code class="language-sh">git config --global core.autocrlf input
+</code></pre>
+<h3>.gitattributes</h3>
+<p>リポジトリ単位で行の終端処理を行う場合は、<code>.gitattributes</code>をリポジトリのルートに作成して設定を行うことで、<code>core.autocrlf</code>を設定していない開発者がいてもGitが自動的にファイルの終端を変更してくれます。</p>
+<pre><code class="language-text">* text=auto
+</code></pre>
+<p><code>.gitattributes</code>には<a href="https://git-lfs.github.com/">GitLFS</a>の設定をすることもできるので、音声や画像、データセットなどの容量が大きなファイルはLFSの設定をするといいかもしれません。</p>
+<p>その他詳しくは<a href="https://docs.github.com/ja/free-pro-team@latest/github/using-git/configuring-git-to-handle-line-endings">こちら (GitHub Docs, 行終端を処理するようGitを設定する)</a></p>
+<h3>.gitignore</h3>
+<p>プロジェクトの生成物やエディタが生成するファイルなど、プロジェクトに関わりのないファイルやディレクトリを指定しましょう。</p>
+<p>エディタの設定ファイルに関しては、リポジトリに開発者ごとのエディタ設定を無視させるのではなく、開発者自身が<code>.gitignore_global</code>を設定した方がいいかもしれません。</p>
+<ul>
+<li>Windows</li>
+</ul>
+<pre><code class="language-powershell">git config --global core.excludesfile core.excludesfile path/to/.gitignore_global
+</code></pre>
+<ul>
+<li>MacOS / Linux</li>
+</ul>
+<pre><code class="language-sh">git config --global core.excludesfile core.excludesfile ~/.gitignore_global
+</code></pre>
+<h3>.editorconfig</h3>
+<p>エディタによってインデントのサイズやコードスタイルなどのフォーマットの設定が変わります。ファイルごとにバラバラなフォーマットが適用されてしまうことを避けるために<a href="https://editorconfig.org/">EditorConfig</a>を利用して、フォーマットスタイルを統一させます。EditorConfigはJetbrainsのIDEやVisualStudio等のIDEでは標準で搭載しており、Visual Studio Codeなどのエディタでもプラグインをインストールすることで利用することができるようになります。</p>
+<p><code>.editorconfig</code>を作成し、エディタのフォーマット機能やEditorConfig対応のcliを利用することで、そのリポジトリのファイルを決まったルールでフォーマットすることができます。</p>
+<pre><code class="language-text">root = true
+
+## すべてのファイル
+[*]
+end_of_line = lf              ## フォーマット時に終端をLFに変換 .gitattributesで指定してるならいらないかも
+charset = utf-8
+insert_final_newline = true   ## ファイルの最後に改行
+indent_style = space          ## インデントはスペースで
+indent_size = 4               ## インデント4
+
+## jsonとymlファイル
+[*.{json, yml}]
+indent_size = 2               ## インデント2
+...
+</code></pre>
+<h2>CI / CD</h2>
+<p>Unit Testや正しくファイルがフォーマットされているかのチェック、Releaseの作成、デプロイ等を自動化することによって、繰り返しの作業が楽になるので可能ならやっておきたいです。</p>
+<p>以下dotnetのプロジェクトをGitHub ActionsでWorkflowを構築した場合の場合</p>
+<h3>Unit test</h3>
+<p>GitHub Workflowの<code>.NET Core</code>を選択すれば必要最低限のWorkflowは実現できます。</p>
+<p>リポジトリにコミットされた際にテストを実行し、一つでもテストが通らなかった場合は以下のように確認することができます。</p>
+<pre><code class="language-yml">name: Unit Test
+
+on: [push, pull_request]
+
+jobs:
+  test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Setup .NET 5
+      uses: actions/setup-dotnet@v1
+      with:
+        dotnet-version: 5.0.x
+    - name: Install dependencies
+      run: dotnet restore
+    - name: Build
+      run: dotnet build --configuration Release --no-restore
+    - name: Test
+      run: dotnet test --no-restore --verbosity normal
+</code></pre>
+<p><img src="/assets/images/gha_test_fail.webp" alt="github action test failed" /></p>
+<h3>Code format</h3>
+<p>EditorConfigを設定しているとdotnet toolの<code>dotnet-format</code>を使うことでEditorConfigに合ったファイルのフォーマットの確認ができます。</p>
+<pre><code class="language-sh">dotnet tool update -g dotnet-format
+dotnet format --check
+</code></pre>
+<p>GitHub Workflowの<code>.NET Core</code>をベースにフォーマットを実行し、1つでもファイルがフォーマットされればWorkflowを失敗させるWorkflowを作成します。</p>
+<pre><code class="language-yml">name: Lint
+
+on: [push, pull_request]
+
+jobs:
+  format:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Setup .NET Core
+      uses: actions/setup-dotnet@v1
+      with:
+        dotnet-version: 5.0.x
+    - name: Install dotnet-format
+      run: dotnet tool update -g dotnet-format
+    - name: Lint
+      run: dotnet format --check --verbosity diagnostic
+</code></pre>
+<p><img src="/assets/images/gha_lint_fail.webp" alt="github action lint failed" /></p>
+<h2>Releaseの作成</h2>
+<p>Releaseでは、Release用のTagがpushされたときに成果物をリポジトリのReleaseにアップロードします。次の例では.dllファイルをアップロードします。</p>
+<pre><code class="language-yml">name: Release
+
+on:
+  push:
+    tags: 
+    - 'v[0-9]+.[0-9]+.[0-9]+*' ## v0.0.1のようなTagがpushされたとき
+
+jobs:  
+  release:
+    runs-on: ubuntu-latest
+    needs: [test]
+    
+    steps:
+    
+    ## Build
+    - uses: actions/checkout@v2
+    - name: Setup .NET 5
+      uses: actions/setup-dotnet@v1
+      with:
+        dotnet-version: 5.0.x
+    - name: Build
+      run: dotnet build -c Release
+    
+    ## リリースを作成
+    - name: Create Release 
+      id: create_release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ github.ref }}
+        release_name: ${{ github.ref }}
+        ## body |
+        ## hoge hoge ## Releaseコメント
+        draft: false
+        prerelease: false
+
+    ## リリースの成果物にHello.dllを追加
+    - name: Upload Release Asset
+      id: upload-release-asset 
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: ./src/Hello/bin/Release/net5.0/Hello.dll
+        asset_name: Hello.dll
+        asset_content_type: application/octet-stream ## .dllファイルのcontent type
+</code></pre>
+<p>Workflowを実行すると次のようなReleaseが作成されます。</p>
+<p><img src="/assets/images/gha_release.webp" alt="github action release" /></p>
+<h2>まとめ</h2>
+<p>リポジトリを作った初めに設定を色々とやっておくと後々楽ができるかもしれません。
+開発環境の差異をなくすための設定だけでもやっておくと混沌度が下がると思います。</p>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

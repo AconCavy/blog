@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 284&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC284</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20230107-abc284/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC284">
+<meta property="og:description" content="AtCoder Beginner Contest 284&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20230107-abc284/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC284">
+<meta name="twitter:description" content="AtCoder Beginner Contest 284&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2023-01-07">
+        <meta property="article:modified_time" content="2023-01-07">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC284</h1>
+<p class="post-meta">
+    <time datetime="2023-01-07">2023&#x5E74;1&#x6708;7&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 284の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc284">https://atcoder.jp/contests/abc284</a></p>
+<h3><a href="https://atcoder.jp/contests/abc284/tasks/abc284_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC284/submissions/37794799">コンテスト提出</a></p>
+<p>文字列を配列に受け取り、その配列を逆順にしたものを出力します。
+インデックスを逆順に参照したり、<code>IEnumerable&lt;T&gt;</code>の<code>Reverse()</code>で逆順にしたものを得ることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var S = new string[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        S[i] = Scanner.Scan&lt;string&gt;();
+    }
+
+    Console.WriteLine(string.Join(Environment.NewLine, S.Reverse()));
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc284/tasks/abc284_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC284/submissions/37797656">コンテスト提出</a></p>
+<p><code>A</code>のうち奇数(2で割ったとき1余るもの)の個数を数え上げます。</p>
+<pre><code class="language-csharp">
+public static void Solve()
+{
+    var T = Scanner.Scan&lt;int&gt;();
+    while (T-- &gt; 0)
+    {
+        var N = Scanner.Scan&lt;int&gt;();
+        var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+        var answer = A.Count(x =&gt; x % 2 == 1);
+        Console.WriteLine(answer);
+    }
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc284/tasks/abc284_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC284/submissions/37800764">コンテスト提出</a></p>
+<p>始点を順に決めて幅優先探索を行ったり、<code>DisjointSetUnion</code>等のデータ構造を用いることで連結集合の個数を求めることができます。</p>
+<h4>始点を順に決めて幅優先探索する方法</h4>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var G = new List&lt;int&gt;[N].Select(_ =&gt; new List&lt;int&gt;()).ToArray();
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (u, v) = Scanner.Scan&lt;int, int&gt;();
+        u--; v--;
+        G[u].Add(v);
+        G[v].Add(u);
+    }
+
+    var answer = 0;
+    var queue = new Queue&lt;int&gt;();
+    var used = new bool[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        if (used[i]) continue;
+        answer++;
+        queue.Enqueue(i);
+        while (queue.Count &gt; 0)
+        {
+            var u = queue.Dequeue();
+            foreach (var v in G[u])
+            {
+                if (used[v]) continue;
+                used[v] = true;
+                queue.Enqueue(v);
+            }
+        }
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h4><code>DisjointSetUnion</code>を使う方法</h4>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var dsu = new DisjointSetUnion(N);
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (u, v) = Scanner.Scan&lt;int, int&gt;();
+        u--; v--;
+        dsu.Merge(u, v);
+    }
+
+    var answer = dsu.GetGroups().Count();
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc284/tasks/abc284_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC284/submissions/37847198">コンテスト提出</a></p>
+<p>ある素数<code>a</code>で<code>N</code>を割り切れる場合、<code>a</code>が<code>p</code>のときと<code>a</code>が<code>q</code>の二通りの可能性があります。
+<code>p==a</code>の場合、つまり<code>N/p%p==0</code>の場合は<code>q=N/p/p</code>となります。
+<code>q==a</code>の場合、つまり<code>N/q==p*p</code>の場合は<code>p=Sqrt(N/q)</code>となります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var T = Scanner.Scan&lt;int&gt;();
+    var primes = Prime.Sieve((int)3e7).Select(x =&gt; (long)x).ToArray();
+    while (T-- &gt; 0)
+    {
+        var N = Scanner.Scan&lt;long&gt;();
+        foreach (var p in primes)
+        {
+            if (N % p != 0) continue;
+            var n = N / p;
+            if (n % p == 0)
+            {
+                var q = n / p;
+                Console.WriteLine($&quot;{p} {q}&quot;);
+            }
+            else
+            {
+                bool F(long x) =&gt; x * x &lt;= n;
+                var q = BinarySearch((long)3e9, 1, F);
+                Console.WriteLine($&quot;{q} {p}&quot;);
+            }
+
+            break;
+        }
+    }
+}
+
+public static long BinarySearch(long ng, long ok, Func&lt;long, bool&gt; func)
+{
+    while (Math.Abs(ok - ng) &gt; 1)
+    {
+        var m = (ok + ng) / 2;
+        if (func(m)) ok = m;
+        else ng = m;
+    }
+
+    return ok;
+}
+
+public static class Prime
+{
+    public static IEnumerable&lt;int&gt; Sieve(int value)
+    {
+        if (value &lt; 2) yield break;
+        yield return 2;
+        var sieve = new bool[(value + 1) / 2];
+        for (var i = 1; i &lt; sieve.Length; i++)
+        {
+            if (sieve[i]) continue;
+            yield return i * 2 + 1;
+            for (var j = i; j &lt; sieve.Length; j += i * 2 + 1) sieve[j] = true;
+        }
+    }
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc284/tasks/abc284_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC284/submissions/37831298">コンテスト提出</a></p>
+<p>行きがけ順で深さ優先探索を行い、パスを数え上げることで答えを求めることができます。
+答えの上限は<code>1e6</code>なので、答えがそれ以上になる場合はその時点で深さ優先探索を打ち切ることで実行時間制限に間に合わせることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var G = new List&lt;int&gt;[N].Select(x =&gt; new List&lt;int&gt;()).ToArray();
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (u, v) = Scanner.Scan&lt;int, int&gt;();
+        u--;
+        v--;
+        G[u].Add(v);
+        G[v].Add(u);
+    }
+
+    const int inf = (int)1e6;
+
+    var used = new bool[N];
+    used[0] = true;
+    var answer = 0;
+
+    void Dfs(int u)
+    {
+        answer++;
+        if (answer &gt;= inf) return;
+        foreach (var v in G[u])
+        {
+            if (used[v]) continue;
+            used[v] = true;
+            Dfs(v);
+            used[v] = false;
+        }
+    }
+
+    Dfs(0);
+    answer = Math.Min(answer, inf);
+    Console.WriteLine(answer);
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

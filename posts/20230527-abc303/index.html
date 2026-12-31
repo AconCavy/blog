@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 303&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC303</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20230527-abc303/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC303">
+<meta property="og:description" content="AtCoder Beginner Contest 303&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20230527-abc303/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC303">
+<meta name="twitter:description" content="AtCoder Beginner Contest 303&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2023-05-27">
+        <meta property="article:modified_time" content="2023-05-27">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC303</h1>
+<p class="post-meta">
+    <time datetime="2023-05-27">2023&#x5E74;5&#x6708;27&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 303の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc303">https://atcoder.jp/contests/abc303</a></p>
+<h3><a href="https://atcoder.jp/contests/abc303/tasks/abc303_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC303/submissions/41726568">コンテスト提出</a></p>
+<p>両方の文字列の<code>1</code>を<code>l</code>に、<code>0</code>を<code>o</code>に変換した文字列が一致する場合、似た文字列となります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var S = Scanner.Scan&lt;string&gt;();
+    var T = Scanner.Scan&lt;string&gt;();
+    string F(string str) =&gt; str.Replace('1', 'l').Replace('0', 'o');
+    var answer = F(S) == F(T);
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc303/tasks/abc303_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC303/submissions/41733840">コンテスト提出</a></p>
+<p><code>G[x][y]</code>を番号<code>x</code>と番号<code>y</code>の人が隣り合ったことがあるかを判定する<code>bool</code>行列、<code>A[i][j]</code>を<code>u</code>、<code>A[i][j+1]</code>を<code>v</code>すると、<code>G[u][v]</code>と<code>G[v][u]</code>を<code>true</code>にすることができます。<br />
+そして、<code>u&lt;v</code>となる組み合わせのうち<code>G[u][v]</code>が<code>false</code>である組み合わせの数が答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var A = new int[M][].Select(_ =&gt; Scanner.ScanEnumerable&lt;int&gt;().ToArray()).ToArray();
+    var G = new bool[N, N];
+    for (var i = 0; i &lt; M; i++)
+    {
+        for (var j = 0; j + 1 &lt; N; j++)
+        {
+            var u = A[i][j] - 1;
+            var v = A[i][j + 1] - 1;
+            G[u, v] = true;
+            G[v, u] = true;
+        }
+    }
+
+    var answer = 0;
+    for (var i = 0; i &lt; N; i++)
+    {
+        for (var j = i + 1; j &lt; N; j++)
+        {
+            if (!G[i, j]) answer++;
+        }
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc303/tasks/abc303_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC303/submissions/41740054">コンテスト提出</a></p>
+<p>問題文の通りにシミュレーションを行います。
+ただし、<code>|x|,|y|&lt;=2e5</code>であるため、アイテムの位置を二次元座標を配列として管理してしまうと、計算量が<code>O(Max(|x|,|y|)^2)</code>となり実行時間制限に間に合いません。
+そのため、アイテムの位置を<code>Set</code>や<code>HashSet</code>などで管理することで、時間計算量<code>O(Nlog(M))</code>や<code>O(N)</code>で解くことができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M, H, K) = Scanner.Scan&lt;int, int, int, int&gt;();
+    var S = Scanner.Scan&lt;string&gt;();
+
+    var items = new HashSet&lt;(int X, int Y)&gt;();
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (x, y) = Scanner.Scan&lt;int, int&gt;();
+        items.Add((x, y));
+    }
+
+    (int Nx, int Ny) F(int x, int y, char c)
+    {
+        return c switch
+        {
+            'R' =&gt; (x + 1, y),
+            'L' =&gt; (x - 1, y),
+            'U' =&gt; (x, y + 1),
+            'D' =&gt; (x, y - 1),
+            _ =&gt; (x, y),
+        };
+    }
+
+    var (cx, cy) = (0, 0);
+    foreach (var c in S)
+    {
+        (cx, cy) = F(cx, cy, c);
+        H--;
+        if (H &lt; 0)
+        {
+            Console.WriteLine(&quot;No&quot;);
+            return;
+        }
+
+        if (items.Contains((cx, cy)) &amp;&amp; H &lt; K)
+        {
+            items.Remove((cx, cy));
+            H = K;
+        }
+    }
+
+    Console.WriteLine(&quot;Yes&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc303/tasks/abc303_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC303/submissions/41746026">コンテスト提出</a></p>
+<p>次のような動的計画法を解きます。</p>
+<pre><code class="language-text">dp[i,f] := i番目の文字を入力するときにCapsLockキーのランプがf(OFF|ON)のときの最短の時間
+</code></pre>
+<p>4種類の操作があり得ます。</p>
+<ul>
+<li>Xミリ秒でaキーを押す</li>
+<li>Yミリ秒でShiftキーとaキーを押す</li>
+<li>Zミリ秒でCapsLockキーを押した後にaキーを押す</li>
+<li>Zミリ秒でCapsLockキーを押した後にShiftキーとaキーを押す</li>
+</ul>
+<p>遷移としては次のようになります。</p>
+<pre><code class="language-text">初期値
+dp[0,OFF]   = 0
+dp[1,ON]    = INF
+
+S[i]がaのとき
+dp[i+1,OFF] = Min(dp[i+1,OFF], dp[i,OFF]+X)
+dp[i+1,ON]  = Min(dp[i+1,ON],  dp[i,ON] +Y)
+dp[i+1,ON]  = Min(dp[i+1,ON],  dp[i,OFF]+Z+Y)
+dp[i+1,OFF] = Min(dp[i+1,OFF], dp[i,ON] +Z+X)
+
+S[i]がAのとき
+dp[i+1,OFF] = Min(dp[i+1,OFF], dp[i,OFF]+Y)
+dp[i+1,ON]  = Min(dp[i+1,ON],  dp[i,ON] +Y)
+dp[i+1,ON]  = Min(dp[i+1,ON],  dp[i,OFF]+Z+X)
+dp[i+1,OFF] = Min(dp[i+1,OFF], dp[i,ON] +Z+Y)
+</code></pre>
+<p>まとめると次のようになります。</p>
+<pre><code class="language-text">S[i]がaのときf=0,Aのときf=1とする
+dp[i+1,f]   = Min(dp[i+1,f],   dp[i,f]  +X)
+dp[i+1,f^1] = Min(dp[i+1,f^1], dp[i,f^1]+Y)
+dp[i+1,f]   = Min(dp[i+1,f],   dp[i,f^1]+Z+X)
+dp[i+1,f^1] = Min(dp[i+1,f^1], dp[i,f]  +Z+Y)
+</code></pre>
+<p><code>N</code>文字目まで入力後の<code>Min(dp[N,OFF],dp[N,ON])</code>が答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (X, Y, Z) = Scanner.Scan&lt;long, long, long&gt;();
+    var S = Scanner.Scan&lt;string&gt;();
+    var N = S.Length;
+    var dp = new long[N + 1, 2];
+    const long Inf = (long)1e18;
+    for (var i = 0; i &lt;= N; i++)
+    {
+        dp[i, 0] = dp[i, 1] = Inf;
+    }
+
+    dp[0, 0] = 0;
+    for (var i = 0; i &lt; N; i++)
+    {
+        var f = S[i] == 'a' ? 0 : 1;
+        var g = f ^ 1;
+        dp[i + 1, f] = Math.Min(dp[i + 1, f], dp[i, f] + X);
+        dp[i + 1, g] = Math.Min(dp[i + 1, g], dp[i, g] + Y);
+        dp[i + 1, f] = Math.Min(dp[i + 1, f], dp[i, g] + Z + X);
+        dp[i + 1, g] = Math.Min(dp[i + 1, g], dp[i, f] + Z + Y);
+    }
+
+    var answer = Math.Min(dp[N, 0], dp[N, 1]);
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc303/tasks/abc303_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC303/submissions/41770653">コンテスト提出</a></p>
+<p>星の中心となる頂点は、葉となる頂点と辺で結ばれている頂点になります。<br />
+また、星の中心となる頂点と辺で結ばれている頂点はすべて葉である必要があります。<br />
+そのため、葉となる頂点<code>u</code>を順番に見ていき、その葉を含む星の中心となる頂点<code>v</code>と辺で結ばれている頂点<code>w</code>に結ばれている辺のうち、<code>v</code>以外の辺を全て取り除くことで、<code>v</code>の辺の数がレベルとなる星にすることができます。<br />
+また、グラフは木であるため、<code>w</code>と結ばれている辺を削除した頂点<code>x</code>は新しく葉となります。</p>
+<pre><code class="language-text">  u -- v -- w
+            |
+  z -- y -- x
+</code></pre>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var deg = new int[N];
+    var G = new HashSet&lt;int&gt;[N].Select(x =&gt; new HashSet&lt;int&gt;()).ToArray();
+    for (var i = 0; i &lt; N - 1; i++)
+    {
+        var (u, v) = Scanner.Scan&lt;int, int&gt;();
+        u--;
+        v--;
+        G[u].Add(v);
+        G[v].Add(u);
+        deg[u]++;
+        deg[v]++;
+    }
+
+    var queue = new Queue&lt;int&gt;();
+
+    for (var i = 0; i &lt; N; i++)
+    {
+        if (deg[i] == 1) queue.Enqueue(i);
+    }
+
+    var answer = new List&lt;int&gt;();
+    while (queue.Count &gt; 0)
+    {
+        var u = queue.Dequeue();
+        if (G[u].Count &lt; 1) continue;
+        var v = G[u].First();
+        var vd = G[v].Count;
+        answer.Add(vd);
+
+        var removed = new List&lt;(int, int)&gt;();
+        foreach (var w in G[v])
+        {
+            foreach (var x in G[w])
+            {
+                removed.Add((w, x));
+                deg[w]--;
+                deg[x]--;
+                queue.Enqueue(x);
+            }
+        }
+
+        foreach (var (x, y) in removed)
+        {
+            G[x].Remove(y);
+            G[y].Remove(x);
+        }
+    }
+
+    answer.Sort();
+    Console.WriteLine(string.Join(&quot; &quot;, answer));
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

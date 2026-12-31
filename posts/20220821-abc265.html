@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 265&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC265</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20220821-abc265/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC265">
+<meta property="og:description" content="AtCoder Beginner Contest 265&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20220821-abc265/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC265">
+<meta name="twitter:description" content="AtCoder Beginner Contest 265&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2022-08-21">
+        <meta property="article:modified_time" content="2022-08-21">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC265</h1>
+<p class="post-meta">
+    <time datetime="2022-08-21">2022&#x5E74;8&#x6708;21&#x65E5;&#x65E5;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 265の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc265">https://atcoder.jp/contests/abc265</a></p>
+<h3><a href="https://atcoder.jp/contests/abc265/tasks/abc265_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/abc265/submissions/34200512">コンテスト提出</a></p>
+<p>3個のりんごを<code>b</code>セット買ったとき、1個のりんごを<code>a=N-b*3</code>セット買うことができます。
+この<code>a</code>と<code>b</code>を全探索し、<code>a*X+b*Y</code>の最小を求めます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (X, Y, N) = Scanner.Scan&lt;int, int, int&gt;();
+    const int inf = (int)1e9;
+    var answer = inf;
+    for (var b = 0; b * 3 &lt;= N; b++)
+    {
+        var a = (N - b * 3);
+        var v = a * X + b * Y;
+        answer = Math.Min(answer, v);
+    }
+    Console.WriteLine(answer);
+}
+</code></pre>
+<p><code>X*3&gt;Y</code>で場合分けをして、時間計算量<code>O(1)</code>で解くこともできます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (X, Y, N) = Scanner.Scan&lt;int, int, int&gt;();
+    var answer = X * 3 &gt; Y ? (N / 3) * Y + N % 3 * X : X * N;
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc265/tasks/abc265_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/abc265/submissions/34206744">コンテスト提出</a></p>
+<p>愚直にシミュレーションを行い、<code>現在の持ち時間-A[i]</code>が<code>0</code>以下になれば、答えは<code>No</code>となります。
+1回の移動あたりのボーナスを全て探索してしまうと、全体の時間計算量が<code>O(N^2)</code>かかってしまうので、あらかじめ配列として<code>bonus[x]</code>をもっておくことで、1回の移動あたりのボーナスの値を<code>O(1)</code>で取得することができ、全体計算量<code>O(N)</code>で解くことができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M, T) = Scanner.Scan&lt;int, int, long&gt;();
+    var A = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    var bonus = new long[N + 1];
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (x, y) = Scanner.Scan&lt;int, int&gt;();
+        bonus[x] = y;
+    }
+
+    var curr = T;
+    for (var i = 0; i &lt; N - 1; i++)
+    {
+        curr += bonus[i + 1];
+        if (curr &gt; A[i])
+        {
+            curr -= A[i];
+        }
+        else
+        {
+            Console.WriteLine(&quot;No&quot;);
+            return;
+        }
+    }
+
+    Console.WriteLine(&quot;Yes&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc265/tasks/abc265_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/abc265/submissions/34212489">コンテスト提出</a></p>
+<p>現在いるマスに書かれている文字にそって愚直にシミュレーションを行います。
+あるマス<code>(i,j)</code>からマスの外に出ようとした場合には、答えはマス<code>(i,j)</code>となります。
+無限に移動し続ける場合の判定として、既に訪れたマスをフラグ管理なのでメモしておき、移動先のマスが既に訪れているマスの場合には答えは<code>-1</code>となります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (H, W) = Scanner.Scan&lt;int, int&gt;();
+    var G = new char[H][];
+    for (var i = 0; i &lt; H; i++)
+    {
+        G[i] = Scanner.Scan&lt;string&gt;().ToCharArray();
+    }
+
+    var used = new bool[H, W];
+    used[0, 0] = true;
+    var queue = new Queue&lt;(int, int)&gt;();
+    queue.Enqueue((0, 0));
+    while (queue.Count &gt; 0)
+    {
+        var (ch, cw) = queue.Dequeue();
+        var (nh, nw) = G[ch][cw] switch
+        {
+            'U' =&gt; (ch - 1, cw),
+            'D' =&gt; (ch + 1, cw),
+            'L' =&gt; (ch, cw - 1),
+            'R' =&gt; (ch, cw + 1),
+            _ =&gt; (0, 0),
+        };
+
+        if (nh &lt; 0 || H &lt;= nh || nw &lt; 0 || W &lt;= nw)
+        {
+            Console.WriteLine($&quot;{ch + 1} {cw + 1}&quot;);
+            return;
+        }
+
+        if (used[nh, nw])
+        {
+            Console.WriteLine(-1);
+            return;
+        }
+
+        used[nh, nw] = true;
+        queue.Enqueue((nh, nw));
+    }
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc265/tasks/abc265_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/abc265/submissions/34217740">コンテスト提出</a></p>
+<p>累積和をあらかじめ求めておくことで、区間和を時間計算量<code>O(1)</code>で求めることができます。
+また、尺取り法で区間和<code>Cum[w]-Cum[x]==P+Q+R</code>となる区間を求めることで、<code>x</code>と<code>w</code>が時間計算量<code>O(N)</code>でわかります。
+この<code>x</code>と<code>w</code>間で<code>Cum[y]-Cum[x]==P</code>、<code>Cum[z]-Cum[y]==Q</code>、<code>Cum[w]-Cum[z]==R</code>となる<code>y</code>と<code>z</code>が存在すれば、答えは<code>Yes</code>となります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, P, Q, R) = Scanner.Scan&lt;int, long, long, long&gt;();
+    var A = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    var cum = new long[N + 1];
+    for (var i = 0; i &lt; N; i++)
+    {
+        cum[i + 1] = cum[i] + A[i];
+    }
+
+    var PQR = P + Q + R;
+    var w = 0;
+    for (var x = 0; x &lt; N; x++)
+    {
+        while (x &lt; N &amp;&amp; cum[w] - cum[x] &lt; PQR) w++;
+        if (cum[w] - cum[x] != PQR) continue;
+        
+        var y = l;
+        while (y &lt; w &amp;&amp; cum[y] - cum[x] &lt; P) y++;
+        if (cum[y] - cum[x] != P) continue;
+
+        var z = y;
+        while (z &lt; w &amp;&amp; cum[z] - cum[y] &lt; Q) z++;
+        if (cum[z] - cum[y] != Q) continue;
+
+        if (cum[w] - cum[z] != R) continue;
+
+        Console.WriteLine(&quot;Yes&quot;);
+        return;
+    }
+
+    Console.WriteLine(&quot;No&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc265/tasks/abc265_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/abc265/submissions/34223689">コンテスト提出</a></p>
+<p><code>dp[i][x][y] := i回目の移動で(x,y)に至る移動経路の個数</code>とする動的計画法を解きます。
+ここで、<code>(x,y)</code>の取りうる値は疎であることから、全ての<code>(x,y)</code>を管理せずに移動しうる<code>(x,y)</code>をキーとした辞書などを使って管理することで、時間計算量<code>O(N^3logN)</code>で答えを求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var (A, B, C, D, E, F) = Scanner.Scan&lt;long, long, long, long, long, long&gt;();
+    var delta = new (long, long)[] { (A, B), (C, D), (E, F) };
+    var obstacles = new HashSet&lt;Point&gt;();
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (x, y) = Scanner.Scan&lt;long, long&gt;();
+        obstacles.Add(new Point(x, y));
+    }
+
+    var dp0 = new Dictionary&lt;Point, mint&gt;();
+    dp0[new Point(0, 0)] = 1;
+    for (var i = 0; i &lt; N; i++)
+    {
+        var dp1 = new Dictionary&lt;Point, mint&gt;();
+        foreach (var (p, v) in dp0)
+        {
+            foreach (var (dx, dy) in delta)
+            {
+                var np = new Point(p.X + dx, p.Y + dy);
+                if (obstacles.Contains(np)) continue;
+                if (!dp1.ContainsKey(np)) dp1[np] = 0;
+                dp1[np] += v;
+            }
+        }
+
+        dp0 = dp1;
+    }
+
+    mint answer = 0;
+    foreach (var (_, v) in dp0)
+    {
+        answer += v;
+    }
+
+    Console.WriteLine(answer);
+}
+
+public readonly struct Point : IEquatable&lt;Point&gt;
+{
+    public readonly long X;
+    public readonly long Y;
+    public Point(long x, long y) =&gt; (X, Y) = (x, y);
+    public bool Equals(Point other) =&gt; X == other.X &amp;&amp; Y == other.Y;
+    public override int GetHashCode() =&gt; HashCode.Combine(X, Y);
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

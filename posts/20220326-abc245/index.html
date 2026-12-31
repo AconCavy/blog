@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 245&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC245</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20220326-abc245/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC245">
+<meta property="og:description" content="AtCoder Beginner Contest 245&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20220326-abc245/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC245">
+<meta name="twitter:description" content="AtCoder Beginner Contest 245&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2022-03-27">
+        <meta property="article:modified_time" content="2022-03-27">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC245</h1>
+<p class="post-meta">
+    <time datetime="2022-03-27">2022&#x5E74;3&#x6708;27&#x65E5;&#x65E5;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 245の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc245">https://atcoder.jp/contests/abc245</a></p>
+<h3><a href="https://atcoder.jp/contests/abc245/tasks/abc245_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/abc245/submissions/30430680">コンテスト提出</a></p>
+<p>時刻が早いといえるのは、<code>A</code>時のほうが<code>C</code>時より早い(<code>A&lt;C</code>)とき、あるいは時が同じとき(<code>A==C</code>)に<code>B</code>分のほうが<code>D</code>分より早い(<code>B&lt;D</code>)ときとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (A, B, C, D) = Scanner.Scan&lt;int, int, int, int&gt;();
+    var answer = A &lt; C;
+    if (A == C) answer |= B &lt;= D;
+
+    Console.WriteLine(answer ? &quot;Takahashi&quot; : &quot;Aoki&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc245/tasks/abc245_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/abc245/submissions/30433167">コンテスト提出</a></p>
+<p>小さい順に数字を見ていき、その数字が<code>A</code>に含まれているかを確認することで、<code>O(N^2)</code>で答えを求めることができます。
+また、<code>A</code>に含まれているものをメモしておき、<code>A</code>に含まれていない最小の数値を答えることで、<code>O(N)</code>で答えを求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var used = new bool[2001];
+    foreach (var a in A)
+    {
+        used[a] = true;
+    }
+
+    for (var i = 0; i &lt;= 2000; i++)
+    {
+        if (!used[i])
+        {
+            Console.WriteLine(i);
+            return;
+        }
+    }
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc245/tasks/abc245_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/abc245/submissions/30442020">コンテスト提出</a></p>
+<p>全ての<code>A</code>と<code>B</code>の要素の組み合わせを考えると、<code>O(2^N)</code>となってしまい、<code>N</code>が大きい場合は実行制限時間内に答えを求めることができません。<br />
+そのため、計算量を抑えて答えを求める方法を考える必要があります。</p>
+<p><code>A</code>と<code>B</code>の<code>i (0&lt;i&lt;N)</code>番目の要素が<code>X</code>の数列として採用されることがあり得るか考えたとき、<code>i-1</code>番目に採用した数と差の絶対値が<code>K</code>未満であれば採用することができます。<br />
+まず始めに、<code>X[0]</code>としてあり得る数を考えたとき、<code>A[0]</code>と<code>B[0]</code>の二つが存在するため、それぞれを<code>X[0]</code>の候補として保持しておきます。<br />
+次に、<code>X[1]</code>を考えたとき、<code>A[1]</code>があり得るためには、<code>A[0]</code>との差が<code>K</code>以下、あるいは<code>B[0]</code>との差が<code>K</code>以下である必要があります。
+どちらか一方でも条件を満たす場合は、<code>X[1]</code>の候補として<code>A[1]</code>を保持し、満たさない場合は<code>A[1]</code>は<code>X[1]</code>の候補としてあり得ないため除外します。
+同様に、<code>B[1]</code>も考えます。
+<code>X[2]</code>以降も同様に、<code>X[i-1]</code>であり得る可能性のある数との差が<code>K</code>以下であるかを確認して候補を保持していきます。
+そして、最後まで見たときに、あり得る数が存在するかどうかが答えとなり、<code>O(N)</code>で求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, K) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var B = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var dp1 = new HashSet&lt;int&gt; { A[0], B[0] };
+    for (var i = 1; i &lt; N; i++)
+    {
+        var dp2 = new HashSet&lt;int&gt;();
+        var (a, b) = (A[i], B[i]);
+        foreach (var v in dp1)
+        {
+            if (Math.Abs(v - a) &lt;= K) dp2.Add(a);
+            if (Math.Abs(v - b) &lt;= K) dp2.Add(b);
+        }
+
+        dp1 = dp2;
+    }
+
+    var answer = dp1.Count &gt; 0;
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc245/tasks/abc245_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/abc245/submissions/30469582">コンテスト提出</a><br />
+<a href="https://atcoder.jp/contests/abc245/submissions/30487152">復習提出</a></p>
+<p><code>B=C/A</code>となる数列<code>B</code>を求める問題です。</p>
+<p>まず、<code>C</code>がどんな数列かを考えます。
+C#のコードで書くと以下のようになります。</p>
+<pre><code class="language-csharp">for(var ai = 0; ai &lt;= N; ai++)
+{
+    for(var bi = 0; bi &lt;= M; bi++)
+    {
+        C[ai + bi] += A[ai] * B[bi];
+    }
+}
+</code></pre>
+<p><code>A</code>の次元<code>0&lt;=ai&lt;=N</code>と<code>0&lt;=B&lt;=M</code>の次元<code>bi</code>を考えたとき、<code>ai</code>と<code>bi</code>は<code>C[ai+bi]</code>に影響を与えます。<br />
+<code>B</code>の最上位の次元の係数を考えたとき、<code>B[M]</code>は<code>C[N+M]/A[N]</code>で求められることがわかります。<br />
+そして、<code>B</code>の最上位の次元の係数が決定すると、<code>B</code>の最上位の次元と<code>A</code>の各次元が影響を与える<code>C[ai+M]</code>から、<code>A[ai]*B[M]</code>を引くことで、<code>C</code>の各係数から<code>B</code>の最上位の係数が与えた影響をとり除くことができます。</p>
+<p>このことから、<code>B</code>の最上位の次元から順に<code>bi</code>と<code>ai</code>を固定しながら<code>C[ai+bi]</code>の値を更新していくことで、<code>B</code>の次元の係数を確定していくことができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    var C = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    var B = new long[M + 1];
+
+    for (var bi = M; bi &gt;= 0; bi--)
+    {
+        B[bi] = C[bi + N] / A[N];
+        for (var ai = N; ai &gt;= 0; ai--)
+        {
+            C[ai + bi] -= A[ai] * B[bi];
+        }
+    }
+
+    Console.WriteLine(string.Join(&quot; &quot;, B));
+}
+
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc245/tasks/abc245_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/abc245/submissions/30487009">復習提出</a></p>
+<p>コンテスト中の考察です。</p>
+<ul>
+<li>チョコレートが大きい順に処理したい(縦?横?縦+横?面積?)。</li>
+<li>座標圧縮とFenwickTreeで使える箱があるかどうかは確認できそう。</li>
+</ul>
+<p>解説では、チョコレートと箱をまとめて縦の降順にみていき、ソート可能なセットを使って横の長さを管理する方法が紹介されていました。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var B = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var C = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var D = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+
+    var chocos = A.Zip(B).Select(x =&gt; new Element(0, x.First, x.Second));
+    var cases = C.Zip(D).Select(x =&gt; new Element(1, x.First, x.Second));
+    var list = chocos.Concat(cases).ToList();
+    list.Sort((x, y) =&gt;
+    {
+        var result = y.H.CompareTo(x.H);
+        return result != 0 ? result : y.Type.CompareTo(x.Type);
+    });
+
+    var set = new RandomizedBinarySearchTree&lt;int&gt;();
+    foreach (var e in list)
+    {
+        if (e.Type == 0)
+        {
+            var lb = set.LowerBound(e.W);
+            if (lb &lt; 0 || set.Count &lt;= lb)
+            {
+                Console.WriteLine(&quot;No&quot;);
+                return;
+            }
+
+            set.RemoveAt(lb);
+        }
+        else
+        {
+            set.Insert(e.W);
+        }
+    }
+
+    Console.WriteLine(&quot;Yes&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc245/tasks/abc245_f">問題F</a></h3>
+<p><a href="https://atcoder.jp/contests/abc245/submissions/30487303">復習提出</a></p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var G = new List&lt;int&gt;[N].Select(x =&gt; new List&lt;int&gt;()).ToArray();
+    var deg = new int[N];
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (u, v) = Scanner.Scan&lt;int, int&gt;();
+        u--; v--;
+        G[v].Add(u);
+        deg[u]++;
+    }
+
+    var queue = new Queue&lt;int&gt;();
+    for (var i = 0; i &lt; N; i++)
+    {
+        if (deg[i] == 0) queue.Enqueue(i);
+    }
+
+    var answer = N;
+    while (queue.Count &gt; 0)
+    {
+        var u = queue.Dequeue();
+        answer--;
+
+        foreach (var v in G[u])
+        {
+            deg[v]--;
+            if (deg[v] == 0) queue.Enqueue(v);
+        }
+    }
+
+    Console.WriteLine(answer);
+}
+
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

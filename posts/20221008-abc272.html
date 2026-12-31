@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 272&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC272</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20221008-abc272/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC272">
+<meta property="og:description" content="AtCoder Beginner Contest 272&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20221008-abc272/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC272">
+<meta name="twitter:description" content="AtCoder Beginner Contest 272&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2022-10-08">
+        <meta property="article:modified_time" content="2022-10-08">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC272</h1>
+<p class="post-meta">
+    <time datetime="2022-10-08">2022&#x5E74;10&#x6708;8&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 272の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc272">https://atcoder.jp/contests/abc272</a></p>
+<h3><a href="https://atcoder.jp/contests/abc272/tasks/abc272_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC272/submissions/35466353">コンテスト提出</a></p>
+<p>C#では<code>LINQ</code>という<code>IEnumerable&lt;T&gt;</code>拡張メソッドを使うことで、整数型シーケンスの合計値を求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var answer = A.Sum();
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc272/tasks/abc272_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC272/submissions/35471787">コンテスト提出</a></p>
+<p><code>i(1&lt;=i&lt;=M)</code>回目の講演会に<code>j(1&lt;=j&lt;=N)</code>番目の人が参加しているかという2次元の表を構築し、全ての人<code>a</code>と人<code>b</code>の組み合わせ<code>(1&lt;=a&lt;b&lt;=N)</code>においてともに参加している講演会が1つでもあることを判定します。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var join = new bool[M, N];
+    for (var i = 0; i &lt; M; i++)
+    {
+        var X = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+        for (var j = 1; j &lt;= X[0]; j++)
+        {
+            join[i, X[j] - 1] = true;
+        }
+    }
+
+    var answer = true;
+    for (var i = 0; i &lt; N; i++)
+    {
+        for (var j = i + 1; j &lt; N; j++)
+        {
+            var ok = false;
+            for (var k = 0; k &lt; M; k++)
+            {
+                ok |= join[k, i] &amp;&amp; join[k, j];
+            }
+
+            answer &amp;= ok;
+        }
+    }
+
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc272/tasks/abc272_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC272/submissions/35474568">コンテスト提出</a></p>
+<p>異なる2要素を全探索してしまうと、時間計算量が<code>O(N^2)</code>となり実行時間制限に間に合いません。<br />
+2要素の和において偶数であることは、<code>偶数+偶数</code>であること、または<code>奇数+奇数</code>であることのみなので、<code>A</code>を偶数と奇数にわけ、偶数が2個以上あればその最大値2つの和、奇数が2個以上あればその最大値2つの和のいずれかの最大値が答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var A = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    Array.Sort(A);
+    Array.Reverse(A);
+    var even = new List&lt;long&gt;();
+    var odd = new List&lt;long&gt;();
+    foreach (var a in A)
+    {
+        if (a % 2 == 0) even.Add(a);
+        else odd.Add(a);
+    }
+
+    var answer = -1L;
+    if (even.Count &gt;= 2) answer = Math.Max(answer, even[0] + even[1]);
+    if (odd.Count &gt;= 2) answer = Math.Max(answer, odd[0] + odd[1]);
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc272/tasks/abc272_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC272/submissions/35503382">コンテスト提出</a></p>
+<p>距離がちょうど<code>Sqrt(M)</code>となる<code>(i,j)</code>の差分をあらかじめ求めておき、<code>(1,1)</code>から差分の幅優先探索をおこなうことで答えを求めることができます。
+距離がちょうど<code>Sqrt(M)</code>となるには、<code>(i-k)^2 + (j-i)^2 == M</code>となる必要があり、<code>i=0,j=0</code>としたときに<code>k</code>または<code>l</code>を固定することによって、<code>l</code>または<code>k</code>を求めることができます。
+``</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+
+    var root = new Dictionary&lt;int, int&gt;();
+    for (var i = 0; i * i &lt;= M; i++)
+    {
+        root[i * i] = i;
+    }
+
+    var delta = new HashSet&lt;(int, int)&gt;();
+
+    void Add(int dh, int dw)
+    {
+        if (dh * dh + dw * dw == M &amp;&amp; !delta.Contains((dh, dw)))
+        {
+            delta.Add((dh, dw));
+        }
+    }
+
+    // (i, j) = (0, 0)
+    for (var k = 0; k &lt; N; k++)
+    {
+        var dh = (0 - k);
+        var dw2 = M - (dh * dh);
+        if (dw2 &lt; 0) break;
+        if (root.ContainsKey(dw2))
+        {
+            var dw = root[dw2];
+            // l = dw - j or j - dw
+            Add(k, dw - 0);
+            Add(k, 0 - dw);
+            Add(dw - 0, k);
+            Add(0 - dw, k);
+        }
+    }
+
+    var dp = new long[N, N];
+    const long inf = (long)1e18;
+    for (var i = 0; i &lt; N; i++)
+    {
+        for (var j = 0; j &lt; N; j++)
+        {
+            dp[i, j] = inf;
+        }
+    }
+
+    dp[0, 0] = 0;
+    var queue = new Queue&lt;(int, int)&gt;();
+    queue.Enqueue((0, 0));
+    while (queue.Count &gt; 0)
+    {
+        var (i, j) = queue.Dequeue();
+        foreach (var (dh, dw) in delta)
+        {
+            var (k, l) = (i + dh, j + dw);
+            if (0 &lt;= k &amp;&amp; k &lt; N &amp;&amp; 0 &lt;= l &amp;&amp; l &lt; N &amp;&amp; dp[k, l] == inf)
+            {
+                dp[k, l] = dp[i, j] + 1;
+                queue.Enqueue((k, l));
+            }
+        }
+    }
+
+    for (var i = 0; i &lt; N; i++)
+    {
+        for (var j = 0; j &lt; N; j++)
+        {
+            if (dp[i, j] == inf) dp[i, j] = -1;
+        }
+    }
+
+    Printer.Print2D(dp, &quot; &quot;);
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

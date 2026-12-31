@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 283&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC283</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20221224-abc283/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC283">
+<meta property="og:description" content="AtCoder Beginner Contest 283&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20221224-abc283/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC283">
+<meta name="twitter:description" content="AtCoder Beginner Contest 283&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2022-12-24">
+        <meta property="article:modified_time" content="2022-12-24">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC283</h1>
+<p class="post-meta">
+    <time datetime="2022-12-24">2022&#x5E74;12&#x6708;24&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 283の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc283">https://atcoder.jp/contests/abc283</a></p>
+<h3><a href="https://atcoder.jp/contests/abc283/tasks/abc283_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC283/submissions/37481456">コンテスト提出</a></p>
+<p><code>A^B</code>は<code>1</code>に<code>A</code>を<code>B</code>回掛けたものなので、それを計算します。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (A, B) = Scanner.Scan&lt;long, long&gt;();
+    long answer = 1;
+    while (B-- &gt; 0)
+    {
+        answer *= A;
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc283/tasks/abc283_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC283/submissions/37485282">コンテスト提出</a></p>
+<p>クエリが<code>1 k x</code>の場合は<code>A[k] = x</code>で更新し、<code>2 k</code>の場合は<code>A[k]</code>を表示します。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var A = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    var Q = Scanner.Scan&lt;int&gt;();
+    while (Q-- &gt; 0)
+    {
+        var query = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+        if (query[0] == 1)
+        {
+            var (k, x) = (query[1] - 1, query[2]);
+            A[k] = x;
+        }
+        else
+        {
+            var k = query[1] - 1;
+            Console.WriteLine(A[k]);
+        }
+    }
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc283/tasks/abc283_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC283/submissions/37489912">コンテスト提出</a></p>
+<p><code>0</code>以外の場合はそのボタンを1回を押し、<code>0</code>が1以上連続する場合は<code>0</code>の数が偶数の場合はその半数の<code>00</code>ボタンを押し、<code>0</code>の数が奇数の場合は<code>0</code>を1回押して残りの半数を<code>00</code>で押せばいいことがわかります。
+そのため、<code>S</code>を順にみていき、<code>0</code>以外の場合は1回、<code>0</code>の場合は<code>Ceil(連続する0の数/2)</code>回押すことで答えを求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    var N = S.Length;
+    var answer = 0;
+    var l = 0;
+    while (l &lt; N)
+    {
+        if (S[l] == '0')
+        {
+            var r = l;
+            while (r &lt; N &amp;&amp; S[r] == '0') r++;
+            var c = r - l;
+            answer += (c + 1) / 2;
+            l = r;
+        }
+        else
+        {
+            answer++;
+            l++;
+        }
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc283/tasks/abc283_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC283/submissions/37504595">コンテスト提出</a></p>
+<p><code>S</code>を順にみるとき、<code>(</code>が出現したときにレベルを<code>+1</code>し、<code>)</code>が出現したときにレベルを<code>-1</code>すると、良い文字列のレベルごとに含まれる文字の集合を管理することができます。例えば<code>a(b(c)d(e))</code>のときは以下のようなレベルになります。</p>
+<pre><code class="language-text">L2:    (c) (e)
+L1:  (b   d   )
+L0: a
+</code></pre>
+<p>このとき、<code>)</code>の操作は、<code>そのレベルに含まれる文字の箱に入れたボールを箱から取り出す</code>という操作になります。<br />
+そのため、<code>S</code>を順にみていき、以下のような操作をすることで答えを求めることができます。</p>
+<ul>
+<li><code>(</code>の場合は、レベルを<code>+1</code>する。</li>
+<li><code>)</code>の場合は、現在のレベルに含まれているボールを箱から取り出してレベルを<code>-1</code>する。</li>
+<li>それ以外の場合は、
+<ul>
+<li>ボールが箱にある場合は、<code>No</code>を出力する。</li>
+<li>ボールが箱にない場合は、ボールを箱に入れ、現在のレベルにボールを追加する。</li>
+</ul>
+</li>
+<li>全て完了できるならば<code>Yes</code>を出力する。</li>
+</ul>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    var N = S.Length;
+    var balls = new bool[26];
+    var level = new Dictionary&lt;int, List&lt;int&gt;&gt;();
+    var curr = 0;
+    for (var i = 0; i &lt; N; i++)
+    {
+        if (!level.ContainsKey(curr)) level[curr] = new List&lt;int&gt;();
+
+        if (S[i] == '(')
+        {
+            curr++;
+        }
+        else if (S[i] == ')')
+        {
+            foreach (var c in level[curr])
+            {
+                balls[c] = false;
+            }
+
+            level[curr].Clear();
+            curr--;
+        }
+        else
+        {
+            var c = S[i] - 'a';
+            if (balls[c])
+            {
+                Console.WriteLine(&quot;No&quot;);
+                return;
+            }
+
+            balls[c] = true;
+            level[curr].Add(c);
+        }
+    }
+
+    Console.WriteLine(&quot;Yes&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc283/tasks/abc283_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC283/submissions/37519410">コンテスト提出</a></p>
+<p>操作は、<code>i</code>行目を反転させること、つまり<code>i</code>行目の全ての列の値を<code>0/1</code>反転させることになります。<br />
+また、<code>A[i][j]</code>が孤立しない状態を作ることができるかは、<code>A[i-1][j]</code>、<code>A[i+1][j]</code>、<code>A[i][j-1]</code>、<code>A[i][j+1]</code>のいずれかが同じ値である必要があり、<code>i</code>行目の状態<code>curr</code>、<code>i-1</code>行目の状態<code>prev</code>、<code>i+1</code>行目の状態<code>next</code>が分かれば、<code>i</code>行目の全ての列が孤立しない状態として成り立つか判断することができます。
+そのため、<code>curr</code>、<code>prev</code>、<code>next</code>がそれぞれ行が反転していない(0),反転している(1)の状態であるとき、<br />
+<code>dp[i][curr][prev][next]:=i行目まで見たとき、それぞれcurr、prev、nextかつi行目が孤立していない状態の最小値</code><br />
+とした動的計画法を解くことで操作回数の最小値を求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (H, W) = Scanner.Scan&lt;int, int&gt;();
+    var A = new int[H][];
+    for (var i = 0; i &lt; H; i++)
+    {
+        A[i] = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    }
+
+    var dp = new int[H, 2, 2, 2];
+    const int inf = (int)1e9;
+    for (var i = 0; i &lt; H; i++)
+    {
+        for (var curr = 0; curr &lt; 2; curr++)
+        {
+            for (var next = 0; next &lt; 2; next++)
+            {
+                for (var prev = 0; prev &lt; 2; prev++)
+                {
+                    dp[i, curr, next, prev] = inf;
+                }
+            }
+        }
+    }
+
+    for (var i = 0; i &lt; H; i++)
+    {
+        for (var curr = 0; curr &lt; 2; curr++)
+        {
+            for (var next = 0; next &lt; 2; next++)
+            {
+                for (var prev = 0; prev &lt; 2; prev++)
+                {
+                    var okW = true;
+                    for (var j = 0; j &lt; W; j++)
+                    {
+                        var ok = false;
+                        if (i - 1 &gt;= 0) ok |= (A[i][j] ^ curr) == (A[i - 1][j] ^ prev);
+                        if (i + 1 &lt; H) ok |= (A[i][j] ^ curr) == (A[i + 1][j] ^ next);
+                        if (j - 1 &gt;= 0) ok |= (A[i][j] ^ curr) == (A[i][j - 1] ^ curr);
+                        if (j + 1 &lt; W) ok |= (A[i][j] ^ curr) == (A[i][j + 1] ^ curr);
+                        okW &amp;= ok;
+                    }
+
+                    if (!okW) continue;
+                    var cost = curr;
+                    if (i == 0)
+                    {
+                        dp[i, curr, next, prev] = Math.Min(dp[i, curr, next, prev], cost);
+                    }
+                    else
+                    {
+                        dp[i, curr, next, prev] = Math.Min(dp[i, curr, next, prev], dp[i - 1, prev, curr, 0] + cost);
+                        dp[i, curr, next, prev] = Math.Min(dp[i, curr, next, prev], dp[i - 1, prev, curr, 1] + cost);
+                    }
+                }
+            }
+        }
+    }
+
+    var answer = inf;
+    for (var curr = 0; curr &lt; 2; curr++)
+    {
+        for (var next = 0; next &lt; 2; next++)
+        {
+            for (var prev = 0; prev &lt; 2; prev++)
+            {
+                answer = Math.Min(answer, dp[H - 1, curr, next, prev]);
+            }
+        }
+    }
+
+    if (answer == inf)
+    {
+        Console.WriteLine(-1);
+    }
+    else
+    {
+        answer = Math.Min(answer, H - answer);
+        Console.WriteLine(answer);
+    }
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

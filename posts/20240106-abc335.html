@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 335&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC335</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20240106-abc335/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC335">
+<meta property="og:description" content="AtCoder Beginner Contest 335&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20240106-abc335/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC335">
+<meta name="twitter:description" content="AtCoder Beginner Contest 335&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2024-01-06">
+        <meta property="article:modified_time" content="2024-01-06">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC335</h1>
+<p class="post-meta">
+    <time datetime="2024-01-06">2024&#x5E74;1&#x6708;6&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 335の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<details>
+<summary>Scannerクラス</summary>
+<pre><code class="language-csharp">public static class Scanner
+{
+    public static T Scan&lt;T&gt;() where T : IConvertible =&gt; Convert&lt;T&gt;(ScanStringArray()[0]);
+    public static (T1, T2) Scan&lt;T1, T2&gt;() where T1 : IConvertible where T2 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]));
+    }
+    public static (T1, T2, T3) Scan&lt;T1, T2, T3&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]));
+    }
+    public static (T1, T2, T3, T4) Scan&lt;T1, T2, T3, T4&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]));
+    }
+    public static (T1, T2, T3, T4, T5) Scan&lt;T1, T2, T3, T4, T5&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]));
+    }
+    public static (T1, T2, T3, T4, T5, T6) Scan&lt;T1, T2, T3, T4, T5, T6&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible where T6 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]), Convert&lt;T6&gt;(input[5]));
+    }
+    public static IEnumerable&lt;T&gt; ScanEnumerable&lt;T&gt;() where T : IConvertible =&gt; ScanStringArray().Select(Convert&lt;T&gt;);
+    private static string[] ScanStringArray()
+    {
+        var line = Console.ReadLine()?.Trim() ?? string.Empty;
+        return string.IsNullOrEmpty(line) ? Array.Empty&lt;string&gt;() : line.Split(' ');
+    }
+    private static T Convert&lt;T&gt;(string value) where T : IConvertible =&gt; (T)System.Convert.ChangeType(value, typeof(T));
+}
+</code></pre>
+</details>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc335">https://atcoder.jp/contests/abc335</a></p>
+<h3><a href="https://atcoder.jp/contests/abc335/tasks/abc335_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC335/submissions/49060379">コンテスト提出</a></p>
+<p>文字列<code>S</code>を<code>char</code>型の配列とし、<code>|S|-1</code>番目の値を<code>4</code>にしたものを出力します。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;().ToCharArray();
+    S[^1] = '4';
+    Console.WriteLine(new string(S));
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc335/tasks/abc335_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC335/submissions/49066081">コンテスト提出</a></p>
+<p><code>x,y,z</code>の3種が取りうる組み合わせは高々<code>21^3==9261</code>なので、全探索して<code>x+y+z&lt;=N</code>が成り立つかを判定します。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    for (var x = 0; x &lt;= N; x++)
+    {
+        for (var y = 0; y &lt;= N; y++)
+        {
+            for (var z = 0; z &lt;= N; z++)
+            {
+                var s = x + y + z;
+                if (s &lt;= N)
+                {
+                    Console.WriteLine($&quot;{x} {y} {z}&quot;);
+                }
+            }
+        }
+    }
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc335/tasks/abc335_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC335/submissions/49116652">コンテスト提出</a></p>
+<p>クエリ2を考えます。<br />
+<code>p</code>の位置は、それまでに移動した回数が<code>q</code>回である場合、パーツ<code>1</code>が移動した回数が<code>q-p+1</code>回目の位置になります。<br />
+<code>q-p+1&lt;0</code>であるとき、<code>(1-(p-q+1),0)</code>の位置になります。<br />
+よって、クエリ1のときに<code>q</code>回目の移動回数のときのパーツ<code>1</code>の位置を記録し、クエリ2のときに上記の位置を求めることで、答えを求めることができます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, Q) = Scanner.Scan&lt;int, int&gt;();
+    var P = new (int X, int Y)[Q + 1];
+    P[0] = (1, 0);
+    var q = 0;
+
+    for (var i = 1; i &lt;= Q; i++)
+    {
+        var query = Scanner.ScanEnumerable&lt;string&gt;().ToArray();
+        if (query[0] == &quot;1&quot;)
+        {
+            var (cx, cy) = P[q];
+            q++;
+            var (dx, dy) = (0, 0);
+            switch (query[1])
+            {
+                case &quot;R&quot;: dx++; break;
+                case &quot;L&quot;: dx--; break;
+                case &quot;U&quot;: dy++; break;
+                case &quot;D&quot;: dy--; break;
+                default: break;
+            }
+
+            P[q] = (cx + dx, cy + dy);
+        }
+        else
+        {
+            var p = int.Parse(query[1]);
+            var d = q - p + 1;
+            if (d &gt;= 0)
+            {
+                var (x, y) = P[d];
+                Console.WriteLine($&quot;{x} {y}&quot;);
+            }
+            else
+            {
+                var (x, y) = (1 - d, 0);
+                Console.WriteLine($&quot;{x} {y}&quot;);
+            }
+        }
+    }
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc335/tasks/abc335_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC335/submissions/49091092">コンテスト提出</a></p>
+<p>左上から時計回りに外周をたどることを考えます。<br />
+グリッド<code>G</code>の<code>ch</code>行<code>cw</code>列を<code>G[ch][cw]</code>とし、そのマスの値を<code>v</code>、進行方向を<code>d (4方向)</code>とします。<br />
+進行方向<code>d</code>の差分を<code>dh</code>行<code>dw</code>列とすると、<code>v+1</code>になるマスは<code>nh=ch+dh</code>行<code>nw=cw+dw</code>列になります。<br />
+<code>G[nh][nw]</code>がグリッドの外あるいは既に値が埋められていた場合、進行方向を時計回りに<code>90</code>度回転させます。<br />
+この処理を<code>v==N*N-1</code>まで行い、中央のマスを<code>T</code>にしたものを出力することで、答えを求めることができます。</p>
+<p>進行方向の差分を<code>D4={(0,1), (1,0), (0,-1), (-1,0)}</code>の4つ管理しておき、進行方向を時計回りに<code>90</code>度回転させる処理を<code>d=(d+1)%4</code>とすることで、<code>d</code>のときの進行方向の差分<code>D4[d]</code>として取得することができます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var G = new int[N, N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        for (var j = 0; j &lt; N; j++)
+        {
+            G[i, j] = -1;
+        }
+    }
+
+    var D4 = new[] { (0, 1), (1, 0), (0, -1), (-1, 0) };
+
+    void Fill(int ch, int cw, int v, int d)
+    {
+        if (v == N * N) return;
+        G[ch, cw] = v;
+        var (dh, dw) = D4[d];
+        var (nh, nw) = (ch + dh, cw + dw);
+        if (nh &lt; 0 || N &lt;= nh || nw &lt; 0 || N &lt;= nw || G[nh, nw] != -1)
+        {
+            d++;
+            d %= 4;
+            (dh, dw) = D4[d];
+            (nh, nw) = (ch + dh, cw + dw);
+        }
+
+        Fill(nh, nw, v + 1, d);
+    }
+
+    Fill(0, 0, 1, 0);
+    var answer = new string[N, N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        for (var j = 0; j &lt; N; j++)
+        {
+            answer[i, j] = G[i, j].ToString();
+            if (answer[i, j] == &quot;-1&quot;) answer[i, j] = &quot;T&quot;;
+        }
+    }
+
+    Printer.Print2D(answer, &quot; &quot;);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc335/tasks/abc335_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC335/submissions/49123545">復習提出</a></p>
+<p><code>M</code>個の辺のうち、<code>A[u|v]&lt;A[1]||A[N]&lt;A[u|v]</code>の場合は、その辺は考える必要はありません。<br />
+また、<code>A[u]==A[v]</code>の場合は、<code>u</code>と<code>v</code>を同一頂点としてみなすことができ、これは<code>DisjointSetUnion</code>などで管理することができます。<br />
+そして、<code>A[u]&lt;A[v]</code>の場合は、<code>u</code>から<code>v</code>への辺のみ考えればよく、<code>A[v]&gt;A[u]</code>の場合は、<code>v</code>から<code>u</code>への辺のみを考えれば十分です。</p>
+<p><code>dp[x]</code>を頂点<code>x</code>のの最大得点とします。<br />
+頂点<code>x</code>の同一頂点を<code>L(x)</code>としたとき、<code>dp[L(1)]=1</code>、それ以外は<code>-Inf</code>で初期化します。
+頂点<code>u</code>から頂点<code>v</code>への辺があるとき、<code>A[u]</code>の小さい順から<code>dp[L(v)]=Max(dp[L(v)], dp[L(u)]+1)</code>として更新していき、<code>Max(0, dp[L(N)])</code>が答えとなります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var G = new List&lt;int&gt;[N].Select(x =&gt; new List&lt;int&gt;()).ToArray();
+    var dsu = new DisjointSetUnion(N);
+    var E = new Dictionary&lt;int, List&lt;(int U, int V)&gt;&gt;();
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (u, v) = Scanner.Scan&lt;int, int&gt;();
+        u--; v--;
+        if (A[u] &lt; A[0] || A[u] &gt; A[^1]) continue;
+        if (A[v] &lt; A[0] || A[v] &gt; A[^1]) continue;
+        if (A[u] &gt; A[v]) (u, v) = (v, u);
+        if (A[u] == A[v])
+        {
+            dsu.Merge(u, v);
+        }
+        else
+        {
+            if (A[u] &gt; A[v]) (u, v) = (v, u);
+            var a = A[u];
+            if (!E.ContainsKey(a)) E[a] = new List&lt;(int U, int V)&gt;();
+            E[a].Add((u, v));
+        }
+    }
+
+    const int Inf = 1 &lt;&lt; 30;
+    var dp = new int[N];
+    Array.Fill(dp, -Inf);
+    dp[dsu.LeaderOf(0)] = 1;
+    foreach (var (a, edges) in E.OrderBy(x =&gt; x.Key))
+    {
+        foreach (var (u, v) in edges)
+        {
+            var (lu, lv) = (dsu.LeaderOf(u), dsu.LeaderOf(v));
+            dp[lv] = Math.Max(dp[lv], dp[lu] + 1);
+        }
+    }
+
+    var answer = Math.Max(0, dp[dsu.LeaderOf(N - 1)]);
+    Console.WriteLine(answer);
+}
+</code></pre>
+</details>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 315&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC315</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20230819-abc315/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC315">
+<meta property="og:description" content="AtCoder Beginner Contest 315&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20230819-abc315/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC315">
+<meta name="twitter:description" content="AtCoder Beginner Contest 315&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2023-08-19">
+        <meta property="article:modified_time" content="2023-08-19">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC315</h1>
+<p class="post-meta">
+    <time datetime="2023-08-19">2023&#x5E74;8&#x6708;19&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 315の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<details>
+<summary>Scannerクラス</summary>
+<pre><code class="language-csharp">public static class Scanner
+{
+    public static T Scan&lt;T&gt;() where T : IConvertible =&gt; Convert&lt;T&gt;(ScanStringArray()[0]);
+    public static (T1, T2) Scan&lt;T1, T2&gt;() where T1 : IConvertible where T2 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]));
+    }
+    public static (T1, T2, T3) Scan&lt;T1, T2, T3&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]));
+    }
+    public static (T1, T2, T3, T4) Scan&lt;T1, T2, T3, T4&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]));
+    }
+    public static (T1, T2, T3, T4, T5) Scan&lt;T1, T2, T3, T4, T5&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]));
+    }
+    public static (T1, T2, T3, T4, T5, T6) Scan&lt;T1, T2, T3, T4, T5, T6&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible where T6 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]), Convert&lt;T6&gt;(input[5]));
+    }
+    public static IEnumerable&lt;T&gt; ScanEnumerable&lt;T&gt;() where T : IConvertible =&gt; ScanStringArray().Select(Convert&lt;T&gt;);
+    private static string[] ScanStringArray()
+    {
+        var line = Console.ReadLine()?.Trim() ?? string.Empty;
+        return string.IsNullOrEmpty(line) ? Array.Empty&lt;string&gt;() : line.Split(' ');
+    }
+    private static T Convert&lt;T&gt;(string value) where T : IConvertible =&gt; (T)System.Convert.ChangeType(value, typeof(T));
+}
+</code></pre>
+</details>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc315">https://atcoder.jp/contests/abc315</a></p>
+<h3><a href="https://atcoder.jp/contests/abc315/tasks/abc315_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/abc315/submissions/44708524">コンテスト提出</a></p>
+<p><code>aeiou</code>以外の文字を連結したものが答えになります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    var builder = new StringBuilder();
+    const string AEIOU = &quot;aeiou&quot;;
+    foreach (var c in S)
+    {
+        if (!AEIOU.Contains(c)) builder.Append(c);
+    }
+
+    var answer = builder.ToString();
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc315/tasks/abc315_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/abc315/submissions/44712931">コンテスト提出</a></p>
+<p>真ん中の日<code>mid</code>は、<code>(Dの総和+1)/2</code>で求めることができます。<br />
+合計日数を数え上げながら順に月を見ていき、<code>その月以前の合計日数+その月の日数</code>が<code>mid</code>以上になったとき、その月が答えの月となり、<code>mid-その月以前の合計日数</code>でその月の日にちを求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var M = Scanner.Scan&lt;int&gt;();
+    var D = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var sum = D.Sum();
+    var mid = (sum + 1) / 2;
+    var cum = 0;
+    for (var i = 0; i &lt; M; i++)
+    {
+        if (cum + D[i] &lt; mid)
+        {
+            cum += D[i];
+        }
+        else
+        {
+            Console.WriteLine($&quot;{i + 1} {(mid - cum)}&quot;);
+            return;
+        }
+    }
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc315/tasks/abc315_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/abc315/submissions/44732908">コンテスト提出</a></p>
+<p>2つのカップの組み合わせを愚直に探索してしまうと、時間計算量が<code>O(N^2)</code>となり、実行時間制限に間に合いません。<br />
+そこで、2つのカップの味が異なるときの最大値と、2つのカップの味が一緒の時の最大値を求め、最終的な最大値を求めます。<br />
+2つのカップの味が異なるとき、全てのカップのうち美味しさ<code>S</code>が最大のものと、それとは異なる味のうち美味しさ<code>S</code>が最大となるものが最大の満足度となります。<br />
+2つのカップの味が一緒のとき、各味において美味しさ<code>S</code>が大きい方から2つ選んだものが、各味における満足度の最大となります。<br />
+これにより、2つのカップの味が異なるときの最大値と、各味2つ選んだ時の最大値のうち、最大となるものが答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var S = new Dictionary&lt;long, Dictionary&lt;int, int&gt;&gt;();
+    var ices = new (int F, long S)[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var (f, s) = Scanner.Scan&lt;int, long&gt;();
+        ices[i] = (f, s);
+    }
+
+    Array.Sort(ices, (x, y) =&gt; y.S.CompareTo(x.S));
+
+    long answer = 0;
+    for (var i = 1; i &lt; N; i++)
+    {
+        if (ices[i].F != ices[0].F)
+        {
+            answer = ices[0].S + ices[i].S;
+            break;
+        }
+    }
+
+    var count = new int[N + 1];
+    var same = new long[N + 1];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var (f, s) = ices[i];
+        if (count[f] == 0)
+        {
+            count[f]++;
+            same[f] += s;
+        }
+        else if (count[f] == 1)
+        {
+            count[f]++;
+            same[f] += s / 2;
+        }
+    }
+
+    for (var i = 1; i &lt;= N; i++)
+    {
+        answer = Math.Max(answer, same[i]);
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc315/tasks/abc315_d">問題D</a></h3>
+<p>また解けていません。</p>
+<!-- [コンテスト提出]()  
+[復習提出]()
+
+```csharp
+``` -->
+<h3><a href="https://atcoder.jp/contests/abc315/tasks/abc315_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/abc315/submissions/44744826">コンテスト提出</a></p>
+<p>本<code>i</code>の前提となる各本<code>P</code>を、<code>i</code>から各<code>P</code>に対する有向辺としたグラフとしたとき、このグラフに対して<code>1</code>を始点とした深さ優先探索の帰りがけ順に頂点を並べたものが答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var G = new List&lt;int&gt;[N].Select(x =&gt; new List&lt;int&gt;()).ToArray();
+    var queue = new Queue&lt;int&gt;();
+    var used = new bool[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var P = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+
+        foreach (var v in P.Skip(1).Select(x =&gt; x - 1))
+        {
+            G[i].Add(v);
+        }
+    }
+
+    var answer = new List&lt;int&gt;();
+
+    void Dfs(int u)
+    {
+        foreach (var v in G[u])
+        {
+            if (used[v]) continue;
+            Dfs(v);
+        }
+
+        used[u] = true;
+        answer.Add(u);
+    }
+
+    Dfs(0);
+
+    Console.WriteLine(string.Join(&quot; &quot;, answer.Select(x =&gt; x + 1).Where(x =&gt; x != 1)));
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

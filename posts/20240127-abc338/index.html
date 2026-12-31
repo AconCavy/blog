@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 338&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC338</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20240127-abc338/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC338">
+<meta property="og:description" content="AtCoder Beginner Contest 338&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20240127-abc338/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC338">
+<meta name="twitter:description" content="AtCoder Beginner Contest 338&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2024-01-27">
+        <meta property="article:modified_time" content="2024-01-27">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC338</h1>
+<p class="post-meta">
+    <time datetime="2024-01-27">2024&#x5E74;1&#x6708;27&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 338の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<details>
+<summary>Scannerクラス</summary>
+<pre><code class="language-csharp">public static class Scanner
+{
+    public static T Scan&lt;T&gt;() where T : IConvertible =&gt; Convert&lt;T&gt;(ScanStringArray()[0]);
+    public static (T1, T2) Scan&lt;T1, T2&gt;() where T1 : IConvertible where T2 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]));
+    }
+    public static (T1, T2, T3) Scan&lt;T1, T2, T3&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]));
+    }
+    public static (T1, T2, T3, T4) Scan&lt;T1, T2, T3, T4&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]));
+    }
+    public static (T1, T2, T3, T4, T5) Scan&lt;T1, T2, T3, T4, T5&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]));
+    }
+    public static (T1, T2, T3, T4, T5, T6) Scan&lt;T1, T2, T3, T4, T5, T6&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible where T6 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]), Convert&lt;T6&gt;(input[5]));
+    }
+    public static IEnumerable&lt;T&gt; ScanEnumerable&lt;T&gt;() where T : IConvertible =&gt; ScanStringArray().Select(Convert&lt;T&gt;);
+    private static string[] ScanStringArray()
+    {
+        var line = Console.ReadLine()?.Trim() ?? string.Empty;
+        return string.IsNullOrEmpty(line) ? Array.Empty&lt;string&gt;() : line.Split(' ');
+    }
+    private static T Convert&lt;T&gt;(string value) where T : IConvertible =&gt; (T)System.Convert.ChangeType(value, typeof(T));
+}
+</code></pre>
+</details>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc338">https://atcoder.jp/contests/abc338</a></p>
+<h3><a href="https://atcoder.jp/contests/abc338/tasks/abc338_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC338/submissions/49692017">コンテスト提出</a></p>
+<p>先頭のみ大文字で、それ以降は全て小文字であることを判定します。<br />
+C#では、<code>char.IsUpper()</code>で文字が大文字であるかを判定でき、<code>char.IsLower()</code>で文字が小文字であるかを判定できます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    var answer = char.IsUpper(S[0]);
+    for (var i = 1; i &lt; S.Length; i++)
+    {
+        answer &amp;= char.IsLower(S[i]);
+    }
+
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc338/tasks/abc338_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC338/submissions/49695705">コンテスト提出</a></p>
+<p>文字の出現数を数え上げ、最大出現数とその文字を管理しながら、26文字を全探索します。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    var count = new int[26];
+    foreach (var c in S)
+    {
+        count[c - 'a']++;
+    }
+
+    var answer = 'a';
+    var max = 0;
+    for (var i = 0; i &lt; 26; i++)
+    {
+        if (count[i] &gt; max)
+        {
+            answer = (char)(i + 'a');
+            max = count[i];
+        }
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc338/tasks/abc338_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC338/submissions/49720390">コンテスト提出</a></p>
+<p>料理<code>A</code>の数の最大は<code>A[i]==0</code>のときを除いた<code>Q[i]/A[i]</code>の最小となり、料理<code>A</code>を作る数を固定して考えます。<br />
+料理<code>A</code>の数を<code>a</code>としたとき、<code>i</code>番目の材料の残りは<code>R[i]=Q[i]-a*A[i]</code>であり、この時料理<code>B</code>の最大は<code>B[i]==0</code>のときを除いた<code>R[i]/B[i]</code>の最小<code>b</code>になります。<br />
+よって、この<code>a+b</code>の最大値が答えとなります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var Q = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var B = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    const long Inf = 1L &lt;&lt; 60;
+    var maxA = Inf;
+
+    for (var i = 0; i &lt; N; i++)
+    {
+        maxA = Math.Min(maxA, A[i] == 0 ? Inf : (Q[i] / A[i]));
+    }
+
+    long answer = 0;
+    for (var a = 0; a &lt;= maxA; a++)
+    {
+        var b = Inf;
+        for (var i = 0; i &lt; N; i++)
+        {
+            var r = Q[i] - a * A[i];
+            var maxB = B[i] == 0 ? Inf : (r / B[i]);
+            b = Math.Min(b, maxB);
+        }
+
+        answer = Math.Max(answer, a + b);
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc338/tasks/abc338_d">問題D</a></h3>
+<p>まだ解けていません。</p>
+<!-- [コンテスト提出]()  
+[復習提出]()
+
+<details>
+<summary>例</summary>
+
+```csharp
+``` -->
+</details>
+<h3><a href="https://atcoder.jp/contests/abc338/tasks/abc338_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC338/submissions/49743811">復習提出</a></p>
+<p>弦を<code>A[i]</code>から<code>B[i]</code>の辺、<code>B[i]-A[i]&gt;N</code>の場合は<code>B[i]</code>から<code>A[i]</code>の1周分先の頂点とした<code>A[i]+N*2</code>への辺とします。<br />
+また、<code>A[i]+1==B[i]</code>の場合は円周上の辺と同じなので無視します。<br />
+辺の右端を降順に管理する優先度付きキューを用意します。</p>
+<ol>
+<li>頂点<code>a</code>を辺の左端、頂点<code>a</code>から辺でつながる頂点を<code>b</code>とします。</li>
+<li>キューから<code>a</code>以下の頂点を削除します。</li>
+<li>キューの最初の頂点<code>x</code>が<code>a&lt;x&amp;&amp;x&lt;b</code>の場合は、弦が交差します。</li>
+<li>それ以外のとき、キューに<code>b</code>を追加します。</li>
+</ol>
+<p>この操作を繰り返し、弦が交差するかどうかを判定します。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var M = N * 2;
+    var G = new List&lt;int&gt;[M].Select(x =&gt; new List&lt;int&gt;()).ToArray();
+    for (var i = 0; i &lt; N; i++)
+    {
+        var (a, b) = Scanner.Scan&lt;int, int&gt;();
+        a--; b--;
+        if (a &gt; b) (a, b) = (b, a);
+        if (b - a &gt; N) (a, b) = (b, a + M);
+        if (a + 1 != b) G[a].Add(b);
+    }
+
+    var queue = new PriorityQueue&lt;int, int&gt;();
+    for (var a = 0; a &lt; M; a++)
+    {
+        while (queue.Count &gt; 0 &amp;&amp; queue.Peek() &lt;= a) queue.Dequeue();
+
+        foreach (var b in G[a])
+        {
+            if (queue.TryPeek(out var x, out _))
+            {
+                if (a &lt; x &amp;&amp; x &lt; b)
+                {
+                    Console.WriteLine(&quot;Yes&quot;);
+                    return;
+                }
+            }
+        }
+
+        foreach (var v in G[a])
+        {
+            queue.Enqueue(v, v);
+        }
+    }
+
+    Console.WriteLine(&quot;No&quot;);
+}
+</code></pre>
+</details>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

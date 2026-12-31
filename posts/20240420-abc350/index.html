@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 350&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC350</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20240420-abc350/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC350">
+<meta property="og:description" content="AtCoder Beginner Contest 350&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20240420-abc350/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC350">
+<meta name="twitter:description" content="AtCoder Beginner Contest 350&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2024-04-20">
+        <meta property="article:modified_time" content="2024-04-20">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC350</h1>
+<p class="post-meta">
+    <time datetime="2024-04-20">2024&#x5E74;4&#x6708;20&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 350の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<details>
+<summary>Scannerクラス</summary>
+<pre><code class="language-csharp">public static class Scanner
+{
+    public static T Scan&lt;T&gt;() where T : IConvertible =&gt; Convert&lt;T&gt;(ScanStringArray()[0]);
+    public static (T1, T2) Scan&lt;T1, T2&gt;() where T1 : IConvertible where T2 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]));
+    }
+    public static (T1, T2, T3) Scan&lt;T1, T2, T3&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]));
+    }
+    public static (T1, T2, T3, T4) Scan&lt;T1, T2, T3, T4&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]));
+    }
+    public static (T1, T2, T3, T4, T5) Scan&lt;T1, T2, T3, T4, T5&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]));
+    }
+    public static (T1, T2, T3, T4, T5, T6) Scan&lt;T1, T2, T3, T4, T5, T6&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible where T6 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]), Convert&lt;T6&gt;(input[5]));
+    }
+    public static IEnumerable&lt;T&gt; ScanEnumerable&lt;T&gt;() where T : IConvertible =&gt; ScanStringArray().Select(Convert&lt;T&gt;);
+    private static string[] ScanStringArray()
+    {
+        var line = Console.ReadLine()?.Trim() ?? string.Empty;
+        return string.IsNullOrEmpty(line) ? Array.Empty&lt;string&gt;() : line.Split(' ');
+    }
+    private static T Convert&lt;T&gt;(string value) where T : IConvertible =&gt; (T)System.Convert.ChangeType(value, typeof(T));
+}
+</code></pre>
+</details>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc350">https://atcoder.jp/contests/abc350</a></p>
+<h3><a href="https://atcoder.jp/contests/abc350/tasks/abc350_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC350/submissions/52543658">コンテスト提出</a></p>
+<p>1以上350未満かつ316以外のコンテストが対象となるコンテストになります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    var n = int.Parse(S[3..]);
+    var answer = 1 &lt;= n &amp;&amp; n &lt; 350 &amp;&amp; n != 316;
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc350/tasks/abc350_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC350/submissions/52549788">コンテスト提出</a></p>
+<details>
+<summary>例</summary>
+<p><code>E[i]</code>を<code>i</code>番目の歯が生えているかをboolとして持ちます。
+<code>E[T[i]]</code>を順番に反転させ、最終的に<code>E</code>の<code>true</code>の数が答えになります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, Q) = Scanner.Scan&lt;int, int&gt;();
+    var T = Scanner.ScanEnumerable&lt;int&gt;().Select(x =&gt; x - 1).ToArray();
+    var E = new bool[N];
+    Array.Fill(E, true);
+    foreach (var t in T)
+    {
+        E[t] = !E[t];
+    }
+
+    var answer = E.Count(x =&gt; x);
+    Console.WriteLine(answer);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc350/tasks/abc350_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC350/submissions/52581134">コンテスト提出</a></p>
+<p><code>index[x]</code>を<code>A</code>における<code>x</code>の位置とします。<br />
+あらかじめ各<code>index[A[i]]</code>を求めておき、左から順番に<code>A[i]==i</code>であるかを判定していきます。<br />
+<code>A[i]!=i</code>のとき、<code>i</code>の値は<code>A</code>の<code>j=index[i]</code>番目にあるので、<code>A[i]</code>と<code>A[j]</code>を入れ替えます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().Select(x =&gt; x - 1).ToArray();
+    var index = new int[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        index[A[i]] = i;
+    }
+
+    var answers = new List&lt;(int A, int B)&gt;();
+    for (var i = 0; i &lt; N; i++)
+    {
+        if (A[i] == i) continue;
+        var j = index[i];
+        (index[A[i]], index[A[j]]) = (index[A[j]], index[A[i]]);
+        (A[i], A[j]) = (A[j], A[i]);
+        answers.Add((i + 1, j + 1));
+    }
+
+    Console.WriteLine(answers.Count);
+    Console.WriteLine(string.Join(Environment.NewLine, answers.Select(x =&gt; $&quot;{x.A} {x.B}&quot;)));
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc350/tasks/abc350_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC350/submissions/52577949">コンテスト提出</a></p>
+<p>各連結成分ごとに2組のユーザの組み合わせを数え上げ、既に友達になっている<code>M</code>組を引いたものが答えになります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var dsu = new DisjointSetUnion(N);
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (a, b) = Scanner.Scan&lt;int, int&gt;();
+        a--; b--;
+        dsu.Merge(a, b);
+    }
+
+    long answer = 0;
+    foreach (var group in dsu.GetGroups())
+    {
+        var c = (long)group.Count;
+        answer += c * (c - 1) / 2;
+    }
+
+    answer -= M;
+    Console.WriteLine(answer);
+}
+
+public class DisjointSetUnion
+{
+    public int Length { get; }
+    private readonly int[] _parentOrSize;
+    public DisjointSetUnion(int length)
+    {
+        if (length &lt; 0) throw new ArgumentOutOfRangeException(nameof(length));
+        Length = length;
+        _parentOrSize = new int[Length];
+        Array.Fill(_parentOrSize, -1);
+    }
+    public int Merge(int u, int v)
+    {
+        if (u &lt; 0 || Length &lt;= u) throw new ArgumentOutOfRangeException(nameof(u));
+        if (v &lt; 0 || Length &lt;= v) throw new ArgumentOutOfRangeException(nameof(v));
+        var (x, y) = (LeaderOf(u), LeaderOf(v));
+        if (x == y) return x;
+        if (-_parentOrSize[x] &lt; -_parentOrSize[y]) (x, y) = (y, x);
+        _parentOrSize[x] += _parentOrSize[y];
+        _parentOrSize[y] = x;
+        return x;
+    }
+    public bool IsSame(int u, int v)
+    {
+        if (u &lt; 0 || Length &lt;= u) throw new ArgumentOutOfRangeException(nameof(u));
+        if (v &lt; 0 || Length &lt;= v) throw new ArgumentOutOfRangeException(nameof(v));
+        return LeaderOf(u) == LeaderOf(v);
+    }
+    public int LeaderOf(int v)
+    {
+        if (v &lt; 0 || Length &lt;= v) throw new ArgumentOutOfRangeException(nameof(v));
+        if (_parentOrSize[v] &lt; 0) return v;
+        return _parentOrSize[v] = LeaderOf(_parentOrSize[v]);
+    }
+    public int SizeOf(int v)
+    {
+        if (v &lt; 0 || Length &lt;= v) throw new ArgumentOutOfRangeException(nameof(v));
+        return -_parentOrSize[LeaderOf(v)];
+    }
+    public IEnumerable&lt;IReadOnlyCollection&lt;int&gt;&gt; GetGroups()
+    {
+        var result = new List&lt;int&gt;[Length].Select(x =&gt; new List&lt;int&gt;()).ToArray();
+        for (var i = 0; i &lt; Length; i++) result[LeaderOf(i)].Add(i);
+        return result.Where(x =&gt; x.Count &gt; 0);
+    }
+}
+</code></pre>
+</details>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

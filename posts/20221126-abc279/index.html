@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 279&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC279</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20221126-abc279/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC279">
+<meta property="og:description" content="AtCoder Beginner Contest 279&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20221126-abc279/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC279">
+<meta name="twitter:description" content="AtCoder Beginner Contest 279&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2022-11-26">
+        <meta property="article:modified_time" content="2022-11-26">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC279</h1>
+<p class="post-meta">
+    <time datetime="2022-11-26">2022&#x5E74;11&#x6708;26&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 279の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc279">https://atcoder.jp/contests/abc279</a></p>
+<h3><a href="https://atcoder.jp/contests/abc279/tasks/abc279_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC279/submissions/36792996">コンテスト提出</a></p>
+<p>文字列<code>S</code>を順にみていき、文字<code>S[i]</code>が<code>v</code>なら<code>1</code>、<code>w</code>なら<code>2</code>を足した総和が答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+
+    int F(char c)
+    {
+        return c switch
+        {
+            'v' =&gt; 1,
+            'w' =&gt; 2,
+            _ =&gt; 0,
+        };
+    }
+
+    var answer = 0;
+    foreach (var c in S)
+    {
+        answer += F(c);
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc279/tasks/abc279_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC279/submissions/36797148">コンテスト提出</a></p>
+<p>文字列<code>S</code>に文字列<code>T</code>が含まれているかを調べます。
+方法としては以下のようなものがあります。</p>
+<ul>
+<li><code>string</code>の<code>Contains</code>メソッド(計算量<code>O(S)</code>)</li>
+<li><code>S</code>の始点を固定し<code>T</code>と比較する(計算量<code>O(ST)</code>)</li>
+<li><a href="https://ja.wikipedia.org/wiki/%E3%83%9C%E3%82%A4%E3%83%A4%E3%83%BC-%E3%83%A0%E3%83%BC%E3%82%A2%E6%96%87%E5%AD%97%E5%88%97%E6%A4%9C%E7%B4%A2%E3%82%A2%E3%83%AB%E3%82%B4%E3%83%AA%E3%82%BA%E3%83%A0">ボイヤームーア法</a>で探索する(計算量<code>O(S)</code>)</li>
+</ul>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    var T = Scanner.Scan&lt;string&gt;();
+    var answer = S.Contains(T);
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc279/tasks/abc279_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC279/submissions/36802481">コンテスト提出</a></p>
+<p><code>S</code>の列を並べ替えて<code>T</code>と等しくできるかどうかは、<code>S</code>の列の集合と<code>T</code>の列の集合が一致しているか確認できればいいので、``S<code>の列と</code>T`の列をそれぞれ文字列として辞書などのデータ構造などで個数を管理することで、集合が一致しているかを比較できます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (H, W) = Scanner.Scan&lt;int, int&gt;();
+    var S = new char[H][];
+    var T = new char[H][];
+    for (var k = 0; k &lt; 2; k++)
+    {
+        for (var i = 0; i &lt; H; i++)
+        {
+            (k == 0 ? S : T)[i] = Scanner.Scan&lt;string&gt;().ToCharArray();
+        }
+    }
+
+    var dictS = new Dictionary&lt;string, int&gt;();
+    var dictT = new Dictionary&lt;string, int&gt;();
+    for (var j = 0; j &lt; W; j++)
+    {
+        var builderS = new StringBuilder();
+        var builderT = new StringBuilder();
+        for (var i = 0; i &lt; H; i++)
+        {
+            builderS.Append(S[i][j]);
+            builderT.Append(T[i][j]);
+        }
+
+        var s = builderS.ToString();
+        var t = builderT.ToString();
+        if (!dictS.ContainsKey(s)) dictS[s] = 0;
+        dictS[s]++;
+        if (!dictT.ContainsKey(t)) dictT[t] = 0;
+        dictT[t]++;
+    }
+
+    var answer = true;
+    foreach (var (s, c) in dictS)
+    {
+        answer &amp;= dictT.ContainsKey(s) &amp;&amp; dictT[s] == c;
+    }
+
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc279/tasks/abc279_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC279/submissions/36815340">コンテスト提出</a></p>
+<p><a href="https://atcoder.jp/contests/ABC279/editorial/5288">公式解説</a>にもあるように、<code>F(g)=B(g-1)+A/Sqrt(g)</code>は下に凸な関数であるため、<code>g</code>に対する三部探索を行い、最小となる<code>g</code>を求めます。
+この<code>g</code>は浮動小数点のため、その付近の整数値のうち、<code>F(g)</code>が最小となる値が答えとなります。
+また、三部探索を行う際の範囲として、<code>F(g)&lt;F(1)=A</code>以下であればいいので、<code>1&lt;=g&lt;=A/B</code>であれば十分であることがわかります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (A, B) = Scanner.Scan&lt;long, long&gt;();
+
+    double F(double g)
+    {
+        return B * (g - 1) + A / Math.Sqrt(g);
+    }
+
+    var r = (A + B - 1) / B;
+    var g = (long)TernarySearch(0, r, F, 1e-2);
+    var answer = new[] { Math.Max(g - 1, 1), g, g + 1 }.Select(x =&gt; F(x)).Min();
+    Console.WriteLine(answer);
+}
+
+public static double TernarySearch(double l, double r, Func&lt;double, double&gt; func, double eps = 1e-9)
+{
+    while (r - l &gt; eps)
+    {
+        var d = (r - l) / 3;
+        var (ml, mr) = (l + d, r - d);
+        if (func(ml) &lt; func(mr)) r = mr;
+        else l = ml;
+    }
+    return (l + r) / 2;
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc279/tasks/abc279_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC279/submissions/36822297">コンテスト提出</a></p>
+<p>愚直にシミュレーションしてしまうと、時間計算量が<code>O(M^2)</code>となり実行時間制限に間に合いません。<br />
+求めるものは<code>B[j]==1</code>となる<code>j</code>の位置<code>S</code>であるため、位置<code>S</code>の<code>i</code>の集合を辞書などのデータ構造で管理します。
+<code>x=A[k],y=A[k]+1</code>としたとき、<code>B[x]</code>と<code>B[y]</code>を入れ替えるということは、位置<code>x</code>と位置<code>y</code>にあるそれぞれの<code>i</code>の集合を入れ替えることになります。
+また、<code>i==k</code>のときは操作しないということは、入れ替えの操作時に<code>x</code>の<code>i</code>の集合に<code>k</code>が含まれていれば、<code>i</code>以外を<code>y</code>に移動することになります。
+このとき、一つずつ移動をしてしまうと時間計算量が<code>O(M)</code>になってしまいますが、<code>x</code>と<code>y</code>の集合の参照を入れ替えた後に、<code>y</code>の集合から<code>k</code>を削除し、<code>x</code>の集合に<code>k</code>を追加することで、時間計算量<code>O(logN)</code>で操作を行うことができます。
+全体の時間計算量は<code>O(N+MlogN)</code>となります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().Select(x =&gt; x - 1).ToArray();
+
+    var dict = new Dictionary&lt;int, HashSet&lt;int&gt;&gt;();
+    for (var i = 0; i &lt; N; i++)
+    {
+        dict[i] = new HashSet&lt;int&gt;();
+    }
+
+    for (var i = 0; i &lt; M; i++)
+    {
+        dict[0].Add(i);
+    }
+
+    for (var k = 0; k &lt; M; k++)
+    {
+        var i = k;
+        var x = A[k];
+        var y = A[k] + 1;
+        (dict[x], dict[y]) = (dict[y], dict[x]);
+        if (dict[x].Contains(i))
+        {
+            dict[x].Remove(i);
+            dict[y].Add(i);
+        }
+        else if (dict[y].Contains(i))
+        {
+            dict[y].Remove(i);
+            dict[x].Add(i);
+        }
+    }
+
+    var answer = new int[M];
+    foreach (var (s, set) in dict)
+    {
+        foreach (var i in set)
+        {
+            answer[i] = s + 1;
+        }
+    }
+
+    Console.WriteLine(string.Join(Environment.NewLine, answer));
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

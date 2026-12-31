@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 327&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC327</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20231104-abc327/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC327">
+<meta property="og:description" content="AtCoder Beginner Contest 327&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20231104-abc327/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC327">
+<meta name="twitter:description" content="AtCoder Beginner Contest 327&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2023-11-04">
+        <meta property="article:modified_time" content="2023-11-04">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC327</h1>
+<p class="post-meta">
+    <time datetime="2023-11-04">2023&#x5E74;11&#x6708;4&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 327の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<details>
+<summary>Scannerクラス</summary>
+<pre><code class="language-csharp">public static class Scanner
+{
+    public static T Scan&lt;T&gt;() where T : IConvertible =&gt; Convert&lt;T&gt;(ScanStringArray()[0]);
+    public static (T1, T2) Scan&lt;T1, T2&gt;() where T1 : IConvertible where T2 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]));
+    }
+    public static (T1, T2, T3) Scan&lt;T1, T2, T3&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]));
+    }
+    public static (T1, T2, T3, T4) Scan&lt;T1, T2, T3, T4&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]));
+    }
+    public static (T1, T2, T3, T4, T5) Scan&lt;T1, T2, T3, T4, T5&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]));
+    }
+    public static (T1, T2, T3, T4, T5, T6) Scan&lt;T1, T2, T3, T4, T5, T6&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible where T6 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]), Convert&lt;T6&gt;(input[5]));
+    }
+    public static IEnumerable&lt;T&gt; ScanEnumerable&lt;T&gt;() where T : IConvertible =&gt; ScanStringArray().Select(Convert&lt;T&gt;);
+    private static string[] ScanStringArray()
+    {
+        var line = Console.ReadLine()?.Trim() ?? string.Empty;
+        return string.IsNullOrEmpty(line) ? Array.Empty&lt;string&gt;() : line.Split(' ');
+    }
+    private static T Convert&lt;T&gt;(string value) where T : IConvertible =&gt; (T)System.Convert.ChangeType(value, typeof(T));
+}
+</code></pre>
+</details>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc327">https://atcoder.jp/contests/abc327</a></p>
+<h3><a href="https://atcoder.jp/contests/abc327/tasks/abc327_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC327/submissions/47207464">コンテスト提出</a></p>
+<p><code>a</code>と<code>b</code>が隣接するということは、<code>S[i]</code>が<code>a</code>かつ<code>S[i+1]</code>が<code>b</code>となる箇所がある、または、<code>S[i]</code>が<code>b</code>かつ<code>S[i+1]</code>が<code>a</code>となる箇所がある必要があるため、そのような<code>i</code>を全探索します。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var S = Scanner.Scan&lt;string&gt;();
+    var answer = false;
+    for (var i = 0; i + 1 &lt; N; i++)
+    {
+        answer |= S[i] == 'a' &amp;&amp; S[i + 1] == 'b';
+        answer |= S[i] == 'b' &amp;&amp; S[i + 1] == 'a';
+    }
+
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc327/tasks/abc327_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC327/submissions/47215008">コンテスト提出</a></p>
+<p><code>A</code>を全探索します。<br />
+符号なし64bit整数型で表現できる最大の数は、<code>2^64==2^(4*16)==2^4*2^16==16^16</code>であり、これは<code>B</code>の上限となる<code>10^18</code>未満となります。<br />
+よって<code>A</code>の上限を<code>15</code>として探索することで、オーバーフローを考えずに答えを求めることができます。</p>
+<p>また、<code>x^x</code>は<code>1</code>に<code>x</code>を<code>x</code>回掛けることで求めることができ、<code>x</code>を<code>x</code>回掛けるまでに<code>B</code>を超える場合は、その<code>x</code>以上の数値は<code>B</code>を超えるため答えが存在しません。<br />
+つまり、<code>x^y&lt;=B (0&lt;=y&lt;x)</code>のとき、<code>x^(y+1)&lt;=B</code>であるためには、<code>x^y&lt;=B/x</code>である必要があります。<br />
+よって、<code>x^y&gt;B/x</code>の場合は、<code>x</code>以上の値には<code>x^x==B</code>となる<code>x</code>は存在しないことが分かります。<br />
+このことから、探索の上限が思いつかなくても、計算途中で<code>B</code>を超える場合に探索を打ち切ることで、符号付き64bit整数型を使った探索を行ったとしてもオーバーフローを起こさずに答えを求めることができます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var B = Scanner.Scan&lt;long&gt;();
+    for (long i = 1; i &lt;= 20; i++)
+    {
+        long v = 1;
+        for (var j = 0; j &lt; i; j++)
+        {
+            if (v &lt;= B / i)
+            {
+                v *= i;
+            }
+            else
+            {
+                Console.WriteLine(-1);
+                return;
+            }
+        }
+
+        if (v == B)
+        {
+            Console.WriteLine(i);
+            return;
+        }
+    }
+
+    Console.WriteLine(-1);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc327/tasks/abc327_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC327/submissions/47225443">コンテスト提出</a></p>
+<p>愚直に3つの条件を判定します。<br />
+<code>3*3</code>のマス目の判定は、<code>a*3+i</code>行<code>b*3+j</code>列(<code>0&lt;=a,b&lt;3</code>、<code>0&lt;=i,j&lt;3</code>)とすることで、<code>3*3</code>のマス目を1つの大きなマス目としたとき、<code>a</code>行<code>b</code>列の大きなマス目とし、大きなマス目の中の<code>i</code>行<code>j</code>列の小さなマス目として見ることができるようになります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    const int N = 9;
+    var A = new int[N][];
+    for (var i = 0; i &lt; N; i++)
+    {
+        A[i] = Scanner.ScanEnumerable&lt;int&gt;().Select(x =&gt; x - 1).ToArray();
+    }
+
+    var answer = true;
+    var mask = (1 &lt;&lt; 9) - 1; // マス目の数字の存在判定をbit maskで管理
+
+    for (var i = 0; i &lt; N; i++)
+    {
+        var v = 0;
+        for (var j = 0; j &lt; N; j++)
+        {
+            v |= 1 &lt;&lt; A[i][j];
+        }
+
+        answer &amp;= v == mask;
+    }
+
+    for (var j = 0; j &lt; N; j++)
+    {
+        var v = 0;
+        for (var i = 0; i &lt; N; i++)
+        {
+            v |= 1 &lt;&lt; A[i][j];
+        }
+
+        answer &amp;= v == mask;
+    }
+
+    for (var a = 0; a &lt; 3; a++)
+    {
+        for (var b = 0; b &lt; 3; b++)
+        {
+            var v = 0;
+            for (var i = 0; i &lt; 3; i++)
+            {
+                for (var j = 0; j &lt; 3; j++)
+                {
+                    v |= 1 &lt;&lt; A[a * 3 + i][b * 3 + j];
+                }
+            }
+
+            answer &amp;= v == mask;
+        }
+    }
+
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc327/tasks/abc327_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC327/submissions/47236945">コンテスト提出</a></p>
+<p>長さ<code>N</code>の数列<code>X</code>を、頂点<code>A[i]</code>と頂点<code>B[i]</code>間に辺がある<code>N</code>頂点<code>M</code>辺のグラフとして考えます。<br />
+このとき、数列<code>X</code>が良い数列の組であるためには、全ての<code>i</code>について<code>X[A[i]]!=X[B[i]]</code>が成立する必要があります。<br />
+よって、隣り合う頂点には異なる数字を割り当てる必要があることから、このグラフが二部グラフであることが良い数列である条件であることがわかります。<br />
+したがって、全ての連結成分において二部グラフが成り立つかを判定することで、答えを求めることができます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().Select(x =&gt; x - 1).ToArray();
+    var B = Scanner.ScanEnumerable&lt;int&gt;().Select(x =&gt; x - 1).ToArray();
+    var G = new HashSet&lt;int&gt;[N].Select(x =&gt; new HashSet&lt;int&gt;()).ToArray();
+    for (var i = 0; i &lt; M; i++)
+    {
+        G[A[i]].Add(B[i]);
+        G[B[i]].Add(A[i]);
+    }
+
+    var colors = new int[N];
+    Array.Fill(colors, -1);
+    var queue = new Queue&lt;int&gt;();
+    for (var i = 0; i &lt; N; i++)
+    {
+        if (colors[i] != -1) continue;
+        colors[i] = 0;
+        queue.Enqueue(i);
+        while (queue.TryDequeue(out var u))
+        {
+            foreach (var v in G[u])
+            {
+                if (colors[u] == colors[v])
+                {
+                    Console.WriteLine(&quot;No&quot;);
+                    return;
+                }
+
+                if (colors[v] != -1) continue;
+                colors[v] = colors[u] ^ 1;
+                queue.Enqueue(v);
+            }
+        }
+    }
+
+    Console.WriteLine(&quot;Yes&quot;);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc327/tasks/abc327_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC327/submissions/47256767">コンテスト提出</a></p>
+<p>選んだコンテストによる変動する、<code>Sum((0.9)^(k-i)*Q[i])</code>の部分について、次のような動的計画法を解きます。</p>
+<pre><code class="language-text">dp[i][j] := i個目のコンテストまで見たとき、参加したコンテストがj個のときの最大値。
+</code></pre>
+<p>あるコンテストが<code>x</code>個目の選んだコンテストであった場合のパフォーマンスの重みを<code>w[x]</code>とします。
+また、<code>P</code>を逆順にすることで、逆順にした<code>P</code>の<code>i</code>番目のコンテストのパフォーマンス重みを<code>w[j] (j&lt;=i)</code>とすることができます。
+このとき、遷移は次のようになります。</p>
+<pre><code class="language-text">// i番目のコンテストを選ばないとき、
+dp[i+1][j] = Max(dp[i+1][j], dp[i][j])
+
+// i番目のコンテストを選ぶとき、
+dp[i+1][j+1] = Max(dp[i+1][j+1], dp[i][j]+w[j+1]*P[i])
+</code></pre>
+<p><code>cumW[x]</code>を選んだコンテストの数が<code>x</code>個の時の重みの累積和とします。
+<code>N</code>番目のコンテストまで見たとき、<code>dp[N][j]/cumW[j] - 1200/sqrt[j]</code>の最大値が答えとなります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var P = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var sqrt = new double[N + 1];
+    var w = new double[N + 1];
+    var cumW = new double[N + 1];
+    sqrt[1] = w[1] = cumW[1] = 1;
+    for (var i = 2; i &lt;= N; i++)
+    {
+        sqrt[i] = Math.Sqrt(i);
+        w[i] = w[i - 1] * 0.9;
+        cumW[i] = cumW[i - 1] + w[i];
+    }
+
+    Array.Reverse(P);
+    var dp = new double[N + 1, N + 1];
+    for (var i = 0; i &lt; N; i++)
+    {
+        for (var j = 0; j &lt;= i; j++)
+        {
+            // i番目のコンテストを選ばないとき
+            dp[i + 1, j] = Math.Max(dp[i + 1, j], dp[i, j]);
+            // i番目のコンテストを選ぶとき
+            dp[i + 1, j + 1] = Math.Max(dp[i + 1, j + 1], dp[i, j] + w[j + 1] * P[i]);
+        }
+    }
+
+    const double Inf = 1e18;
+    var answer = -Inf;
+    for (var j = 1; j &lt;= N; j++)
+    {
+        var r = dp[N, j] / cumW[j] - 1200 / sqrt[j];
+        answer = Math.Max(answer, r);
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+</details>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

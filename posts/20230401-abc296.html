@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 296&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC296</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20230401-abc296/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC296">
+<meta property="og:description" content="AtCoder Beginner Contest 296&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20230401-abc296/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC296">
+<meta name="twitter:description" content="AtCoder Beginner Contest 296&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2023-04-01">
+        <meta property="article:modified_time" content="2023-04-01">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC296</h1>
+<p class="post-meta">
+    <time datetime="2023-04-01">2023&#x5E74;4&#x6708;1&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 296の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc296">https://atcoder.jp/contests/abc296</a></p>
+<h3><a href="https://atcoder.jp/contests/abc296/tasks/abc296_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC296/submissions/40210681">コンテスト提出</a></p>
+<p><code>1&lt;=i&lt;N</code>において、<code>S[i]</code>と<code>S[i+1]</code>がすべて異なっている場合、答えは<code>Yes</code>になります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var S = Scanner.Scan&lt;string&gt;();
+
+    var answer = true;
+    for (var i = 0; i + 1 &lt; N; i++)
+    {
+        answer &amp;= S[i] != S[i + 1];
+    }
+
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc296/tasks/abc296_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC296/submissions/40214277">コンテスト提出</a></p>
+<p><code>S[r][c]</code>が<code>*</code>のとなる<code>r</code>と<code>c</code>を求め、<code>r</code>と<code>c</code>を指定されたフォーマット文字列に変換します。<br />
+フォーマット文字列は、<code>{行}{列}</code>ではなく、<code>{列+'a'}{8-行}</code>であることに注意します。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    const int H = 8;
+    const int W = 8;
+    var S = new char[H][];
+    for (var i = 0; i &lt; H; i++)
+    {
+        S[i] = Scanner.Scan&lt;string&gt;().ToCharArray();
+    }
+
+    string F(int r, int c) =&gt; $&quot;{(char)(c + 'a')}{8 - r}&quot;
+
+    for (var i = 0; i &lt; H; i++)
+    {
+        for (var j = 0; j &lt; W; j++)
+        {
+            if (S[i][j] == '*')
+            {
+                Console.WriteLine(F(i, j));
+                return;
+            }
+        }
+    }
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc296/tasks/abc296_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC296/submissions/40219829">コンテスト提出</a><br />
+<a href="https://atcoder.jp/contests/ABC296/submissions/40268336">復習提出</a></p>
+<p><code>A</code>をソートし、尺取り法で<code>A[r]-A[l]==X</code>となる<code>l</code>と<code>r</code>を探索することで、時間計算量<code>O(NlogN+N)</code>で答えを求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, X) = Scanner.Scan&lt;int, long&gt;();
+    var A = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    Array.Sort(A);
+    var r = 0;
+    for (var l = 0; l &lt; N; l++)
+    {
+        while (r &lt; N &amp;&amp; A[r] - A[l] &lt; X) r++;
+        if (r &lt; N &amp;&amp; A[r] - A[l] == X)
+        {
+            Console.WriteLine(&quot;Yes&quot;);
+            return;
+        }
+    }
+
+    Console.WriteLine(&quot;No&quot;);
+}
+</code></pre>
+<p><code>A[i]-A[j]==X</code>を式変形すると<code>A[i]==A[j]+X</code>であることから、<code>A</code>からなる集合<code>S</code>を用意し、<code>A[i]+X</code>が<code>S</code>に含まれているかどうかを判定することでも、答えを求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, X) = Scanner.Scan&lt;int, long&gt;();
+    var A = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    var set = new HashSet&lt;long&gt;(A);
+    var answer = set.Any(a =&gt; set.Contains(a + X));
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc296/tasks/abc296_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC296/submissions/40233550">コンテスト提出</a></p>
+<p><code>a&lt;=b</code>とし<code>a</code>を固定して考えると、<code>M&lt;=a*b</code>より<code>b&gt;=M/a</code>、<code>Floor(M/a)&lt;=M/a&lt;=Ceil(M/a)</code>より、<code>b=Ceil(M/a)</code>とすることができ、<code>1&lt;=b&lt;=N</code>であることから、<code>c=a*Min(b,N)</code>になり、<code>c&gt;=M</code>のときの最小値が答えとなります。<br />
+時間計算量は<code>O(Min(N,Sqrt(M)))</code>程度となり、最大でも<code>1e6</code>回程度の計算で答えを求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;long, long&gt;();
+    const long Inf = (long)1e18;
+
+    long CalcB(long a) =&gt; Math.Min(N, (M + a - 1) / a);
+
+    var answer = Inf;
+    for (long a = 1; a &lt;= CalcB(a); a++)
+    {
+        var b = CalcB(a);
+        var c = a * b;
+        if (c &gt;= M) answer = Math.Min(answer, c);
+    }
+
+    if (answer == Inf) answer = -1;
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc296/tasks/abc296_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC296/submissions/40261543">コンテスト提出</a></p>
+<p><code>1&lt;=i&lt;=N</code>を頂点としたグラフとし、<code>黒板にxが書かれているとき、それを消し、A[x]を新しく書く</code>という操作を<code>x</code>から<code>A[x]</code>に対する有向辺とすると、
+サイクルを構築する頂点の集合(強連結成分)に含まれる頂点には、正整数<code>K[i]</code>がどのような値であっても、始点となる頂点を任意に決めることができるので、たどり着くことができます。<br />
+このことから、<code>i</code>から<code>A[i]</code>に対する有効辺を構築したグラフに対して強連結成分分解を行い、各強連結成分を構成する頂点の総和が答えとなります。<br />
+このとき、自己辺が存在する場合に注意が必要です。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().Select(x =&gt; x - 1).ToArray();
+    var isSelf = new bool[N];
+
+    var scc = new StronglyConnectedComponent(N);
+    for (var i = 0; i &lt; N; i++)
+    {
+        scc.AddEdge(i, A[i]);
+        if (i == A[i]) isSelf[i] = true;
+    }
+
+    var answer = 0;
+    foreach (var graph in scc.GetGraph())
+    {
+        if (graph.Count == 1 &amp;&amp; !isSelf[graph[0]]) continue;
+        answer += graph.Count;
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<p>強連結成分に関しては以下のクラスを使いました。</p>
+<pre><code class="language-csharp">public class StronglyConnectedComponent
+{
+    public int Length { get; }
+    private readonly List&lt;(int, Edge)&gt; _edges;
+
+    public StronglyConnectedComponent(int length)
+    {
+        if (length &lt; 0) throw new ArgumentOutOfRangeException(nameof(length));
+        Length = length;
+        _edges = new List&lt;(int, Edge)&gt;();
+    }
+
+    public void AddEdge(int from, int to)
+    {
+        if (from &lt; 0 || Length &lt;= from) throw new ArgumentOutOfRangeException(nameof(from));
+        if (to &lt; 0 || Length &lt;= to) throw new ArgumentOutOfRangeException(nameof(to));
+        _edges.Add((from, new Edge(to)));
+    }
+
+    public (int GroupCount, int[] IDs) GetIDs()
+    {
+        var g = new CompressedSparseRow&lt;Edge&gt;(Length, _edges);
+        var (nowOrd, groupCount) = (0, 0);
+        var visited = new Stack&lt;int&gt;(Length);
+        var low = new int[Length];
+        var ord = new int[Length];
+        Array.Fill(ord, -1);
+        var ids = new int[Length];
+
+        void Dfs(int v)
+        {
+            low[v] = ord[v] = nowOrd++;
+            visited.Push(v);
+            for (var i = g.Start[v]; i &lt; g.Start[v + 1]; i++)
+            {
+                var to = g.Edges[i].To;
+                if (ord[to] == -1)
+                {
+                    Dfs(to);
+                    low[v] = Math.Min(low[v], low[to]);
+                }
+                else
+                {
+                    low[v] = Math.Min(low[v], ord[to]);
+                }
+            }
+
+            if (low[v] != ord[v]) return;
+            while (true)
+            {
+                var u = visited.Pop();
+                ord[u] = Length;
+                ids[u] = groupCount;
+                if (u == v) break;
+            }
+
+            groupCount++;
+        }
+
+        for (var i = 0; i &lt; Length; i++)
+        {
+            if (ord[i] == -1)
+                Dfs(i);
+        }
+
+        for (var i = 0; i &lt; Length; i++)
+        {
+            ids[i] = groupCount - 1 - ids[i];
+        }
+
+        return (groupCount, ids);
+    }
+
+    public IReadOnlyList&lt;IReadOnlyList&lt;int&gt;&gt; GetGraph()
+    {
+        var (groupCount, ids) = GetIDs();
+        var groups = new List&lt;int&gt;[groupCount];
+        for (var i = 0; i &lt; groups.Length; i++)
+        {
+            groups[i] = new List&lt;int&gt;();
+        }
+
+        foreach (var (id, index) in ids.Select((x, i) =&gt; (x, i)))
+        {
+            groups[id].Add(index);
+        }
+
+        return groups;
+    }
+
+    private readonly struct Edge
+    {
+        public readonly int To;
+        public Edge(int to) =&gt; To = to;
+    }
+}
+
+public class CompressedSparseRow&lt;T&gt;
+{
+    public CompressedSparseRow(int length, IEnumerable&lt;(int ID, T)&gt; edges)
+    {
+        Start = new int[length + 1];
+        var es = edges.ToArray();
+        Edges = new T[es.Length];
+        foreach (var e in es) Start[e.ID + 1]++;
+        for (var i = 0; i &lt; length; i++) Start[i + 1] += Start[i];
+        var counter = new int[length + 1];
+        Start.AsSpan().CopyTo(counter.AsSpan());
+        foreach (var (i, t) in es) Edges[counter[i]++] = t;
+    }
+
+    public int[] Start { get; }
+    public T[] Edges { get; }
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

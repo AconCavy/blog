@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 290&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC290</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20230219-abc290/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC290">
+<meta property="og:description" content="AtCoder Beginner Contest 290&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20230219-abc290/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC290">
+<meta name="twitter:description" content="AtCoder Beginner Contest 290&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2023-02-19">
+        <meta property="article:modified_time" content="2023-02-19">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC290</h1>
+<p class="post-meta">
+    <time datetime="2023-02-19">2023&#x5E74;2&#x6708;19&#x65E5;&#x65E5;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 290の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc290">https://atcoder.jp/contests/abc290</a></p>
+<h3><a href="https://atcoder.jp/contests/abc290/tasks/abc290_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC290/submissions/39009849">コンテスト提出</a></p>
+<p><code>A[B[i]]</code>の合計値が答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var B = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var answer = B.Sum(x =&gt; A[x - 1]);
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc290/tasks/abc290_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC290/submissions/39013731">コンテスト提出</a></p>
+<p><code>o</code>の数が<code>K</code>の場合かつ<code>S[i]</code>が<code>o</code>の場合は<code>T[i]</code>は<code>o</code>となり、それ以外の場合は<code>T[i]</code>は<code>x</code>になります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, K) = Scanner.Scan&lt;int, int&gt;();
+    var S = Scanner.Scan&lt;string&gt;();
+    var buffer = new char[N];
+    var k = 0;
+    for (var i = 0; i &lt; N; i++)
+    {
+        if (k &lt; K &amp;&amp; S[i] == 'o')
+        {
+            buffer[i] = 'o';
+            k++;
+        }
+        else
+        {
+            buffer[i] = 'x';
+        }
+    }
+    var answer = new string(buffer);
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc290/tasks/abc290_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC290/submissions/39017322">コンテスト提出</a></p>
+<p><code>A</code>の重複を取り除き昇順にソートした初めの<code>K</code>個以内のものを<code>C</code>としたとき、<code>0</code>から順に数えて初めて<code>C</code>に出現しなかった数が答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, K) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var mex = 0;
+    foreach(var x in A.OrderBy(x =&gt; x).Distinct().Take(K))
+    {
+        if(x == mex) mex++;
+        else break;
+    }
+
+    Console.WriteLine(mex);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc290/tasks/abc290_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC290/submissions/39040221">コンテスト提出</a></p>
+<p>マスが無限に続き、手順i-iiiを<code>t</code>回操作したのときの<code>x</code>を<code>f(t)</code>としたとき、<code>f(t)==D*(t-1)</code>になります。
+また、マスが<code>N</code>個で始点を<code>0</code>としたときに、手順i-iiiを繰り返して再び始点<code>0</code>に戻ってくる、つまり<code>f(t)%N==0</code>となるには、<code>Lcm(a,b)</code>を<code>a</code>と<code>b</code>の最小公倍数としたとき、<code>f(t)==Lcm(N,D)</code>になる必要があります。<br />
+そして、手順iiにより始点に再び戻ってきたときに始点を<code>+1</code>することから、<code>K</code>回操作したときの始点の変更回数は、<code>f(K)/Lcm(N,D)</code>回であることがわかります。
+このことから、<code>K</code>回目の<code>x</code>の位置は<code>(f(K) + f(K)/Lcm(N,D)) % N</code>となります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var T = Scanner.Scan&lt;int&gt;();
+    while (T-- &gt; 0)
+    {
+        var (N, D, K) = Scanner.Scan&lt;long, long, long&gt;();
+        var x = D * (K - 1);
+        var answer = (x + x / Lcm(N, D)) % N;
+        Console.WriteLine(answer);
+    }
+}
+
+public static long Lcm(long a, long b) =&gt; a / Gcd(a, b) * b;
+public static long Gcd(long a, long b) =&gt; b == 0 ? a : Gcd(b, a % b);
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

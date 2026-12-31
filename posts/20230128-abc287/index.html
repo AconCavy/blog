@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 287&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC287</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20230128-abc287/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC287">
+<meta property="og:description" content="AtCoder Beginner Contest 287&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20230128-abc287/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC287">
+<meta name="twitter:description" content="AtCoder Beginner Contest 287&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2023-01-28">
+        <meta property="article:modified_time" content="2023-01-28">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC287</h1>
+<p class="post-meta">
+    <time datetime="2023-01-28">2023&#x5E74;1&#x6708;28&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 287の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc287">https://atcoder.jp/contests/abc287</a></p>
+<h3><a href="https://atcoder.jp/contests/abc287/tasks/abc287_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/abc287/submissions/38375686">コンテスト提出</a></p>
+<p>入力から<code>For</code>の個数を数え上げ、その個数の2倍が<code>N</code>より大きければ過半数が提案に賛成しています。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var f = 0;
+    for (var i = 0; i &lt; N; i++)
+    {
+        var S = Scanner.Scan&lt;string&gt;();
+        if (S == &quot;For&quot;) f++;
+    }
+
+    var answer = f * 2 &gt; N ? &quot;Yes&quot; : &quot;No&quot;;
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc287/tasks/abc287_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/abc287/submissions/38380732">コンテスト提出</a></p>
+<p>各<code>S</code>の末尾3文字が<code>T</code>のいずれかと一致しているかを各<code>S</code>と各<code>T</code>の組み合わせを全探索することで、時間計算量<code>O(NM)</code>で答えを求めることができます。<br />
+また、<code>T</code>の集合を<code>Set</code>や<code>HashSet</code>などのデータ構造で管理することで、時間計算量を<code>O(NlogM)</code>、<code>O(N)</code>にすることもできます。<br />
+ほかにも、入力が数値のみであることから、大きさが<code>1000</code>以上の配列を用意して<code>T</code>を配列のインデックスとして存在判定し、<code>S%1000</code>でその配列にアクセスすることで、時間計算量<code>O(N+M)</code>で解くこともできます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var S = new string[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var s = Scanner.Scan&lt;string&gt;();
+        S[i] = s[3..];
+    }
+
+    var T = new HashSet&lt;string&gt;();
+    for (var i = 0; i &lt; M; i++)
+    {
+        var t = Scanner.Scan&lt;string&gt;();
+        T.Add(t);
+    }
+
+    var answer = 0;
+    foreach (var s in S)
+    {
+        if (T.Contains(s)) answer++;
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc287/tasks/abc287_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/abc287/submissions/38385675">コンテスト提出</a></p>
+<p>直線になるようなグラフがパスグラフになります。
+これは、グラフを構成する辺が<code>N-1</code>本であり、端点となる2つの頂点は次数が<code>1</code>、それ以外は次数が<code>2</code>であり、連結であるグラフです。
+グラフが連結であるかどうかは幅/深さ優先探索や<code>DisjointSetUnion</code>で調べることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var G = new List&lt;int&gt;[N].Select(x =&gt; new List&lt;int&gt;()).ToArray();
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (u, v) = Scanner.Scan&lt;int, int&gt;();
+        u--; v--;
+        G[u].Add(v);
+        G[v].Add(u);
+    }
+
+    if (M != N - 1 || G.Any(x =&gt; x.Count &gt; 2))
+    {
+        Console.WriteLine(&quot;No&quot;);
+        return;
+    }
+
+    var used = new bool[N];
+    var queue = new Queue&lt;int&gt;();
+    queue.Enqueue(0);
+    used[0] = true;
+    while (queue.Count &gt; 0)
+    {
+        var u = queue.Dequeue();
+        foreach (var v in G[u].Where(x =&gt; !used[x]))
+        {
+            used[v] = true;
+            queue.Enqueue(v);
+        }
+    }
+
+    var answer = used.All(x =&gt; x);
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc287/tasks/abc287_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/abc287/submissions/38402756">コンテスト提出</a></p>
+<p><code>S</code>と<code>T</code>の先頭から<code>i</code>文字が一致しているかを<code>first[i]</code>としたとき、</p>
+<pre><code class="language-text">i==0のとき、
+first[0] = true
+
+i&gt;=1のとき、
+f1 = S[i] == T[i]
+f2 = S[i] == '?'
+f3 = T[i] == '?'
+first[i] = first[i - 1] &amp;&amp; (f1 || f2 || f3)
+</code></pre>
+<p>同様に末尾から<code>i</code>文字が一致しているかを<code>last[i]</code>とすると、各<code>x</code>に対する答えを<code>f(x)</code>とすると次のようになります。</p>
+<pre><code class="language-text">f(x) == first[x] &amp;&amp; last[|T| - x]`
+</code></pre>
+<p>事前に<code>first</code>と<code>last</code>を時間計算量<code>O(|T|)</code>で求めておくことで、<code>f(x)</code>は時間計算量<code>O(1)</code>で求めることができ、全体計算量は<code>O(|T|)</code>となります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    var T = Scanner.Scan&lt;string&gt;();
+    var N = T.Length;
+    var first = new bool[N + 1];
+    var last = new bool[N + 1];
+    first[0] = last[0] = true;
+    for (var i = 0; i &lt; N; i++)
+    {
+        var sj = S.Length - 1 - i;
+        var tj = T.Length - 1 - i;
+        var ff = S[i] == '?' || T[i] == '?' || S[i] == T[i];
+        var fl = S[sj] == '?' || T[tj] == '?' || S[sj] == T[tj];
+        first[i + 1] = first[i] &amp;&amp; ff;
+        last[i + 1] = last[i] &amp;&amp; fl;
+    }
+
+    for (var x = 0; x &lt;= N; x++)
+    {
+        var y = N - x;
+        var answer = first[x] &amp;&amp; last[y];
+        Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+    }
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc287/tasks/abc287_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/abc287/submissions/38399917">コンテスト提出</a></p>
+<p>全ての文字列において、長さ<code>0&lt;=k&lt;=|S|</code>の連続部分文字列<code>T</code>となる個数をあらかじめ求めておき、各<code>i</code>における長さ<code>k</code>の<code>T</code>の個数が2個以上存在する場合、<code>LCP(i,?)==k</code>が成立するため、その<code>k</code>の最大が<code>i</code>に対する答えとなります。
+連続部分文字列の管理に<code>RollingHash</code>などを使うことで、連続部分列の計算を時間計算量<code>O(1)</code>で求めることができ、全体時間計算量<code>O(NlogN)</code>で答えを求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var S = new string[N];
+    var dict = new Dictionary&lt;ulong, Dictionary&lt;int, int&gt;&gt;();
+    var rhs = new RollingHash[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var s = Scanner.Scan&lt;string&gt;();
+        S[i] = s;
+        var rh = new RollingHash(s);
+        rhs[i] = rh;
+        for (var j = 0; j &lt;= s.Length; j++)
+        {
+            var h = rh.SlicedHash(0, j);
+            if (!dict.ContainsKey(h)) dict[h] = new Dictionary&lt;int, int&gt;();
+            if (!dict[h].ContainsKey(j)) dict[h][j] = 0;
+            dict[h][j]++;
+        }
+    }
+
+    for (var i = 0; i &lt; N; i++)
+    {
+        var answer = 0;
+        for (var j = 0; j &lt;= S[i].Length; j++)
+        {
+            var h = rhs[i].SlicedHash(0, j);
+            if (dict[h].ContainsKey(j) &amp;&amp; dict[h][j] &gt;= 2) answer = j;
+        }
+
+        Console.WriteLine(answer);
+    }
+}
+</code></pre>
+<p><code>RollingHash</code>について、keymoonさんの<a href="https://qiita.com/keymoon/items/11fac5627672a6d6a9f6">安全で爆速なRollingHashの話</a>を参考にしました。</p>
+<pre><code class="language-csharp">public class RollingHash
+{
+    private const ulong Mask30 = (1UL &lt;&lt; 30) - 1;
+    private const ulong Mask31 = (1UL &lt;&lt; 31) - 1;
+    private const ulong Modulo = (1UL &lt;&lt; 61) - 1;
+    private const ulong Positivizer = Modulo * ((1UL &lt;&lt; 3) - 1);
+    public static readonly ulong Base;
+    static RollingHash()
+    {
+        Base = (ulong)new Random().Next(1 &lt;&lt; 8, int.MaxValue);
+    }
+    private readonly ulong[] _powers;
+    private readonly ulong[] _hash;
+    public RollingHash(ReadOnlySpan&lt;char&gt; s)
+    {
+        _powers = new ulong[s.Length + 1];
+        _powers[0] = 1;
+        _hash = new ulong[s.Length + 1];
+        for (var i = 0; i &lt; s.Length; i++)
+        {
+            _powers[i + 1] = CalcModulo(Multiply(_powers[i], Base));
+            _hash[i + 1] = CalcModulo(Multiply(_hash[i], Base) + s[i]);
+        }
+    }
+    public ulong SlicedHash(int start, int length)
+    {
+        return CalcModulo(_hash[start + length] + Positivizer - Multiply(_hash[start], _powers[length]));
+    }
+    private static ulong Multiply(ulong a, ulong b)
+    {
+        var au = a &gt;&gt; 31;
+        var ad = a &amp; Mask31;
+        var bu = b &gt;&gt; 31;
+        var bd = b &amp; Mask31;
+        var m = ad * bu + au * bd;
+        var mu = m &gt;&gt; 30;
+        var md = m &amp; Mask30;
+        return ((au * bu) &lt;&lt; 1) + mu + (md &lt;&lt; 31) + ad * bd;
+    }
+    private static ulong CalcModulo(ulong v)
+    {
+        var vu = v &gt;&gt; 61;
+        var vd = v &amp; Modulo;
+        var x = vu + vd;
+        return x &lt; Modulo ? x : x - Modulo;
+    }
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

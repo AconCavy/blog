@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 255&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC255</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20220611-abc255/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC255">
+<meta property="og:description" content="AtCoder Beginner Contest 255&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20220611-abc255/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC255">
+<meta name="twitter:description" content="AtCoder Beginner Contest 255&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2022-06-11">
+        <meta property="article:modified_time" content="2022-06-11">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC255</h1>
+<p class="post-meta">
+    <time datetime="2022-06-11">2022&#x5E74;6&#x6708;11&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 255の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc255">https://atcoder.jp/contests/abc255</a></p>
+<h3><a href="https://atcoder.jp/contests/abc255/tasks/abc255_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC255/submissions/32372739">コンテスト提出</a></p>
+<p><code>R</code>と<code>C</code>の値ごとに場合分けして答えることもできますが(4通り)、<code>2*2</code>の行列<code>M</code>として値を保持して<code>M[R][C]</code>の値を答えることもできます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (R, C) = Scanner.Scan&lt;int, int&gt;();
+    R--; C--;
+    var M = new int[2][];
+    for (var i = 0; i &lt; 2; i++)
+    {
+        M[i] = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    }
+
+    var answer = M[R][C];
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc255/tasks/abc255_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC255/submissions/32381972">コンテスト提出</a></p>
+<p>ある人を照らすために必要な<code>R</code>は、何れかの明かりを持つことができる人の位置からの最小距離であり、その<code>R</code>の最大値を求めることで全ての人をカバーすることができます。<br />
+距離<code>D</code>は二点の<code>X</code>の差分<code>dx</code>と<code>Y</code>の差分を<code>dy</code>としたとき、<code>D = Sqrt(dx^2 + dy^2)</code>で求めることができますが、<code>D &lt; D'</code>ならば、<code>D^2 &lt; D'^2</code>なので、距離の二乗の値で走査することで、最後に答えを求めるときを除いて実数による誤差を無視することができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, K) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().Select(x =&gt; x - 1).ToArray();
+    var P = new (long X, long Y)[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var (x, y) = Scanner.Scan&lt;long, long&gt;();
+        P[i] = (x, y);
+    }
+
+    var answer = 0L;
+    for (var i = 0; i &lt; N; i++)
+    {
+        var min = inf;
+        for (var i = 0; i &lt; N; i++)
+        {
+            var dx = P[a].X - P[i].X;
+            var dy = P[a].Y - P[i].Y;
+            var d = dx * dx + dy * dy;
+            min = Math.Min(min, d);
+        }
+
+        answer = Math.Max(answer, min);
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<p>答え<code>R</code>の二部探索でも答えを求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, K) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().Select(x =&gt; x - 1).ToArray();
+    var P = new (long X, long Y)[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var (x, y) = Scanner.Scan&lt;long, long&gt;();
+        P[i] = (x, y);
+    }
+
+    bool F(long x)
+    {
+        var ok = new bool[N];
+        foreach (var a in A)
+        {
+            for (var i = 0; i &lt; N; i++)
+            {
+                var dx = P[a].X - P[i].X;
+                var dy = P[a].Y - P[i].Y;
+                var d = dx * dx + dy * dy;
+                ok[i] |= d &lt;= x;
+            }
+        }
+
+        return ok.All(x =&gt; x);
+    }
+
+    const long inf = (long)1e18;
+    var answer = Math.Sqrt(BinarySearch(-1, inf, F));
+    Console.WriteLine(answer);
+}
+
+public static long BinarySearch(long ng, long ok, Func&lt;long, bool&gt; func)
+{
+    while (Math.Abs(ok - ng) &gt; 1)
+    {
+        var m = (ok + ng) / 2;
+        if (func(m)) ok = m;
+        else ng = m;
+    }
+    return ok;
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc255/tasks/abc255_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC255/submissions/32396621">コンテスト提出</a><br />
+<a href="https://atcoder.jp/contests/ABC255/submissions/32418071">復習提出</a></p>
+<p><code>D=0</code>のときは明らかに、<code>Abs(X-A)</code>となります。
+以下それ以外のときに<code>d=(X-A)/D</code>とし、<code>x</code>を初項を除く項数の数として<code>F(x)=Abs(X-(A+D*x))</code>としたとき、</p>
+<ul>
+<li><code>0&lt;=d&lt;=N-2</code>のとき、<code>初項+d項目</code>と<code>初項+(d+1)項目</code>の間に<code>X</code>が存在するため、<code>F(d)</code>と<code>F(d+1)</code>の回数が小さいほうが答えとなります。</li>
+<li><code>d=N-1</code>のとき、<code>N</code>項より大きな項にすることができないため、<code>F(N-1)</code>となります。</li>
+<li><code>d&lt;0</code>のとき、<code>1</code>項より小さな項にすることができないため、<code>F(0)</code>となります。</li>
+</ul>
+<p>このことから、<code>d</code>を<code>0&lt;=d&lt;=N-1</code>に制限したときの<code>F(d)</code>と<code>d+1&lt;=N-1</code>ならば<code>F(d+1)</code>の回数が小さいほうが答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (X, A, D, N) = Scanner.Scan&lt;long, long, long, long&gt;();
+
+    long F(long n)
+    {
+        return Math.Abs(X - (A + n * D));
+    }
+
+    if (D == 0)
+    {
+        Console.WriteLine(F(0));
+        return;
+    }
+
+    var n = Math.Max(0, Math.Min(N - 1, (X - A) / D));
+    var answer = F(n);
+    if (n + 1 &lt;= N - 1) answer = Math.Min(answer, F(n + 1));
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc255/tasks/abc255_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC255/submissions/32399982">コンテスト提出</a><br />
+<a href="https://atcoder.jp/contests/ABC255/submissions/32418084">復習提出</a></p>
+<p>クエリごとに<code>A</code>の値を走査してしまうと、<code>O(QN)</code>かかってしまい、実行時間制限に間に合いません。
+そこで、<code>A</code>の値をソートし、<code>A</code>において<code>X</code>以上が現れる位置<code>i (0-indexed)</code>において左右に二つに分けた場合、左側の操作に必要な回数は<code>X*左側の個数 - A[0..i)の合計</code>となり、右側の操作に必要な回数は<code>A[i..N)の合計 - X*右側の個数</code>となることがわかります。<br />
+そのため、あらかじめ<code>A</code>の累積和を求めておき、クエリごとに<code>A</code>において<code>X</code>以上が現れる位置を二部探索で求めることで、位置を求めることに<code>O(logN)</code>、左側の合計と右側の合計を求めることに<code>O(1)</code>で対応することができ、全体で<code>O(QlogN)</code>で求めることができるようになります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, Q) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    Array.Sort(A);
+    var cum = new long[N + 1];
+    for (var i = 0; i &lt; N; i++)
+    {
+        cum[i + 1] = cum[i] + A[i];
+    }
+
+    while (Q-- &gt; 0)
+    {
+        var X = Scanner.Scan&lt;long&gt;();
+        var l = LowerBound(A, X);
+        var r = N - l;
+        var answer = Math.Abs(cum[l] - X * l) + Math.Abs((cum[N] - cum[l]) - X * r);
+        Console.WriteLine(answer);
+    }
+}
+
+public static int LowerBound&lt;T&gt;(ReadOnlySpan&lt;T&gt; source, T key) where T : IComparable&lt;T&gt;
+{
+    var (l, r) = (-1, source.Length);
+    while (r - l &gt; 1)
+    {
+        var m = l + (r - l) / 2;
+        if (source[m].CompareTo(key) &gt;= 0) r = m;
+        else l = m;
+    }
+    return r;
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc255/tasks/abc255_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC255/submissions/32416252">復習提出</a></p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var S = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    var X = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+
+    var B = new long[N];
+    for (var i = 0; i &lt; N - 1; i++)
+    {
+        B[i + 1] = S[i] - B[i];
+    }
+
+    var dict = new Dictionary&lt;long, long&gt;();
+    for (var i = 0; i &lt; N; i++)
+    {
+        for (var j = 0; j &lt; M; j++)
+        {
+            var c = X[j] - B[i];
+            if (i % 2 == 1) c *= -1;
+            if (!dict.ContainsKey(c)) dict[c] = 0;
+            dict[c]++;
+        }
+    }
+
+    var answer = dict.Values.Max();
+    Console.WriteLine(answer);
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

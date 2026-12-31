@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 329&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC329</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20231118-abc329/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC329">
+<meta property="og:description" content="AtCoder Beginner Contest 329&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20231118-abc329/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC329">
+<meta name="twitter:description" content="AtCoder Beginner Contest 329&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2023-11-18">
+        <meta property="article:modified_time" content="2023-11-19">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC329</h1>
+<p class="post-meta">
+    <time datetime="2023-11-18">2023&#x5E74;11&#x6708;18&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 329の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<details>
+<summary>Scannerクラス</summary>
+<pre><code class="language-csharp">public static class Scanner
+{
+    public static T Scan&lt;T&gt;() where T : IConvertible =&gt; Convert&lt;T&gt;(ScanStringArray()[0]);
+    public static (T1, T2) Scan&lt;T1, T2&gt;() where T1 : IConvertible where T2 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]));
+    }
+    public static (T1, T2, T3) Scan&lt;T1, T2, T3&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]));
+    }
+    public static (T1, T2, T3, T4) Scan&lt;T1, T2, T3, T4&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]));
+    }
+    public static (T1, T2, T3, T4, T5) Scan&lt;T1, T2, T3, T4, T5&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]));
+    }
+    public static (T1, T2, T3, T4, T5, T6) Scan&lt;T1, T2, T3, T4, T5, T6&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible where T6 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]), Convert&lt;T6&gt;(input[5]));
+    }
+    public static IEnumerable&lt;T&gt; ScanEnumerable&lt;T&gt;() where T : IConvertible =&gt; ScanStringArray().Select(Convert&lt;T&gt;);
+    private static string[] ScanStringArray()
+    {
+        var line = Console.ReadLine()?.Trim() ?? string.Empty;
+        return string.IsNullOrEmpty(line) ? Array.Empty&lt;string&gt;() : line.Split(' ');
+    }
+    private static T Convert&lt;T&gt;(string value) where T : IConvertible =&gt; (T)System.Convert.ChangeType(value, typeof(T));
+}
+</code></pre>
+</details>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc329">https://atcoder.jp/contests/abc329</a></p>
+<h3><a href="https://atcoder.jp/contests/abc329/tasks/abc329_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/abc329/submissions/47673253">コンテスト提出</a></p>
+<p><code>C#</code>では、<code>string.Join</code>メソッドを使うと、指定した区切り文字で与えられたシーケンスを文字列として結合することができます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    Console.WriteLine(string.Join(&quot; &quot;, S.ToArray()));
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc329/tasks/abc329_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/abc329/submissions/47677331">コンテスト提出</a></p>
+<p><code>A</code>から重複をなくしたものをソートし、2番目に大きいものが答えとなります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var B = A.Distinct().ToArray();
+    Array.Sort(B);
+    Array.Reverse(B);
+    var answer = B[1];
+    Console.WriteLine(answer);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc329/tasks/abc329_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/abc329/submissions/47683874">コンテスト提出</a></p>
+<p>1種類の文字からなる長さが<code>L</code>の連続部分列が存在するとき、長さが<code>L-1</code>の連続部分列も存在します。<br />
+よって、ある文字のみからなる連続部分列の最大長が、その文字のからなる連続部分列の種類の個数になります。<br />
+このことから、全ての文字ごとのその文字のみからなる連続部分列の最大長の和が答えとなります。<br />
+連続部分列の長さは、尺取り法を行うことで時間計算量<code>O(N)</code>で求めることができます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var S = Scanner.Scan&lt;string&gt;().Select(x =&gt; x - 'a').ToArray();
+    var maxLengths = new int[26];
+    var l = 0;
+    var r = 0;
+    while (l &lt; N)
+    {
+        while (r &lt; N &amp;&amp; S[r] == S[l]) r++;
+        maxLengths[S[l]] = Math.Max(maxLengths[S[l]], r - l);
+        l = r;
+    }
+
+    var answer = maxLengths.Sum();
+    Console.WriteLine(answer);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc329/tasks/abc329_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/abc329/submissions/47694536">コンテスト提出</a></p>
+<p><code>count[x]</code>を候補者<code>x</code>の得票数、<code>i-1</code>票目に当選した候補者を<code>y</code>とします。
+<code>i</code>票目の投票により、候補者<code>A[i]</code>の票が<code>+1</code>されます。<br />
+このとき、<code>count[A[i]]&gt;count[y]</code>の場合、<code>A[i]</code>の得票数が最多となるので、<code>A[i]</code>が答えになります。
+<code>count[A[i]]==count[y]</code>の場合、<code>A[i]</code>と<code>y</code>は得票数が最多の候補者が複数いることになるので、<code>Min(A[i],y)</code>が答えとなります。
+<code>count[A[i]]&lt;count[y]</code>の場合、変わらず<code>y</code>の得票数が最多なので、<code>y</code>が答えとなります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var count = new int[N + 1];
+    var answer = 0;
+    foreach (var a in A)
+    {
+        count[a]++;
+        if (count[answer] &lt; count[a])
+        {
+            answer = a;
+        }
+        else if (count[answer] == count[a])
+        {
+            answer = Math.Min(answer, a);
+        }
+
+        Console.WriteLine(answer);
+    }
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc329/tasks/abc329_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/abc329/submissions/47736738">復習提出</a></p>
+<p>元の操作に対して、逆の操作を考えます。<br />
+これは、<code>S</code>の<code>i</code>文字目から長さ<code>M</code>の連続する部分文字列に対して、全ての<code>j</code>において<code>S[i+j]=='#'</code>または<code>S[i+j]==T[j]</code>であるとき、その部分文字列を全て<code>#</code>にするという操作になります。<br />
+この操作を繰り返し、全ての文字が<code>#</code>になっている場合、答えは<code>Yes</code>になります。</p>
+<p>この操作を<code>i</code>番目に対しての操作としたとき、<code>i</code>番目に対して複数回操作を行う必要はないので、<code>i</code>番目に対して既に操作を行ったことがあるかを管理しながら、<code>i</code>番目の前後<code>M-1</code>箇所に対して判定を行っていくことで、時間計算量<code>O(NM^2)</code>で答えを求めることができます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var S = Scanner.Scan&lt;string&gt;();
+    var T = Scanner.Scan&lt;string&gt;();
+
+    var X = S.ToCharArray();
+    var used = new bool[N - (M - 1)];
+    var queue = new Queue&lt;int&gt;();
+
+    void F(int idx)
+    {
+        if (used[idx]) return;
+
+        var ok = true;
+        for (var i = 0; i &lt; M &amp;&amp; ok; i++)
+        {
+            ok &amp;= (X[idx + i] == '#' || X[idx + i] == T[i]);
+        }
+
+        if (ok)
+        {
+            used[idx] = true;
+            queue.Enqueue(idx);
+        }
+    }
+
+    for (var i = 0; i &lt; N - (M - 1); i++)
+    {
+        F(i);
+    }
+
+    while (queue.Count &gt; 0)
+    {
+        var idx = queue.Dequeue();
+        X.AsSpan(idx, M).Fill('#');
+
+        for (var i = Math.Max(0, idx - (M - 1)); i &lt;= Math.Min(N - M, idx + (M - 1)); i++)
+        {
+            F(i);
+        }
+    }
+
+    var answer = new string(X) == new string('#', N);
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc329/tasks/abc329_f">問題F</a></h3>
+<p><a href="https://atcoder.jp/contests/abc329/submissions/47702938">コンテスト提出</a></p>
+<p><code>S[i]</code>を<code>i</code>番目の箱に入っているボールの色の集合とします。<br />
+各クエリにおいて、<code>S[a]</code>から<code>S[b]</code>にボールを移動し、<code>S[a]</code>を空にするという操作を行います。<br />
+このとき、<code>|S[a]|&gt;|S[b]|</code>の場合、<code>S[a]</code>から<code>S[b]</code>にボールを移動する代わりに、<code>S[a]</code>と<code>S[b]</code>を入れ替えてから<code>S[a]</code>から<code>S[b]</code>にボールを移動させることで、ボールの移動回数を減らすことができます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, Q) = Scanner.Scan&lt;int, int&gt;();
+    var C = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var set = C.Select(c =&gt; new HashSet&lt;int&gt; { c }).ToArray();
+    while (Q-- &gt; 0)
+    {
+        var (a, b) = Scanner.Scan&lt;int, int&gt;();
+        a--; b--;
+        if (set[b].Count &lt; set[a].Count) (set[a], set[b]) = (set[b], set[a]);
+        set[b].UnionWith(set[a]);
+        set[a].Clear();
+        Console.WriteLine(set[b].Count);
+    }
+}
+</code></pre>
+</details>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

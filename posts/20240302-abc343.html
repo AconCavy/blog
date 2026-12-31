@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 343&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC343</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20240302-abc343/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC343">
+<meta property="og:description" content="AtCoder Beginner Contest 343&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20240302-abc343/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC343">
+<meta name="twitter:description" content="AtCoder Beginner Contest 343&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2024-03-02">
+        <meta property="article:modified_time" content="2024-03-02">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC343</h1>
+<p class="post-meta">
+    <time datetime="2024-03-02">2024&#x5E74;3&#x6708;2&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 343の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<details>
+<summary>Scannerクラス</summary>
+<pre><code class="language-csharp">public static class Scanner
+{
+    public static T Scan&lt;T&gt;() where T : IConvertible =&gt; Convert&lt;T&gt;(ScanStringArray()[0]);
+    public static (T1, T2) Scan&lt;T1, T2&gt;() where T1 : IConvertible where T2 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]));
+    }
+    public static (T1, T2, T3) Scan&lt;T1, T2, T3&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]));
+    }
+    public static (T1, T2, T3, T4) Scan&lt;T1, T2, T3, T4&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]));
+    }
+    public static (T1, T2, T3, T4, T5) Scan&lt;T1, T2, T3, T4, T5&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]));
+    }
+    public static (T1, T2, T3, T4, T5, T6) Scan&lt;T1, T2, T3, T4, T5, T6&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible where T6 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]), Convert&lt;T6&gt;(input[5]));
+    }
+    public static IEnumerable&lt;T&gt; ScanEnumerable&lt;T&gt;() where T : IConvertible =&gt; ScanStringArray().Select(Convert&lt;T&gt;);
+    private static string[] ScanStringArray()
+    {
+        var line = Console.ReadLine()?.Trim() ?? string.Empty;
+        return string.IsNullOrEmpty(line) ? Array.Empty&lt;string&gt;() : line.Split(' ');
+    }
+    private static T Convert&lt;T&gt;(string value) where T : IConvertible =&gt; (T)System.Convert.ChangeType(value, typeof(T));
+}
+</code></pre>
+</details>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc343">https://atcoder.jp/contests/abc343</a></p>
+<h3><a href="https://atcoder.jp/contests/abc343/tasks/abc343_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/abc343/submissions/50767994">コンテスト提出</a></p>
+<p><code>C=A+B</code>とし、<code>0</code>から<code>9</code>の間でfor文を回して<code>C</code>以外の値であればそれを出力します。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (A, B) = Scanner.Scan&lt;int, int&gt;();
+    var C = A + B;
+    for (var i = 0; i &lt; 10; i++)
+    {
+        if (i != C)
+        {
+            Console.WriteLine(i);
+            return;
+        }
+    }
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc343/tasks/abc343_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/abc343/submissions/50775147">コンテスト提出</a></p>
+<p><code>i</code>行目の出力は、<code>A[i][j]==1</code>となる<code>j</code>を全て出力します。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var A = new int[N][];
+    for (var i = 0; i &lt; N; i++)
+    {
+        A[i] = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    }
+
+    for (var i = 0; i &lt; N; i++)
+    {
+        var list = new List&lt;int&gt;();
+        for (var j = 0; j &lt; N; j++)
+        {
+            if (A[i][j] == 1)
+            {
+                list.Add(j + 1);
+            }
+        }
+
+        Console.WriteLine(string.Join(&quot; &quot;, list));
+    }
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc343/tasks/abc343_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/abc343/submissions/50793087">コンテスト提出</a></p>
+<p><code>x*x*x=k&lt;=N</code>となる<code>x</code>を走査し、その<code>k</code>を文字列としてみたときに回文であるかを判定し、回文であるときの最大の<code>k</code>を求めます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;long&gt;();
+
+    bool F(long x)
+    {
+        var s = x.ToString();
+        var m = s.Length;
+        for (int i = 0, j = m - 1; i &lt;= j; i++, j--)
+        {
+            if (s[i] != s[j]) return false;
+        }
+
+        return true;
+    }
+
+    long answer = 0;
+    for (long x = 1; x * x * x &lt;= N; x++)
+    {
+        var k = x * x * x;
+        if (k &lt;= N &amp;&amp; F(k))
+        {
+            answer = k;
+        }
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc343/tasks/abc343_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/abc343/submissions/50799830">コンテスト提出</a></p>
+<p>得点をKeyとした選手の番号の集合をもつ辞書などを使って現在の状態を管理します。<br />
+現在の<code>A</code>の得点が<code>x</code>であるとき、<code>y=x+B</code>となる得点<code>y</code>の集合に<code>A</code>を追加し、得点<code>x</code>の集合から<code>A</code>を削除する操作を行います。<br />
+このとき、得点<code>x</code>が空集合であれば、<code>x</code>のキーを削除し、辞書に存在するキーの数が答えとなります。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, T) = Scanner.Scan&lt;int, int&gt;();
+    var dp = new Dictionary&lt;long, HashSet&lt;int&gt;&gt;();
+    dp[0] = Enumerable.Range(0, N).ToHashSet();
+    var P = new long[N];
+    for (var i = 0; i &lt; T; i++)
+    {
+        var (A, B) = Scanner.Scan&lt;int, int&gt;();
+        A--;
+        var curr = P[A];
+        var next = curr + B;
+        if (!dp.ContainsKey(next)) dp[next] = new HashSet&lt;int&gt;();
+        dp[next].Add(A);
+        dp[curr].Remove(A);
+        P[A] = next;
+        if (dp[curr].Count == 0) dp.Remove(curr);
+        Console.WriteLine(dp.Count);
+    }
+}
+</code></pre>
+</details>
+<h3><a href="https://atcoder.jp/contests/abc343/tasks/abc343_e">問題E</a></h3>
+<p>まだ解けていません。</p>
+<!-- 
+[コンテスト提出]()  
+[復習提出]()
+
+<details>
+<summary>例</summary>
+
+```csharp
+```
+
+</details>
+ -->
+<h3><a href="https://atcoder.jp/contests/abc343/tasks/abc343_f">問題F</a></h3>
+<p><a href="https://atcoder.jp/contests/abc343/submissions/50824854">コンテスト提出</a></p>
+<p>1番目に大きい値を<code>X1</code>、<code>X1</code>の個数を<code>C1</code>、2番目に大きい値を<code>X2</code>、<code>X2</code>の個数を<code>C2</code>とし、<code>i</code>番目に<code>X1=A[i], C1=1, X2=0, C2=0</code>の要素をもつ<code>SegmentTree</code>を用意します。<br />
+<code>SegmentTree</code>において、ある値<code>x</code>とその個数<code>c</code>があるとき、次のような演算をおこないます。</p>
+<pre><code class="language-text">- X1&lt;xならば、X1=x, C1=c, X2=X1, C2=C1
+- それ以外かつX1==xならば、C1+=c,
+- それ以外かつX2&lt;xならば、X2=x, C2=c
+- それ以外かつX2==xならば、C2+=c,
+</code></pre>
+<p>1番目のクエリでは、<code>SegmentTree</code>の<code>i</code>番目の要素を<code>X1=p, C1=1, X2=0, C2=0</code>で更新します。<br />
+2番目のクエリでは、<code>SegmentTree</code>の<code>l</code>から<code>r</code>について、上記の演算を行うことで、時間計算量<code>O(logN)</code>で求めることができます。</p>
+<details>
+<summary>例</summary>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, Q) = Scanner.Scan&lt;int, int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var st = new SegmentTree&lt;Data&gt;(N, new Oracle());
+    for (var i = 0; i &lt; N; i++)
+    {
+        st.Set(i, new Data(A[i], 1, 0, 0));
+    }
+
+    while (Q-- &gt; 0)
+    {
+        var query = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+        if (query[0] == 1)
+        {
+            var p = query[1] - 1;
+            var x = query[2];
+            var next = new Data(x, 1, 0, 0);
+            st.Set(p, next);
+        }
+        else
+        {
+            var l = query[1] - 1;
+            var r = query[2];
+            var x = st.Query(l, r);
+            Console.WriteLine(x.C2);
+        }
+    }
+}
+
+public readonly record struct Data(int X1, int C1, int X2, int C2);
+
+public class Oracle : IOracle&lt;Data&gt;
+{
+    public Data IdentityElement =&gt; new Data(0, 0, 0, 0);
+
+    public Data Operate(Data a, Data b)
+    {
+        var x1 = 0;
+        var c1 = 0;
+        var x2 = 0;
+        var c2 = 0;
+
+        void F(int x, int c)
+        {
+            if (x1 &lt; x)
+            {
+                x2 = x1;
+                c2 = c1;
+                x1 = x;
+                c1 = c;
+            }
+            else if (x1 == x)
+            {
+                c1 += c;
+            }
+            else if (x2 &lt; x)
+            {
+                x2 = x;
+                c2 = c;
+            }
+            else if (x2 == x)
+            {
+                c2 += c;
+            }
+        }
+
+        F(a.X1, a.C1);
+        F(a.X2, a.C2);
+        F(b.X1, b.C1);
+        F(b.X2, b.C2);
+        return new Data(x1, c1, x2, c2);
+    }
+}
+
+public interface IOracle&lt;TMonoid&gt;
+{
+    TMonoid IdentityElement { get; }
+    TMonoid Operate(TMonoid a, TMonoid b);
+}
+
+public class SegmentTree&lt;TMonoid&gt;
+{
+    public int Length { get; }
+    private readonly IOracle&lt;TMonoid&gt; _oracle;
+    private readonly TMonoid[] _data;
+    private readonly int _log;
+    private readonly int _dataSize;
+
+    public SegmentTree(IReadOnlyCollection&lt;TMonoid&gt; source, IOracle&lt;TMonoid&gt; oracle) : this(source.Count, oracle)
+    {
+        var idx = _dataSize;
+        foreach (var value in source) _data[idx++] = value;
+        for (var i = _dataSize - 1; i &gt;= 1; i--) Update(i);
+    }
+
+    public SegmentTree(int length, IOracle&lt;TMonoid&gt; oracle)
+    {
+        if (length &lt; 0) throw new ArgumentOutOfRangeException(nameof(length));
+        Length = length;
+        _oracle = oracle;
+        while (1 &lt;&lt; _log &lt; Length) _log++;
+        _dataSize = 1 &lt;&lt; _log;
+        _data = new TMonoid[_dataSize &lt;&lt; 1];
+        Array.Fill(_data, oracle.IdentityElement);
+    }
+
+    public void Set(int index, TMonoid value)
+    {
+        if (index &lt; 0 || Length &lt;= index) throw new ArgumentOutOfRangeException(nameof(index));
+        index += _dataSize;
+        _data[index] = value;
+        for (var i = 1; i &lt;= _log; i++) Update(index &gt;&gt; i);
+    }
+
+    public TMonoid Get(int index)
+    {
+        if (index &lt; 0 || Length &lt;= index) throw new ArgumentOutOfRangeException(nameof(index));
+        return _data[index + _dataSize];
+    }
+
+    public TMonoid Query(int left, int right)
+    {
+        if (left &lt; 0 || right &lt; left || Length &lt; right) throw new ArgumentOutOfRangeException();
+        var (sml, smr) = (_oracle.IdentityElement, _oracle.IdentityElement);
+        left += _dataSize;
+        right += _dataSize;
+        while (left &lt; right)
+        {
+            if ((left &amp; 1) == 1) sml = _oracle.Operate(sml, _data[left++]);
+            if ((right &amp; 1) == 1) smr = _oracle.Operate(_data[--right], smr);
+            left &gt;&gt;= 1;
+            right &gt;&gt;= 1;
+        }
+
+        return _oracle.Operate(sml, smr);
+    }
+
+    public TMonoid QueryToAll() =&gt; _data[1];
+
+    public int MaxRight(int left, Func&lt;TMonoid, bool&gt; predicate)
+    {
+        if (left &lt; 0 || Length &lt; left) throw new ArgumentOutOfRangeException(nameof(left));
+        if (predicate is null) throw new ArgumentNullException(nameof(predicate));
+        if (!predicate(_oracle.IdentityElement)) throw new ArgumentException(nameof(predicate));
+        if (left == Length) return Length;
+        left += _dataSize;
+        var sm = _oracle.IdentityElement;
+        do
+        {
+            while ((left &amp; 1) == 0) left &gt;&gt;= 1;
+            if (!predicate(_oracle.Operate(sm, _data[left])))
+            {
+                while (left &lt; _dataSize)
+                {
+                    left &lt;&lt;= 1;
+                    var tmp = _oracle.Operate(sm, _data[left]);
+                    if (!predicate(tmp)) continue;
+                    sm = tmp;
+                    left++;
+                }
+
+                return left - _dataSize;
+            }
+
+            sm = _oracle.Operate(sm, _data[left]);
+            left++;
+        } while ((left &amp; -left) != left);
+
+        return Length;
+    }
+
+    public int MinLeft(int right, Func&lt;TMonoid, bool&gt; predicate)
+    {
+        if (right &lt; 0 || Length &lt; right) throw new ArgumentOutOfRangeException(nameof(right));
+        if (predicate is null) throw new ArgumentNullException(nameof(predicate));
+        if (!predicate(_oracle.IdentityElement)) throw new ArgumentException(nameof(predicate));
+        if (right == 0) return 0;
+        right += _dataSize;
+        var sm = _oracle.IdentityElement;
+        do
+        {
+            right--;
+            while (right &gt; 1 &amp;&amp; (right &amp; 1) == 1) right &gt;&gt;= 1;
+            if (!predicate(_oracle.Operate(_data[right], sm)))
+            {
+                while (right &lt; _dataSize)
+                {
+                    right = (right &lt;&lt; 1) + 1;
+                    var tmp = _oracle.Operate(_data[right], sm);
+                    if (!predicate(tmp)) continue;
+                    sm = tmp;
+                    right--;
+                }
+
+                return right + 1 - _dataSize;
+            }
+
+            sm = _oracle.Operate(_data[right], sm);
+        } while ((right &amp; -right) != right);
+
+        return 0;
+    }
+
+    private void Update(int k) =&gt; _data[k] = _oracle.Operate(_data[k &lt;&lt; 1], _data[(k &lt;&lt; 1) + 1]);
+}
+</code></pre>
+</details>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

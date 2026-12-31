@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 259&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC259</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20220709-abc259/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC259">
+<meta property="og:description" content="AtCoder Beginner Contest 259&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20220709-abc259/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC259">
+<meta name="twitter:description" content="AtCoder Beginner Contest 259&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2022-07-09">
+        <meta property="article:modified_time" content="2022-07-09">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC259</h1>
+<p class="post-meta">
+    <time datetime="2022-07-09">2022&#x5E74;7&#x6708;9&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 259の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc259">https://atcoder.jp/contests/abc259</a></p>
+<h3><a href="https://atcoder.jp/contests/abc259/tasks/abc259_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/abc259/submissions/33074995">コンテスト提出</a></p>
+<p><code>M&lt;X</code>のとき、<code>D</code>ずつ<code>X-M</code>年分変化したので、最終的な身長からその変化分を引いた数<code>T-D*(X-M)</code>が答えとなります。<br />
+<code>X&lt;=M</code>のとき、<code>X</code>歳にはすでに<code>T</code>であるため、<code>M</code>歳の時も<code>T</code>です。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M, X, T, D) = Scanner.Scan&lt;int, int, int, int, int&gt;();
+    var answer = T - D * Math.Max(X - M, 0);
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc259/tasks/abc259_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/abc259/submissions/33081607">コンテスト提出</a></p>
+<p>ベクトル<code>(a,b)</code>に対して<code>d</code>度の回転の操作を行います。
+これは、<code>x' = x * cos(rad(d)) - y * sin(rad(d))</code>, <code>y' = x * sin(rad(d)) + y * cos(rad(d))</code>で表すことができます。
+度から弧度法(ラジアン)を求めるには、<code>度 * PI / 180度</code>で求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (A, B, D) = Scanner.Scan&lt;double, double, double&gt;();
+    var rad = D * Math.PI / 180.0;
+    var sin = Math.Sin(rad);
+    var cos = Math.Cos(rad);
+    var x = A * cos - B * sin;
+    var y = A * sin + B * cos;
+    Console.WriteLine($&quot;{x} {y}&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc259/tasks/abc259_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/abc259/submissions/33110149">コンテスト提出</a></p>
+<p>文字列が一致するということは、同じ文字が連続した区間ごとに分割し、区間順にみたときに次の条件を全ての文字の区間が満たすときになります。</p>
+<ul>
+<li><code>S</code>と<code>T</code>の区間で出現する文字が一致する。</li>
+<li><code>S</code>と<code>T</code>の区間で文字が連続する長さが両方とも<code>1</code>である。または、文字が連続する長さが両方とも<code>2</code>以上かつ<code>T</code>の文字が連続する長さが<code>S</code>の文字が連続する長さ以上である。</li>
+</ul>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    var T = Scanner.Scan&lt;string&gt;();
+
+    List&lt;(char, int)&gt; F(ReadOnlySpan&lt;char&gt; s)
+    {
+        var result = new List&lt;(char, int)&gt;();
+        var r = 0;
+        for (var l = 0; l &lt; s.Length;)
+        {
+            r = l;
+            while (r &lt; s.Length &amp;&amp; s[r] == s[l]) r++;
+            result.Add((s[l], r - l));
+            l = r;
+        }
+
+        return result;
+    }
+
+    var ss = F(S);
+    var tt = F(T);
+    var answer = ss.Count == tt.Count;
+    if (answer)
+    {
+        for (var i = 0; i &lt; ss.Count; i++)
+        {
+            var (s, cs) = ss[i];
+            var (t, ct) = tt[i];
+            answer &amp;= s == t;
+            answer &amp;= cs == ct || cs &gt; 1 &amp;&amp; ct &gt; 1 &amp;&amp; cs &lt; ct;
+        }
+    }
+
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc259/tasks/abc259_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/abc259/submissions/33103648">コンテスト提出</a></p>
+<p>各円を頂点としたとき、円どうしで移動可能な場合に辺が存在すると考えると、グラフ問題として考えることができます。
+ある二つの円が移動可能ということは、その二つの円が共有点を持つということになります。
+共有点が存在するかどうかは、一つ目の円の半径を<code>r1</code>、二つ目の円の半径を<code>r2</code>、二つの円の中心間の距離を<code>d</code>としたとき、<code>abs(r1-r2)&lt;=d&lt;=r1+r2</code>が満たされれるかどうかで判断することができます。
+<code>Disjoint Set Union</code>などのデータ構造や深さ優先探索、幅優先探索などで、<code>(sx,sy)</code>が含まれる円と<code>(tx,ty)</code>が含まれる円が連結であるかの判定を行うことで、答えを求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var (sx, sy, tx, ty) = Scanner.Scan&lt;long, long, long, long&gt;();
+    var s = new Point(sx, sy);
+    var t = new Point(tx, ty);
+
+    var P = new (Point P, long R)[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var (x, y, r) = Scanner.Scan&lt;long, long, long&gt;();
+        P[i] = (new Point(x, y), r);
+    }
+
+    long SqD(Point p1, Point p2)
+    {
+        var dx = p1.X - p2.X;
+        var dy = p1.Y - p2.Y;
+        return dx * dx + dy * dy;
+    }
+
+    var okS = new bool[N];
+    var okT = new bool[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        okS[i] = SqD(s, P[i].P) == P[i].R * P[i].R;
+        okT[i] = SqD(t, P[i].P) == P[i].R * P[i].R;
+    }
+
+    var dsu = new DisjointSetUnion(N);
+
+    for (var i = 0; i &lt; N; i++)
+    {
+        for (var j = i + 1; j &lt; N; j++)
+        {
+            var sqd = SqD(P[i].P, P[j].P);
+            var rr1 = P[i].R + P[j].R;
+            var rr2 = P[i].R - P[j].R;
+            if (rr2 * rr2 &lt;= sqd &amp;&amp; sqd &lt;= rr1 * rr1)
+            {
+                dsu.Merge(i, j);
+            }
+        }
+    }
+
+    var answer = false;
+    for (var i = 0; i &lt; N; i++)
+    {
+        for (var j = 0; j &lt; N; j++)
+        {
+
+            answer |= okS[i] &amp;&amp; okT[j] &amp;&amp; dsu.IsSame(i, j);
+        }
+    }
+
+    Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+}
+
+public readonly struct Point
+{
+    public readonly long X;
+    public readonly long Y;
+    public Point(long x, long y) =&gt; (X, Y) = (x, y);
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

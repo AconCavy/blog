@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 262&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC262</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20220731-abc262/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC262">
+<meta property="og:description" content="AtCoder Beginner Contest 262&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20220731-abc262/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC262">
+<meta name="twitter:description" content="AtCoder Beginner Contest 262&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2022-07-31">
+        <meta property="article:modified_time" content="2022-07-31">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC262</h1>
+<p class="post-meta">
+    <time datetime="2022-07-31">2022&#x5E74;7&#x6708;31&#x65E5;&#x65E5;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 262の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc262">https://atcoder.jp/contests/abc262</a></p>
+<h3><a href="https://atcoder.jp/contests/abc262/tasks/abc262_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC262/submissions/33660849">コンテスト提出</a></p>
+<p><code>Y</code>が<code>4の倍数</code>ならば2年後、<code>Y</code>が<code>4の倍数+1</code>ならば1年後、<code>Y</code>が<code>4の倍数+2</code>ならばその年、<code>Y</code>が<code>4の倍数+3</code>ならば3年後が答えとなります。
+<code>Y</code>を4で割った余りが<code>4の倍数+n</code>の<code>n</code>なので、その値によって答えを求めます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var Y = Scanner.Scan&lt;int&gt;();
+    var answer = Y;
+    if (Y % 4 == 0) answer += 2;
+    if (Y % 4 == 1) answer += 1;
+    if (Y % 4 == 3) answer += 3;
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc262/tasks/abc262_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC262/submissions/33662725">コンテスト提出</a></p>
+<p><code>U</code>と<code>V</code>間に辺があるかどうかを二次元配列<code>G</code>で表現し、<code>G[a,b]</code>、<code>G[b,c]</code>、<code>G[c,a]</code>のすべてに辺が存在するときの総数を数え上げます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var G = new bool[N, N];
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (u, v) = Scanner.Scan&lt;int, int&gt;();
+        u--;
+        v--;
+        G[u, v] = G[v, u] = true;
+    }
+
+    var answer = 0;
+    for (var a = 0; a &lt; N; a++)
+    {
+        for (var b = a + 1; b &lt; N; b++)
+        {
+            for (var c = b + 1; c &lt; N; c++)
+            {
+                if (G[a, b] &amp;&amp; G[b, c] &amp;&amp; G[c, a]) answer++;
+            }
+        }
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc262/tasks/abc262_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC262/submissions/33669451">コンテスト提出</a></p>
+<p>条件となる<code>i</code>と<code>j</code>を全探索してしまうと、時間計算量が<code>O(N^2)</code>となり、実行時間制限内に答えを求めることはできません。
+条件を満たす要素を考えてみると、<code>(i==A[i], j==A[j])</code>と<code>(i==A[j], j==A[i])</code>となる組み合わせが対象となります。
+前者の場合、<code>[1, x, x, 4, 5]</code>のような<code>A</code>があったとすると、<code>(1,4)</code>、<code>(1,5)</code>、<code>(4,5)</code>が答えとなり、<code>i==A[i]</code>となる要素から2つ選ぶ組み合わせとなるので、<code>i==A[i]</code>の個数を<code>C</code>とすると、<code>C*(C-1)/2</code>が前者の組み合わせの数となります。
+一方、後者の場合、<code>i&lt;j</code>より<code>A[i]&gt;i</code>かつ<code>A[A[i]]==i</code>となるものがペアとして成り立ち、その総和が後者の組み合わせの数となります。
+よって、これらの総和が答えとなります。
+<code>N</code>が最大<code>5*10^5</code>なので、<code>int</code>では収まらないので注意が必要です。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().Select(x =&gt; x - 1).ToArray();
+    var answer = 0L;
+    var same = 0L;
+    for (var i = 0; i &lt; N; i++)
+    {
+        if (A[i] == i) same++;
+        else if (A[i] &gt; i &amp;&amp; A[A[i]] == i) answer++;
+    }
+
+    answer += same * (same - 1) / 2;
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc262/tasks/abc262_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC262/submissions/33689722">復習提出</a></p>
+<p><code>A</code>の項を選ぶ個数を1つ決めたときの和の余りを動的計画法で求め、全て求めたときのあまりが<code>0</code>の数の<code>1</code>から<code>N</code>までの総和が答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var A = Scanner.ScanEnumerable&lt;long&gt;().ToArray();
+    mint answer = 0;
+
+    for (var c = 1; c &lt;= N; c++)
+    {
+        var dp = new mint[N + 1, N + 1, N];
+        dp[0, 0, 0]++;
+        for (var i = 0; i &lt; N; i++)
+        {
+            for (var j = 0; j &lt; N; j++)
+            {
+                for (var k = 0; k &lt; N; k++)
+                {
+                    dp[i + 1, j + 1, (k + A[i]) % c] += dp[i, j, k];
+                    dp[i + 1, j, k] += dp[i, j, k];
+                }
+            }
+        }
+
+        answer += dp[N, c, 0];
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

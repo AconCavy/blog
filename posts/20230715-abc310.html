@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 310&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC310</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20230715-abc310/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC310">
+<meta property="og:description" content="AtCoder Beginner Contest 310&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20230715-abc310/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC310">
+<meta name="twitter:description" content="AtCoder Beginner Contest 310&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2023-07-15">
+        <meta property="article:modified_time" content="2023-07-15">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC310</h1>
+<p class="post-meta">
+    <time datetime="2023-07-15">2023&#x5E74;7&#x6708;15&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 310の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<details>
+<summary>Scannerクラス</summary>
+<pre><code class="language-csharp">public static class Scanner
+{
+    public static T Scan&lt;T&gt;() where T : IConvertible =&gt; Convert&lt;T&gt;(ScanStringArray()[0]);
+    public static (T1, T2) Scan&lt;T1, T2&gt;() where T1 : IConvertible where T2 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]));
+    }
+    public static (T1, T2, T3) Scan&lt;T1, T2, T3&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]));
+    }
+    public static (T1, T2, T3, T4) Scan&lt;T1, T2, T3, T4&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]));
+    }
+    public static (T1, T2, T3, T4, T5) Scan&lt;T1, T2, T3, T4, T5&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]));
+    }
+    public static (T1, T2, T3, T4, T5, T6) Scan&lt;T1, T2, T3, T4, T5, T6&gt;() where T1 : IConvertible where T2 : IConvertible where T3 : IConvertible where T4 : IConvertible where T5 : IConvertible where T6 : IConvertible
+    {
+        var input = ScanStringArray();
+        return (Convert&lt;T1&gt;(input[0]), Convert&lt;T2&gt;(input[1]), Convert&lt;T3&gt;(input[2]), Convert&lt;T4&gt;(input[3]), Convert&lt;T5&gt;(input[4]), Convert&lt;T6&gt;(input[5]));
+    }
+    public static IEnumerable&lt;T&gt; ScanEnumerable&lt;T&gt;() where T : IConvertible =&gt; ScanStringArray().Select(Convert&lt;T&gt;);
+    private static string[] ScanStringArray()
+    {
+        var line = Console.ReadLine()?.Trim() ?? string.Empty;
+        return string.IsNullOrEmpty(line) ? Array.Empty&lt;string&gt;() : line.Split(' ');
+    }
+    private static T Convert&lt;T&gt;(string value) where T : IConvertible =&gt; (T)System.Convert.ChangeType(value, typeof(T));
+}
+</code></pre>
+</details>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc310">https://atcoder.jp/contests/abc310</a></p>
+<h3><a href="https://atcoder.jp/contests/abc310/tasks/abc310_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC310/submissions/43582409">コンテスト提出</a></p>
+<p>ドリンクのみか、割引券とともに最安値の料理を注文するかの方法のうち、安くなる方が答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, P, Q) = Scanner.Scan&lt;int, int, int&gt;();
+    var D = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+    var answer = Math.Min(P, Q + D.Min());
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc310/tasks/abc310_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC310/submissions/43597894">コンテスト提出</a></p>
+<p>価格<code>P</code>の集合<code>S</code>と、価格<code>Q</code>の集合<code>T</code>を比較したときに、<code>S</code>と<code>T</code>一致しているかつ値段が異なる、または<code>T</code>は<code>S</code>の部分集合かつ<code>|S|&gt;|T|</code>であるかを判定します。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var PS = new (int P, HashSet&lt;int&gt; S)[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var array = Scanner.ScanEnumerable&lt;int&gt;().ToArray();
+        var p = array[0];
+        var c = array[1];
+        var s = new HashSet&lt;int&gt;(array.Skip(2));
+        PS[i] = (p, s);
+    }
+
+    Array.Sort(PS, (x, y) =&gt; x.P.CompareTo(y.P));
+
+    for (var i = 0; i &lt; N; i++)
+    {
+        for (var j = i + 1; j &lt; N; j++)
+        {
+            var (p, s) = PS[i];
+            var (q, t) = PS[j];
+
+            if ((s.SetEquals(t) &amp;&amp; p &lt; q) || t.IsSubsetOf(s) &amp;&amp; s.Count &gt; t.Count)
+            {
+                Console.WriteLine(&quot;Yes&quot;);
+                return;
+            }
+        }
+    }
+
+    Console.WriteLine(&quot;No&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc310/tasks/abc310_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC310/submissions/43600578">コンテスト提出</a></p>
+<p>文字列を順にみていき、その文字列とその文字列を反転させたものがそれまでに出現しているかを判定していきます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var set = new HashSet&lt;string&gt;();
+    var answer = 0;
+    for (var i = 0; i &lt; N; i++)
+    {
+        var S = Scanner.Scan&lt;string&gt;();
+        var T = new string(S.Reverse().ToArray());
+        if (!set.Contains(S) &amp;&amp; !set.Contains(T))
+        {
+            set.Add(S);
+            set.Add(T);
+            answer++;
+        }
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc310/tasks/abc310_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC310/submissions/43646845">復習提出</a></p>
+<p>全探索を行います。<br />
+現在できているチームを管理しながら、相性の悪い組ができないように選手を順番に追加していきます。<br />
+場合分けとして、現在できているチームのいずれかに選手を追加することができます。<br />
+また、現在できているチーム数が<code>T</code>未満の場合、新しくチームを作成して選手を追加することができます。<br />
+<code>N</code>人全ての選手をチームに追加したときのチーム数が<code>T</code>組であるときの組み合わせを数え上げます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, T, M) = Scanner.Scan&lt;int, int, int&gt;();
+    var ng = new int[N];
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (a, b) = Scanner.Scan&lt;int, int&gt;();
+        a--; b--;
+        ng[a] |= 1 &lt;&lt; b;
+        ng[b] |= 1 &lt;&lt; a;
+    }
+
+    var teams = new List&lt;int&gt;(T);
+
+    int Dfs(int i)
+    {
+        if (i == N)
+        {
+            return teams.Count == T ? 1 : 0;
+        }
+
+        var sum = 0;
+        for (var t = 0; t &lt; teams.Count; t++)
+        {
+            if ((teams[t] &amp; ng[i]) != 0) continue;
+            teams[t] += 1 &lt;&lt; i;
+            sum += Dfs(i + 1);
+            teams[t] -= 1 &lt;&lt; i;
+        }
+
+        if (teams.Count &lt; T)
+        {
+            teams.Add(1 &lt;&lt; i);
+            sum += Dfs(i + 1);
+            teams.RemoveAt(teams.Count - 1);
+        }
+
+        return sum;
+    }
+
+    var answer = Dfs(0);
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc310/tasks/abc310_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC310/submissions/43647339">復習提出</a></p>
+<p>次のような動的計画法を解きます。</p>
+<pre><code class="language-text">dp[i,f] := i番目までみたときのf(0|1)の個数
+</code></pre>
+<p><code>0</code>に対して否定論理積をとる場合、<code>0⊼0=1</code>、<code>1⊼0=1</code>であることから、それまでの<code>0</code>と<code>1</code>の個数が<code>1</code>になることがわかります。
+また、<code>1</code>に対して否定論理積をとる場合、<code>0⊼1=1</code>、<code>1⊼1=0</code>であることから、それまでの<code>0</code>の個数が<code>1</code>になり、それまでの<code>1</code>の個数が<code>0</code>になることがわかります。<br />
+これらのことから、遷移としては、次のようになります。</p>
+<pre><code class="language-text">S[i]==0のとき
+dp[i+1,0] += 1       // S[i]
+dp[i+1,1] += dp[i,0] // 0⊼0=1
+dp[i+1,1] += dp[i,1] // 1⊼0=1
+
+S[i]==1のとき
+dp[i+1,0] += dp[i,1] // 1⊼1=0
+dp[i+1,1] += dp[i,0] // 0⊼1=1
+dp[i+1,1] += 1       // S[i]
+</code></pre>
+<p>各<code>i</code>番目までみたときの<code>1</code>の個数の総和が答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var S = Scanner.Scan&lt;string&gt;();
+    var dp = new long[N + 1, 2];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var f = S[i] - '0';
+        dp[i + 1, f]++;
+        if (f == 0)
+        {
+            dp[i + 1, 1] += dp[i, 0] + dp[i, 1];
+        }
+        else
+        {
+            dp[i + 1, 0] += dp[i, 1];
+            dp[i + 1, 1] += dp[i, 0];
+        }
+    }
+
+    long answer = 0;
+    for (var i = 1; i &lt;= N; i++)
+    {
+        answer += dp[i, 1];
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

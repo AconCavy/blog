@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 242&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC242</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20220305-abc242/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC242">
+<meta property="og:description" content="AtCoder Beginner Contest 242&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20220305-abc242/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC242">
+<meta name="twitter:description" content="AtCoder Beginner Contest 242&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2022-03-05">
+        <meta property="article:modified_time" content="2022-03-06">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC242</h1>
+<p class="post-meta">
+    <time datetime="2022-03-05">2022&#x5E74;3&#x6708;5&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 242の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc242">https://atcoder.jp/contests/abc242</a></p>
+<h3><a href="https://atcoder.jp/contests/abc242/tasks/abc242_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC242/submissions/29883827">コンテスト提出</a></p>
+<p>それぞれどの条件に当てはまるかで確率を求めます。</p>
+<ul>
+<li><code>X &lt;= A</code>ならば確率は<code>1</code></li>
+<li><code>A+1 &lt;= X &lt;= B</code> ならば確率は<code>C/(B-A)</code></li>
+<li><code>B &lt; X</code>ならば確率は<code>0</code></li>
+</ul>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (A, B, C, X) = Scanner.Scan&lt;int, int, int, int&gt;();
+    var answer = 0d;
+    if (X &lt;= A) answer = 1d;
+    if (A + 1 &lt;= X &amp;&amp; X &lt;= B) answer = (double)C / (B - A);
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc242/tasks/abc242_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC242/submissions/29869226">コンテスト提出</a></p>
+<p>辞書順最小となる文字列は、文字列<code>S</code>を構成する文字のうち、小さいものを左から順に並べたものになります。
+そのため、文字列<code>S</code>をソートした文字列が答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;().ToCharArray();
+    Array.Sort(S);
+    var answer = new string(S);
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc242/tasks/abc242_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC242/submissions/29875962">コンテスト提出</a></p>
+<p>動的計画法で答えとなる個数を数え上げます。
+初期値として、1桁目は<code>1</code>から<code>9</code>である個数をそれぞれ<code>1</code>とします。</p>
+<ul>
+<li><code>i</code>桁目の数値が<code>j</code>のとき、<code>i+1</code>桁目には、<code>j-1</code>、<code>j</code>、<code>j+1</code>に遷移することができます。
+<code>N</code>桁目まで確定したときの、<code>1</code>から<code>9</code>までの個数の和が答えとなります。</li>
+</ul>
+<p>数え上げのときに<code>0</code>と<code>10</code>に遷移できるスペースを確保しておくと、<code>j=0</code>の時の<code>j-1</code>の遷移と<code>j=9</code>のときの<code>j+1</code>で<code>if</code>文が不要になります。
+<code>mint</code>は、<code>Mod</code>として指定した数値で余りをとった整数をもつ構造体です。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var dp = new mint[N + 1, 11];
+    for (var i = 1; i &lt; 10; i++)
+    {
+        dp[1, i] = 1;
+    }
+
+    for (var i = 1; i &lt; N; i++)
+    {
+        for (var j = 1; j &lt; 10; j++)
+        {
+            dp[i + 1, j - 1] += dp[i, j];
+            dp[i + 1, j] += dp[i, j];
+            dp[i + 1, j + 1] += dp[i, j];
+        }
+    }
+
+    mint answer = 0;
+    for (var i = 1; i &lt; 10; i++)
+    {
+        answer += dp[N, i];
+    }
+
+    Console.WriteLine(answer);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc242/tasks/abc242_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC242/submissions/29901915">復習提出</a></p>
+<p>コンテスト中の考察です。</p>
+<ul>
+<li><code>t=0</code>ならば、<code>S[k]</code></li>
+<li><code>k=0</code>ならば、<code>S[0]+t</code></li>
+<li><code>t&gt;60</code>ならば、<code>S[0]</code>から派生したところになりそう。</li>
+<li><code>t&gt;0</code>かつ<code>k&gt;0</code>のときの周期は?</li>
+</ul>
+<p>解説では、<code>F(t,k)</code>となる文字は、再帰的に求めることができるそうです。</p>
+<ul>
+<li><code>t=0</code>ならば、<code>F(t,k)=S[k]</code></li>
+<li><code>k=0</code>ならば、<code>F(t,k)=S[0]+t</code></li>
+<li>それ以外ならば、<code>F(t,k)</code>=<code>F(t-1,k/2)+k%2+1</code></li>
+</ul>
+<p><code>F</code>は<code>O(logk)</code>で求めることができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var S = Scanner.Scan&lt;string&gt;();
+    var N = S.Length;
+    var Q = Scanner.Scan&lt;int&gt;();
+    while (Q-- &gt; 0)
+    {
+        var (t, k) = Scanner.Scan&lt;long, long&gt;();
+        var answer = F(t, k - 1);
+        Console.WriteLine(answer);
+    }
+
+    char G(char c, long d)
+    {
+        return (char)((c - 'A' + d) % 3 + 'A');
+    }
+
+    char F(long t, long k)
+    {
+        if (t == 0) return S[(int)k];
+        if (k == 0) return G(S[0], t);
+        return G(F(t - 1, k / 2), k % 2 + 1);
+    }
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc242/tasks/abc242_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC242/submissions/29902510">復習提出</a></p>
+<p>辞書順で文字列<code>S</code>以下の文字列を考えます。
+回文のため、文字列<code>S</code>の前半分の文字列<code>S'</code>において、<code>S'</code>未満の個数を数え上げを行います。
+この数え上げは、<code>S'</code>の文字をそれぞれ<code>0-25</code>の26進数としたときの個数として数え上げることができます。
+また、文字列<code>S</code>の前半分を回文にした文字列を<code>T</code>としたとき、<code>S</code>以下ならば、答えを1増やします。</p>
+<p>例えば、<code>S=ABCDE</code>ならば、<code>S'=ABC</code>なので、前半の数え上げは<code>26^2*0 + 26^1*1 + 26^0*2 = 28</code>となり、<code>T=ABCBA&lt;=S</code>なので答えは<code>29</code>になります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var Q = Scanner.Scan&lt;int&gt;();
+    while (Q-- &gt; 0)
+    {
+        var N = Scanner.Scan&lt;int&gt;();
+        var S = Scanner.Scan&lt;string&gt;();
+        var T = S.ToCharArray();
+
+        for (var i = 0; i &lt; (N + 1) / 2; i++)
+        {
+            T[N - 1 - i] = T[i];
+        }
+
+        mint answer = 0;
+        for (var i = 0; i &lt; (N + 1) / 2; i++)
+        {
+            answer *= 26;
+            answer += T[i] - 'A';
+        }
+
+        if (new string(T).CompareTo(S) &lt;= 0) answer++;
+        Console.WriteLine(answer);
+    }
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

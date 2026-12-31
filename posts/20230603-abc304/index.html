@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="AtCoder Beginner Contest 304&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<title>acon.log - ABC304</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20230603-abc304/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - ABC304">
+<meta property="og:description" content="AtCoder Beginner Contest 304&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20230603-abc304/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - ABC304">
+<meta name="twitter:description" content="AtCoder Beginner Contest 304&#x306E;&#x5FA9;&#x7FD2;&#x8A18;&#x4E8B;&#x3067;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2023-06-03">
+        <meta property="article:modified_time" content="2023-06-03">
+        <meta property="article:tag" content="atcoder">
+        <meta property="article:tag" content="csharp">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>ABC304</h1>
+<p class="post-meta">
+    <time datetime="2023-06-03">2023&#x5E74;6&#x6708;3&#x65E5;&#x571F;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/atcoder/">atcoder</a></li>
+            <li><a href="/tags/csharp/">csharp</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>AtCoder Beginner Contest 304の復習記事です。</p>
+<p>記事における<code>Scanner</code>クラスは、自作の入力クラスです。</p>
+<h2>コンテスト</h2>
+<p><a href="https://atcoder.jp/contests/abc304">https://atcoder.jp/contests/abc304</a></p>
+<h3><a href="https://atcoder.jp/contests/abc304/tasks/abc304_a">問題A</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC304/submissions/41937503">コンテスト提出</a></p>
+<p><code>A[i]</code>が最も小さい番号の人の順番を<code>k (0-indexed)</code>としたとき、<code>i</code>番目に出力すべき人は<code>(k+i-1)%N</code>番の人となります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;int&gt;();
+    var S = new string[N];
+    var A = new int[N];
+    var first = -1;
+    const int Inf = (int)1e9;
+    var min = Inf;
+    for (var i = 0; i &lt; N; i++)
+    {
+        var (s, a) = Scanner.Scan&lt;string, int&gt;();
+        S[i] = s;
+        A[i] = a;
+        if (a &lt; min)
+        {
+            min = a;
+            first = i;
+        }
+    }
+
+    for (var i = 0; i &lt; N; i++)
+    {
+        Console.WriteLine(S[(first + i) % N]);
+    }
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc304/tasks/abc304_b">問題B</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC304/submissions/41937568">コンテスト提出</a></p>
+<p><code>N</code>が<code>M</code>桁の数値であるとき、下位<code>Max(0,M-3)</code>桁を切り捨てたものが答えとなります。
+そのため、<code>K=Max(0,M-3)</code>としたとき、<code>Floor(N/K)*K</code>が答えとなります。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var N = Scanner.Scan&lt;long&gt;();
+    var M = N.ToString().Length - 3;
+    var k = 1;
+    for (var i = 0; i &lt; M; i++)
+    {
+        k *= 10;
+    }
+
+    Console.WriteLine(N / k * k);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc304/tasks/abc304_c">問題C</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC304/submissions/41941546">コンテスト提出</a></p>
+<p>各番号の人を頂点としたBFSを行います。
+遷移できるかの判定において、距離の2乗で判定を行うことで、浮動小数点による誤差を無視して判定することができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, D) = Scanner.Scan&lt;int, int&gt;();
+    var P = new (int X, int Y)[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var (x, y) = Scanner.Scan&lt;int, int&gt;();
+        P[i] = (x, y);
+    }
+
+    var used = new bool[N];
+    used[0] = true;
+    var queue = new Queue&lt;int&gt;();
+    queue.Enqueue(0);
+    var D2 = D * D;
+    while (queue.Count &gt; 0)
+    {
+        var u = queue.Dequeue();
+        for (var v = 0; v &lt; N; v++)
+        {
+            if (used[v]) continue;
+            var (dx, dy) = (P[u].X - P[v].X, P[u].Y - P[v].Y);
+            var d = dx * dx + dy * dy;
+            if (d &lt;= D2)
+            {
+                used[v] = true;
+                queue.Enqueue(v);
+            }
+        }
+    }
+
+    Console.WriteLine(string.Join(Environment.NewLine, used.Select(x =&gt; x ? &quot;Yes&quot; : &quot;No&quot;)));
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc304/tasks/abc304_d">問題D</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC304/submissions/41963721">コンテスト提出</a></p>
+<p>分割されたケーキのピースをそれぞれ、横<code>i (1&lt;=i&lt;=A+1)</code>番目、縦<code>j (1&lt;=j&lt;=B+1)</code>番目のピースとし、それぞれのピースにイチゴが何個乗っているかを数え上げます。</p>
+<p>このとき、イチゴがどのピースに乗っているかを二次元配列で管理してしまうと、計算量が<code>O((A+1)(B+1))</code>になってしまいますが、イチゴの数は高々<code>N</code>個なので、ピース<code>(i,j)</code>をキーとする辞書などのデータ構造を使うことで、計算量を<code>O(log(N))</code>に抑えて管理することができます。</p>
+<p>また、イチゴがどの位置のピースに乗っているかについて、愚直に探索してしまうと、イチゴごとに時間計算量<code>O(A+B)</code>かかりますが、二部探索をおこなうことで時間計算量<code>O(logA+logB)</code>に抑えることができます。<br />
+これにより、イチゴがあるピースにおける最小値と最大値を求めることができます。
+しかし、この最小値はイチゴがないピースは対象としていないため、イチゴがないピースが存在した場合は最小は<code>0</code>となります。<br />
+これは、<code>(i,j)</code>の組み合わせのピースを全て走査することで判定することができますが、イチゴの数は<code>N</code>個なので、<code>Min(N+1,(A+1)(B+1))</code>個の組み合わせを調べるだけで、イチゴがないピースが存在するかを判定することができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (W, H) = Scanner.Scan&lt;int, int&gt;();
+    var N = Scanner.Scan&lt;int&gt;();
+    var Berries = new (int X, int Y)[N];
+    for (var i = 0; i &lt; N; i++)
+    {
+        var (x, y) = Scanner.Scan&lt;int, int&gt;();
+        Berries[i] = (x, y);
+    }
+    var AN = Scanner.Scan&lt;int&gt;();
+    var A = Scanner.ScanEnumerable&lt;int&gt;().ToList();
+    var BN = Scanner.Scan&lt;int&gt;();
+    var B = Scanner.ScanEnumerable&lt;int&gt;().ToList();
+    A.Insert(0, 0);
+    B.Insert(0, 0);
+
+    var dict = new Dictionary&lt;(int, int), int&gt;();
+    foreach (var (x, y) in Berries)
+    {
+        var i = LowerBound(A, x);
+        var j = LowerBound(B, y);
+        if (!dict.ContainsKey((i, j))) dict[(i, j)] = 0;
+        dict[(i, j)]++;
+    }
+
+    const int Inf = (int)1e9;
+    var min = Inf;
+    var max = 0;
+    foreach (var v in dict.Values)
+    {
+        min = Math.Min(min, v);
+        max = Math.Max(max, v);
+    }
+
+    var ok = false;
+    for (var i = 1; i &lt;= AN + 1 &amp;&amp; !ok; i++)
+    {
+        for (var j = 1; j &lt;= BN + 1 &amp;&amp; !ok; j++)
+        {
+            if (!dict.ContainsKey((i, j)))
+            {
+                min = 0;
+                ok = true;
+            }
+        }
+    }
+
+    Console.WriteLine($&quot;{min} {max}&quot;);
+}
+</code></pre>
+<h3><a href="https://atcoder.jp/contests/abc304/tasks/abc304_e">問題E</a></h3>
+<p><a href="https://atcoder.jp/contests/ABC304/submissions/41972347">コンテスト提出</a></p>
+<p><code>G</code>上で頂点<code>x</code>と頂点<code>y</code>を結ぶパスが存在しないということは、<code>x</code>、<code>y</code>が属する連結成分を<code>gx</code>、<code>gy</code>としたとき、<code>gx</code>と<code>gy</code>が別の連結成分であることが良いグラフである条件になります。<br />
+このことから、<code>gx</code>と<code>gy</code>を接続する辺を追加したときは、<code>G</code>は良いグラフではなくなります。<br />
+そのため、連結成分ごとに互いに接続してはいけない連結成分を管理し、クエリごとに<code>p</code>、<code>q</code>が互いに接続してはいけない連結成分に属していないかを判定することで答えを求めることができます。<br />
+各頂点がどの連結成分に属しているかは、<code>DisjointSetUnion</code>を使って各連結成分の代表となる頂点をインデックスにするなどの方法で管理することができます。</p>
+<pre><code class="language-csharp">public static void Solve()
+{
+    var (N, M) = Scanner.Scan&lt;int, int&gt;();
+    var dsu = new DisjointSetUnion(N);
+    for (var i = 0; i &lt; M; i++)
+    {
+        var (u, v) = Scanner.Scan&lt;int, int&gt;();
+        u--; v--;
+        dsu.Merge(u, v);
+    }
+
+    var K = Scanner.Scan&lt;int&gt;();
+    var dict = new Dictionary&lt;int, HashSet&lt;int&gt;&gt;();
+    for (var i = 0; i &lt; K; i++)
+    {
+        var (x, y) = Scanner.Scan&lt;int, int&gt;();
+        x--; y--;
+        var xl = dsu.LeaderOf(x);
+        var yl = dsu.LeaderOf(y);
+        if (!dict.ContainsKey(xl)) dict[xl] = new HashSet&lt;int&gt;();
+        if (!dict.ContainsKey(yl)) dict[yl] = new HashSet&lt;int&gt;();
+        dict[xl].Add(yl);
+        dict[yl].Add(xl);
+    }
+
+    var Q = Scanner.Scan&lt;int&gt;();
+    for (var i = 0; i &lt; Q; i++)
+    {
+        var (p, q) = Scanner.Scan&lt;int, int&gt;();
+        p--; q--;
+        var pl = dsu.LeaderOf(p);
+        var ql = dsu.LeaderOf(q);
+        var answer = true;
+        if (dict.ContainsKey(pl)) answer &amp;= !dict[pl].Contains(ql);
+        if (dict.ContainsKey(ql)) answer &amp;= !dict[ql].Contains(pl);
+
+        Console.WriteLine(answer ? &quot;Yes&quot; : &quot;No&quot;);
+    }
+}
+</code></pre>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>

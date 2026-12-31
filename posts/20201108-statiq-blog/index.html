@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="&#x524D;&#x56DE;&#x306E;&#x30D6;&#x30ED;&#x30B0;&#x304B;&#x3089;&#x4E00;&#x5EA6;&#x3082;&#x66F4;&#x65B0;&#x305B;&#x305A;&#x306B;3&#x304B;&#x6708;&#x7D4C;&#x3061;&#x3001;&#x30B5;&#x30A4;&#x30C8;&#x751F;&#x6210;&#x3092; Wyam &#x304B;&#x3089; Statiq &#x306B;&#x5909;&#x3048;&#x305F;&#x3064;&#x3044;&#x3067;&#x306B;&#x3001;&#x30B5;&#x30A4;&#x30C8;&#x306E;&#x30EC;&#x30A4;&#x30A2;&#x30A6;&#x30C8;&#x3092;&#x9811;&#x5F35;&#x3063;&#x3066;&#x30A2;&#x30EC;&#x30F3;&#x30B8;&#x3057;&#x305F;&#x306E;&#x3067;&#x8A18;&#x4E8B;&#x3092;&#x66F8;&#x304D;&#x307E;&#x3059;&#x3002;">
+<title>acon.log - &#x30D6;&#x30ED;&#x30B0;&#x306E;&#x30EC;&#x30A4;&#x30A2;&#x30A6;&#x30C8;&#x5909;&#x66F4;&#x3068;Statiq&#x3092;&#x4F7F;&#x3063;&#x305F;&#x9759;&#x7684;&#x30B5;&#x30A4;&#x30C8;&#x306E;&#x751F;&#x6210;</title>
+<link rel="canonical" href="https://blog.aconcavy.dev/posts/20201108-statiq-blog/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="acon.log">
+<meta property="og:title" content="acon.log - &#x30D6;&#x30ED;&#x30B0;&#x306E;&#x30EC;&#x30A4;&#x30A2;&#x30A6;&#x30C8;&#x5909;&#x66F4;&#x3068;Statiq&#x3092;&#x4F7F;&#x3063;&#x305F;&#x9759;&#x7684;&#x30B5;&#x30A4;&#x30C8;&#x306E;&#x751F;&#x6210;">
+<meta property="og:description" content="&#x524D;&#x56DE;&#x306E;&#x30D6;&#x30ED;&#x30B0;&#x304B;&#x3089;&#x4E00;&#x5EA6;&#x3082;&#x66F4;&#x65B0;&#x305B;&#x305A;&#x306B;3&#x304B;&#x6708;&#x7D4C;&#x3061;&#x3001;&#x30B5;&#x30A4;&#x30C8;&#x751F;&#x6210;&#x3092; Wyam &#x304B;&#x3089; Statiq &#x306B;&#x5909;&#x3048;&#x305F;&#x3064;&#x3044;&#x3067;&#x306B;&#x3001;&#x30B5;&#x30A4;&#x30C8;&#x306E;&#x30EC;&#x30A4;&#x30A2;&#x30A6;&#x30C8;&#x3092;&#x9811;&#x5F35;&#x3063;&#x3066;&#x30A2;&#x30EC;&#x30F3;&#x30B8;&#x3057;&#x305F;&#x306E;&#x3067;&#x8A18;&#x4E8B;&#x3092;&#x66F8;&#x304D;&#x307E;&#x3059;&#x3002;">
+<meta property="og:url" content="https://blog.aconcavy.dev/posts/20201108-statiq-blog/">
+<meta property="og:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta property="og:image:alt" content="acon.log">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="acon.log - &#x30D6;&#x30ED;&#x30B0;&#x306E;&#x30EC;&#x30A4;&#x30A2;&#x30A6;&#x30C8;&#x5909;&#x66F4;&#x3068;Statiq&#x3092;&#x4F7F;&#x3063;&#x305F;&#x9759;&#x7684;&#x30B5;&#x30A4;&#x30C8;&#x306E;&#x751F;&#x6210;">
+<meta name="twitter:description" content="&#x524D;&#x56DE;&#x306E;&#x30D6;&#x30ED;&#x30B0;&#x304B;&#x3089;&#x4E00;&#x5EA6;&#x3082;&#x66F4;&#x65B0;&#x305B;&#x305A;&#x306B;3&#x304B;&#x6708;&#x7D4C;&#x3061;&#x3001;&#x30B5;&#x30A4;&#x30C8;&#x751F;&#x6210;&#x3092; Wyam &#x304B;&#x3089; Statiq &#x306B;&#x5909;&#x3048;&#x305F;&#x3064;&#x3044;&#x3067;&#x306B;&#x3001;&#x30B5;&#x30A4;&#x30C8;&#x306E;&#x30EC;&#x30A4;&#x30A2;&#x30A6;&#x30C8;&#x3092;&#x9811;&#x5F35;&#x3063;&#x3066;&#x30A2;&#x30EC;&#x30F3;&#x30B8;&#x3057;&#x305F;&#x306E;&#x3067;&#x8A18;&#x4E8B;&#x3092;&#x66F8;&#x304D;&#x307E;&#x3059;&#x3002;">
+<meta name="twitter:image" content="https://blog.aconcavy.dev/assets/images/icon.webp">
+<meta name="twitter:image:alt" content="acon.log">
+    <meta property="article:published_time" content="2020-11-08">
+        <meta property="article:modified_time" content="2020-11-08">
+        <meta property="article:tag" content="Statiq">
+        <meta property="article:tag" content="Github Pages">
+        <meta property="article:tag" content="Github Actions">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/gen-interface-jp/variable.css">
+<link rel="stylesheet" href="/assets/css/reset.css">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- hot-reload-probe -->
+
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-content">
+        <a class="site-name" href="/">acon.log</a>
+        <nav aria-label="Main navigation"><a href="/posts/">Posts</a><a href="/tags/">Tags</a>
+                <a href="/feed.atom">Feed</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>&#x30D6;&#x30ED;&#x30B0;&#x306E;&#x30EC;&#x30A4;&#x30A2;&#x30A6;&#x30C8;&#x5909;&#x66F4;&#x3068;Statiq&#x3092;&#x4F7F;&#x3063;&#x305F;&#x9759;&#x7684;&#x30B5;&#x30A4;&#x30C8;&#x306E;&#x751F;&#x6210;</h1>
+<p class="post-meta">
+    <time datetime="2020-11-08">2020&#x5E74;11&#x6708;8&#x65E5;&#x65E5;&#x66DC;&#x65E5;</time>
+</p>
+    <ul class="tag-list">
+            <li><a href="/tags/statiq/">Statiq</a></li>
+            <li><a href="/tags/github-pages/">Github Pages</a></li>
+            <li><a href="/tags/github-actions/">Github Actions</a></li>
+    </ul>
+<article class="post-content"><h2>はじめに</h2>
+<p>前回のブログから一度も更新せずに3か月経ち、サイト生成を <code>Wyam</code> から <code>Statiq</code> に変えたついでに、サイトのレイアウトを頑張ってアレンジしたので記事を書きます。</p>
+<h2>Statiq</h2>
+<p><a href="https://statiq.dev/">Statiq</a> は <a href="20200819wyamblog">前回の記事</a> で紹介した <code>Wyam</code> をリブランディングし、機能の追加に柔軟性を持たせたフレームワークだそうです。
+大きく3つのフレームワークに分かれており、基礎となる <code>Statiq.Framework</code>、一般的なWebサイト生成のための <code>Statiq.Web</code>、ドキュメントサイト生成のための <code>Statiq.Doc</code> に分かれています。</p>
+<p><code>Statiq.Framework</code> はMITライセンスで公開されている一方、<code>Statiq.Web</code> と <code>Statiq.Doc</code> は <a href="https://licensezero.com/licenses/prosperity">License Zero Prosperity Public License</a> (Public License) と <a href="https://licensezero.com/licenses/private">License Zero Private License</a> (Private License)` のデュアルライセンスを取ります。
+そのため、商用利用の場合は、はじめ30日間の無料体験期間のあと、開発者一人当たり50ドルのPrivate Licenseを取得する必要があります。
+非商用の場合は他のPermissive Open-source License(MITやApache等)と同様のライセンスで利用することができます。
+詳しくは<a href="https://github.com/statiqdev/Statiq.Web/blob/main/LICENSE-FAQ.md">こちら</a>.</p>
+<h3>使い方</h3>
+<p>Wyamは.NET上にツールをインストールして実行するのに対して、Statiqの場合はコンソールアプリケーションとして実行します。</p>
+<pre><code class="language-sh">dotnet new console --name Blog
+dotnet add package Statiq.Web --version x.y.z
+</code></pre>
+<p>そして、エントリポイントの <code>Program.cs</code> にBootStrapeprを追記します。</p>
+<pre><code class="language-csharp">using System.Threading.Tasks;
+using Statiq.App;
+using Statiq.Web;
+
+namespace Blog
+{
+    public static class Program
+    {
+        public static async Task&lt;int&gt; Main(string[] args) =&gt;
+            await Bootstrapper.Factory
+                .CreateWeb(args)
+                .RunAsync();
+    }
+}
+</code></pre>
+<p>次に、<code>./input/</code> ディレクトリ内に <code>index.md</code> を作成し、適当な内容を書いて保存します。</p>
+<pre><code class="language-text">Title: Hello Statiq
+---
+Hello world!
+</code></pre>
+<p>Wyamと同様に、ファイル上部にFront Matterを記述することで、記事タイトルやタグといったメタ情報を付与することができます。</p>
+<pre><code class="language-sh">dotnet run -- preview
+</code></pre>
+<p>そして、プロジェクトを実行することでローカルホスト上で静的サイトがホスティングされます。(デフォルトでは <code>localhost:5080</code>)</p>
+<p>素の状態では、テーマは存在しないので、<code>./theme/input/</code> にWebサイトのテーマを用意する必要があります。</p>
+<p>サンプルとして、公式テーマの<a href="https://github.com/statiqdev/CleanBlog">CleanBlog</a>を <code>./theme/</code> ディレクトリ内に配置してプロジェクトを実行することで、WyamのCleanBlogテーマと同様のWebサイトを生成することができます。</p>
+<h3>Github Pagesへの展開</h3>
+<p>Statiq.Webでは、公式でGithub Pagesへのデプロイ方法が用意されています。</p>
+<p>Wyamの時と同様に、設定ファイル(今回は <code>settings.yml</code>)に設定を追記する必要があります。</p>
+<pre><code class="language-yaml">Host: aconcavy.github.io # github pagesのホスト
+LinkRoot: /Blog # バーチャルパス
+LinksUseHttps: true
+
+GitHubOwner: AconCavy # ユーザ名
+GitHubName: Blog # リポジトリ名
+GitHubToken: =&gt; Config.FromSetting&lt;string&gt;(&quot;GITHUB_TOKEN&quot;) # これはこのまま
+GitHubBranch: gh-pages # 生成先ブランチ
+</code></pre>
+<p>Github Actionでは次のようなワークフローを指定します。
+この時に、<code>GitHubBranch</code>で指定したブランチは、存在しない場合はエラーが吐かれるので、先にブランチを作成しておきましょう(5敗)。</p>
+<pre><code class="language-yaml">name: deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Setup .NET Core
+      uses: actions/setup-dotnet@v1
+      with:
+        dotnet-version: 3.1
+    - name: Deploy
+      run: dotnet run -p Blog -- deploy
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+</code></pre>
+<p>ワークフローが成功すると、指定したブランチにファイルが生成されるので、リポジトリの設定からGithub Pagesのブランチを指定します。
+すべて成功すると、<code>{user}.github.io/{repository}</code> (今回は<a href="https://aconcavy.github.io/Blog/">aconcavy.github.io/Blog</a>`)にサイトが表示されます。</p>
+<p>サイトのテーマがうまく適用されない場合は、設定ファイルの <code>Host</code> や <code>LinkRoot</code> を見直すといいでしょう。</p>
+<h2>まとめ</h2>
+<p>Statiqで作成した静的Webサイトを、GitHub ActionsとGitHub Pagesデプロイする方法をまとめました。</p>
+<p>Wyamと比べてカスタマイズの自由度が高いみたいだけど、ドキュメントを調べても調べたいことにいまいち辿り着かないので、ドキュメントが豊富になればもっと使いやすくなりそうです。APIリファレンスとかも欲しい。
+まだプレビュー段階なので今後に期待しています。</p>
+<h2>あとがき</h2>
+<p>Webフロントなんもわからんマンだったので、CleanBlogのテーマを基にコードのシンタックスを変更したりしていたら3,4日ぐらいかかりました。おかげでWebデザインを学ぶことができたので、ちょっと前進でしょうか。</p>
+<p>画像がレスポンシブ対応してないから前の記事をスマホでみると横に広くなってしまうので修正したいけど、Statiqでmarkdownから生成されるhtmlにタグを追加したいけどどうやるんだろうね。</p>
+</article>
+
+</main>
+<footer class="site-footer">
+    <div class="container">acon.log</div>
+</footer>
+
+</body>
+</html>
