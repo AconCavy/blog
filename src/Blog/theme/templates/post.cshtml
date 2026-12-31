@@ -1,0 +1,15 @@
+@model dynamic
+<h1>@Model.post.title</h1>
+<p class="post-meta">
+    <time datetime="@Model.post.published">@Model.post.publishedDisplay</time>
+</p>
+@if (Model.post.hasTags)
+{
+    <ul class="tag-list">
+        @foreach (var tag in Model.post.tags)
+        {
+            <li><a href="@tag.route">@tag.name</a></li>
+        }
+    </ul>
+}
+<article class="post-content">@Html.Raw(Model.post.contentHtml)</article>

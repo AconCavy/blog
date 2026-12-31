@@ -1,4 +1,4 @@
-namespace Blog.Generator;
+﻿namespace Blog.Generator.Yaml;
 
 public static class SimpleYaml
 {
@@ -8,7 +8,8 @@ public static class SimpleYaml
         var values = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
         List<string>? currentList = null;
 
-        foreach (var originalLine in source.Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n').Split('\n'))
+        foreach (var originalLine in source.Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n')
+                     .Split('\n'))
         {
             var line = StripComment(originalLine).TrimEnd();
             if (string.IsNullOrWhiteSpace(line)) continue;
@@ -52,8 +53,11 @@ public static class SimpleYaml
         {
             var quote = value[0];
             value = value[1..^1];
-            return quote == '"' ? value.Replace("\\\"", "\"", StringComparison.Ordinal).Replace("\\\\", "\\", StringComparison.Ordinal) : value.Replace("''", "'", StringComparison.Ordinal);
+            return quote == '"'
+                ? value.Replace("\\\"", "\"", StringComparison.Ordinal).Replace("\\\\", "\\", StringComparison.Ordinal)
+                : value.Replace("''", "'", StringComparison.Ordinal);
         }
+
         return value;
     }
 
@@ -75,6 +79,7 @@ public static class SimpleYaml
                 start = index + 1;
             }
         }
+
         if (start < value.Length || value.Length > 0) yield return value[start..].Trim();
     }
 
@@ -91,6 +96,7 @@ public static class SimpleYaml
             else if (character is '\'' or '"') quote = character;
             else if (character == '#' && (index == 0 || char.IsWhiteSpace(line[index - 1]))) return line[..index];
         }
+
         return line;
     }
 }

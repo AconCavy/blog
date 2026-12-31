@@ -8,6 +8,7 @@
 
     <ItemGroup>
         <ProjectReference Include="../../src/Blog.Generator/Blog.Generator.csproj"/>
+        <ProjectReference Include="../../src/Blog/Blog.csproj"/>
     </ItemGroup>
 
     <ItemGroup>

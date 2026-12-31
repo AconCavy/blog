@@ -1,4 +1,5 @@
-using System.Globalization;
+﻿using System.Globalization;
+using Microsoft.Extensions.Configuration;
 
 namespace Blog.Generator;
 
@@ -54,17 +55,35 @@ public sealed record SiteSettings
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(settingsPath);
         var fullSettingsPath = Path.GetFullPath(settingsPath);
-        if (!File.Exists(fullSettingsPath)) throw new FileNotFoundException($"Settings file was not found: {fullSettingsPath}", fullSettingsPath);
+        if (!File.Exists(fullSettingsPath))
+            throw new FileNotFoundException($"Settings file was not found: {fullSettingsPath}", fullSettingsPath);
 
-        var siteValues = SimpleYaml.Parse(File.ReadAllText(fullSettingsPath));
         var settingsDirectory = Path.GetDirectoryName(fullSettingsPath)!;
-        var themePath = ResolvePath(settingsDirectory, GetString(siteValues, "ThemePath", "theme"));
-        var themeSettingsPath = Path.Combine(themePath, "themesettings.yml");
-        var merged = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase);
+        var siteConfiguration = new ConfigurationBuilder()
+            .AddJsonFile(fullSettingsPath, optional: false, reloadOnChange: false)
+            .AddEnvironmentVariables("Blog_")
+            .Build();
+        using var siteConfigurationLifetime = siteConfiguration as IDisposable;
+        var siteSection = GetSiteSection(siteConfiguration);
+        var themePath = ResolvePath(settingsDirectory, GetString(ReadValues(siteSection), "ThemePath", "theme"));
+        var themeSettingsPath = Path.Combine(themePath, "themesettings.json");
+
+        var configurationBuilder = new ConfigurationBuilder();
         if (File.Exists(themeSettingsPath))
-            foreach (var item in SimpleYaml.Parse(File.ReadAllText(themeSettingsPath))) merged[item.Key] = item.Value;
-        foreach (var item in siteValues) merged[item.Key] = item.Value;
-        return new SiteSettings(fullSettingsPath, merged);
+            configurationBuilder.AddJsonFile(themeSettingsPath, optional: true, reloadOnChange: false);
+        var configuration = configurationBuilder
+            .AddJsonFile(fullSettingsPath, optional: false, reloadOnChange: false)
+            .AddEnvironmentVariables("Blog_")
+            .Build();
+        using var configurationLifetime = configuration as IDisposable;
+        return Load(configuration, fullSettingsPath);
+    }
+
+    public static SiteSettings Load(IConfiguration configuration, string settingsPath)
+    {
+        ArgumentNullException.ThrowIfNull(configuration);
+        ArgumentException.ThrowIfNullOrWhiteSpace(settingsPath);
+        return new SiteSettings(Path.GetFullPath(settingsPath), ReadValues(GetSiteSection(configuration)));
     }
 
     public SiteSettings WithOverrides(string? outputPath = null, int? previewPort = null)
@@ -102,23 +121,52 @@ public sealed record SiteSettings
 
     private static string ResolvePath(string baseDirectory, string path) => Path.GetFullPath(path, baseDirectory);
 
+    private static IConfiguration GetSiteSection(IConfiguration configuration)
+    {
+        var siteSection = configuration.GetSection("Site");
+        return siteSection.Exists() ? siteSection : configuration;
+    }
+
+    private static IReadOnlyDictionary<string, object?> ReadValues(IConfiguration configuration) =>
+        configuration.GetChildren().ToDictionary(section => section.Key, ReadValue,
+            StringComparer.OrdinalIgnoreCase);
+
+    private static object? ReadValue(IConfigurationSection section)
+    {
+        var children = section.GetChildren().ToArray();
+        if (children.Length == 0) return section.Value;
+
+        if (children.All(child => int.TryParse(child.Key, NumberStyles.None, CultureInfo.InvariantCulture, out _)))
+            return children.OrderBy(child => int.Parse(child.Key, CultureInfo.InvariantCulture))
+                .Select(ReadValue).ToArray();
+
+        return children.ToDictionary(child => child.Key, ReadValue, StringComparer.OrdinalIgnoreCase);
+    }
+
     private static string BuildBaseUrl(string host, bool useHttps)
     {
         var scheme = useHttps ? Uri.UriSchemeHttps : Uri.UriSchemeHttp;
         var authority = host.Trim().TrimEnd('/');
         if (Uri.TryCreate(authority, UriKind.Absolute, out var existing))
-            return new UriBuilder(existing) { Scheme = scheme, Port = existing.IsDefaultPort ? -1 : existing.Port }.Uri.ToString().TrimEnd('/');
+            return new UriBuilder(existing) { Scheme = scheme, Port = existing.IsDefaultPort ? -1 : existing.Port }.Uri
+                .ToString().TrimEnd('/');
         return $"{scheme}://{authority}";
     }
 
     private static string GetString(IReadOnlyDictionary<string, object?> values, string name, string fallback) =>
-        values.TryGetValue(name, out var value) && value is not null ? Convert.ToString(value, CultureInfo.InvariantCulture) ?? fallback : fallback;
+        values.TryGetValue(name, out var value) && value is not null
+            ? Convert.ToString(value, CultureInfo.InvariantCulture) ?? fallback
+            : fallback;
 
     private static bool GetBoolean(IReadOnlyDictionary<string, object?> values, string name, bool fallback) =>
-        values.TryGetValue(name, out var value) && bool.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), out var parsed) ? parsed : fallback;
+        values.TryGetValue(name, out var value) &&
+        bool.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), out var parsed)
+            ? parsed
+            : fallback;
 
     private static int GetInt(IReadOnlyDictionary<string, object?> values, string name, int fallback) =>
-        values.TryGetValue(name, out var value) && int.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed) && parsed > 0
+        values.TryGetValue(name, out var value) && int.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture),
+            NumberStyles.Integer, CultureInfo.InvariantCulture, out var parsed) && parsed > 0
             ? parsed
             : fallback;
 }

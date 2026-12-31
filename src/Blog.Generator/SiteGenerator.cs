@@ -1,15 +1,41 @@
 ﻿using System.Globalization;
+using System.Reflection;
 using System.Text;
 using System.Xml.Linq;
+using Blog.Generator.Templating;
 using Blog.Markdown;
 
 namespace Blog.Generator;
 
 public sealed class SiteGenerator
 {
+    private readonly Assembly _templateAssembly;
+
+    public SiteGenerator() : this(Assembly.GetEntryAssembly() ?? typeof(SiteGenerator).Assembly)
+    {
+    }
+
+    public SiteGenerator(Assembly templateAssembly)
+    {
+        ArgumentNullException.ThrowIfNull(templateAssembly);
+        _templateAssembly = templateAssembly;
+    }
+
     public async Task GenerateAsync(SiteSettings settings, CancellationToken cancellationToken = default)
+        => await GenerateAsync(settings, (Type[]?)null, cancellationToken);
+
+    public async Task GenerateAsync(SiteSettings settings, Type[]? updatedTypes,
+        CancellationToken cancellationToken = default)
+    {
+        await using var templateEngine = new TemplateEngine(_templateAssembly, updatedTypes);
+        await GenerateAsync(settings, templateEngine, cancellationToken);
+    }
+
+    public async Task GenerateAsync(SiteSettings settings, TemplateEngine templateEngine,
+        CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(settings);
+        ArgumentNullException.ThrowIfNull(templateEngine);
         if (settings.IndexPageSize < 1) throw new ArgumentOutOfRangeException(nameof(settings.IndexPageSize));
         if (settings.TagPageSize < 1) throw new ArgumentOutOfRangeException(nameof(settings.TagPageSize));
         if (!Directory.Exists(settings.InputPath))
@@ -22,7 +48,6 @@ public sealed class SiteGenerator
             throw new InvalidOperationException(
                 "The output directory must not be the input or theme directory, or one of their children.");
 
-        var templateEngine = new TemplateEngine(Path.Combine(settings.ThemeDirectory, "templates"));
         var culture = GetDisplayCulture(settings.DateTimeDisplayCulture);
         var posts = ContentLoader.LoadPosts(inputDirectory)
             .Select(item => CreateSitePost(item))
@@ -41,7 +66,7 @@ public sealed class SiteGenerator
         foreach (var post in posts)
         {
             var postModel = ToPostModel(post, settings, culture);
-            var content = RenderTemplatePage(templateEngine, settings, "post", post.Title, post.Route,
+            var content = await RenderTemplatePage(templateEngine, settings, "post", post.Title, post.Route,
                 new Dictionary<string, object?> { ["post"] = postModel, ["tags"] = tags.Select(ToTagModel).ToArray() });
             await WriteTemplateRouteAsync(outputDirectory, post.Route, content, cancellationToken);
             await WriteTemplateTextAsync(outputDirectory, $"posts/{post.Slug}.html", content, cancellationToken);
@@ -62,7 +87,7 @@ public sealed class SiteGenerator
                 ["tags"] = tags.Select(ToTagModel).ToArray(),
                 ["pagination"] = pagination
             };
-            var content = RenderTemplatePage(templateEngine, settings, "index", title, route, model, pageNumber,
+            var content = await RenderTemplatePage(templateEngine, settings, "index", title, route, model, pageNumber,
                 indexPages);
             await WriteTemplateRouteAsync(outputDirectory, route, content, cancellationToken);
             if (pageNumber > 1)
@@ -77,7 +102,7 @@ public sealed class SiteGenerator
                 ["year"] = group.Key,
                 ["posts"] = group.Select(post => ToPostModel(post, settings, culture)).ToArray()
             }).ToArray();
-        var postsContent = RenderTemplatePage(templateEngine, settings, "posts", "Posts", "/posts/",
+        var postsContent = await RenderTemplatePage(templateEngine, settings, "posts", "Posts", "/posts/",
             new Dictionary<string, object?>
             {
                 ["years"] = yearGroups,
@@ -88,7 +113,7 @@ public sealed class SiteGenerator
         await WriteTemplateTextAsync(outputDirectory, "posts.html", postsContent, cancellationToken);
         siteRoutes.Add(("/posts/", null));
 
-        var tagIndexContent = RenderTemplatePage(templateEngine, settings, "tags", "Tags", "/tags/",
+        var tagIndexContent = await RenderTemplatePage(templateEngine, settings, "tags", "Tags", "/tags/",
             new Dictionary<string, object?> { ["tags"] = tags.Select(ToTagModel).ToArray() });
         await WriteTemplateRouteAsync(outputDirectory, "/tags/", tagIndexContent, cancellationToken);
         await WriteTemplateTextAsync(outputDirectory, "tags.html", tagIndexContent, cancellationToken);
@@ -112,7 +137,7 @@ public sealed class SiteGenerator
                     ["tags"] = tags.Select(ToTagModel).ToArray(),
                     ["pagination"] = CreatePagination($"/tags/{tag.Slug}/", pageNumber, tagPages)
                 };
-                var content = RenderTemplatePage(templateEngine, settings, "tag", title, route, model, pageNumber,
+                var content = await RenderTemplatePage(templateEngine, settings, "tag", title, route, model, pageNumber,
                     tagPages);
                 await WriteTemplateRouteAsync(outputDirectory, route, content, cancellationToken);
                 var alias = pageNumber == 1 ? $"tags/{tag.Slug}.html" : $"tags/{tag.Slug}/{pageNumber}.html";
@@ -185,18 +210,13 @@ public sealed class SiteGenerator
             ["hasTags"] = post.Tags.Any(tag => Slug.Create(tag).Length > 0),
             ["tags"] = post.Tags.Select(tag => new Dictionary<string, object?>
             {
-                ["name"] = tag,
-                ["slug"] = Slug.Create(tag),
-                ["route"] = $"/tags/{Slug.Create(tag)}/"
+                ["name"] = tag, ["slug"] = Slug.Create(tag), ["route"] = $"/tags/{Slug.Create(tag)}/"
             }).Where(tag => tag["slug"] is string slug && slug.Length > 0).ToArray()
         };
 
     private static IReadOnlyDictionary<string, object?> ToTagModel(SiteTag tag) => new Dictionary<string, object?>
     {
-        ["name"] = tag.Name,
-        ["slug"] = tag.Slug,
-        ["count"] = tag.Count,
-        ["route"] = tag.Route
+        ["name"] = tag.Name, ["slug"] = tag.Slug, ["count"] = tag.Count, ["route"] = tag.Route
     };
 
     private static IReadOnlyDictionary<string, object?> CreatePagination(string rootRoute, int pageNumber,
@@ -216,7 +236,7 @@ public sealed class SiteGenerator
         };
     }
 
-    private static string RenderTemplatePage(
+    private static async Task<string> RenderTemplatePage(
         TemplateEngine engine,
         SiteSettings settings,
         string templateName,
@@ -238,13 +258,12 @@ public sealed class SiteGenerator
         foreach (var item in data) page[item.Key] = item.Value;
         var model = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase)
         {
-            ["site"] = settings.ToTemplateValues(),
-            ["page"] = page
+            ["site"] = settings.ToTemplateValues(), ["page"] = page
         };
         foreach (var item in page) model[item.Key] = item.Value;
-        var content = engine.Render(templateName, model);
+        var content = await engine.RenderAsync(templateName, model);
         model["content"] = content;
-        return engine.Render("_layout", model);
+        return await engine.RenderAsync("_layout", model);
     }
 
     private static CultureInfo GetDisplayCulture(string name)

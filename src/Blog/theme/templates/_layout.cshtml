@@ -1,0 +1,14 @@
+@model dynamic
+<!doctype html>
+<html lang="ja">
+<head>
+    @await Html.PartialAsync("_head", (object)Model)
+</head>
+<body>
+@await Html.PartialAsync("_header", (object)Model)
+<main class="container">
+    @Html.Raw(Model.content)
+</main>
+@await Html.PartialAsync("_footer", (object)Model)
+</body>
+</html>

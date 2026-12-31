@@ -1,0 +1,14 @@
+@model dynamic
+@if (Model.pagination != null)
+{
+    @if (Model.pagination.hasNewer)
+    {
+        <a href="@Model.pagination.newerUrl">Newer</a>
+    }
+
+    <span>@Model.pagination.pageNumber / @Model.pagination.totalPages</span>
+    @if (Model.pagination.hasOlder)
+    {
+        <a href="@Model.pagination.olderUrl">Older</a>
+    }
+}

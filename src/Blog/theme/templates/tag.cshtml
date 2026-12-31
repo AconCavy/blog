@@ -1,0 +1,19 @@
+@model dynamic
+<h1>@Model.tag.name</h1>
+<div class="post-list">
+    @if (Model.posts.Length > 0)
+    {
+        @foreach (var post in Model.posts)
+        {
+            @await Html.PartialAsync("_post-preview", (object)post)
+        }
+    }
+    else
+    {
+        <p>No posts found.</p>
+    }
+</div>
+@if (Model.pagination.totalPages > 1 && (Model.pagination.hasNewer || Model.pagination.hasOlder))
+{
+    <nav class="pagination" aria-label="Pagination">@await Html.PartialAsync("_pagination", (object)Model)</nav>
+}

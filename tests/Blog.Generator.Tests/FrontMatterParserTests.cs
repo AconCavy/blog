@@ -1,4 +1,5 @@
 ﻿using Blog.Generator;
+using Blog.Generator.Yaml;
 
 namespace Blog.Generator.Tests;
 
@@ -7,7 +8,8 @@ public sealed class FrontMatterParserTests
     [Test]
     public void ParseSeparatesMetadataFromContentAndParsesDatesAndLists()
     {
-        var document = FrontMatterParser.Parse("---\nTitle: Example\nPublished: 04/20/2024\nTags: [one, two]\n---\nBody text");
+        var document =
+            FrontMatterParser.Parse("---\nTitle: Example\nPublished: 04/20/2024\nTags: [one, two]\n---\nBody text");
 
         Assert.That(document.Values["Title"], Is.EqualTo("Example"));
         Assert.That(document.Content, Is.EqualTo("Body text"));

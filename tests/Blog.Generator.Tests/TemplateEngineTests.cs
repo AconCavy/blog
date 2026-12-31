@@ -1,48 +1,76 @@
-﻿using Blog.Generator;
+﻿using Blog.Generator.Templating;
 
 namespace Blog.Generator.Tests;
 
 public sealed class TemplateEngineTests
 {
     [Test]
-    public void RenderEncodesVariablesAndAllowsRawHtml()
+    public void RenderUsesCompiledRazorViewsWithEncodingAndExplicitRawHtml()
     {
-        using var directory = new TestDirectory();
-        directory.WriteFile("templates/page.html", "{{value}}|{{{value}}}|{{&value}}");
-        var engine = new TemplateEngine(System.IO.Path.Combine(directory.Path, "templates"));
-
-        var result = engine.Render("page", new Dictionary<string, object?> { ["value"] = "<b>" });
-
-        Assert.That(result, Is.EqualTo("&lt;b&gt;|<b>|<b>"));
-    }
-
-    [Test]
-    public void RenderSupportsListsTruthinessInversionDottedNamesAndPartials()
-    {
-        using var directory = new TestDirectory();
-        directory.WriteFile("templates/page.html", "{{site.name}}:{{#items}}{{.}},{{/items}}{{#enabled}}yes{{/enabled}}{{^missing}}empty{{/missing}}{{>part}}");
-        directory.WriteFile("templates/part.html", "{{site.name}}-partial");
-        var engine = new TemplateEngine(System.IO.Path.Combine(directory.Path, "templates"));
+        using var engine = new TemplateEngine(typeof(Blog.Program).Assembly);
         var model = new Dictionary<string, object?>
         {
-            ["site"] = new Dictionary<string, object?> { ["name"] = "demo" },
-            ["items"] = new[] { "one", "two" },
-            ["enabled"] = true
+            ["post"] = new Dictionary<string, object?>
+            {
+                ["title"] = "<title>",
+                ["published"] = "2026-01-02",
+                ["publishedDisplay"] = "January 2, 2026",
+                ["hasTags"] = true,
+                ["tags"] = new[]
+                {
+                    new Dictionary<string, object?> { ["name"] = "tag & one", ["route"] = "/tags/tag/" }
+                },
+                ["contentHtml"] = "<p><b>trusted</b></p>"
+            }
         };
 
-        var result = engine.Render("page", model);
+        var result = engine.Render("post", model);
 
-        Assert.That(result, Is.EqualTo("demo:one,two,yesemptydemo-partial"));
+        Assert.That(result, Does.Contain("<h1>&lt;title&gt;</h1>"));
+        Assert.That(result, Does.Contain("<a href=\"/tags/tag/\">tag &amp; one</a>"));
+        Assert.That(result, Does.Contain("<p><b>trusted</b></p>"));
     }
 
     [Test]
-    public void RenderReportsUnclosedSectionsAndMissingTemplates()
+    public void RenderSupportsCompiledRazorLoopsConditionsNestedModelsAndPartials()
     {
-        using var directory = new TestDirectory();
-        directory.WriteFile("templates/broken.html", "{{#items}}unfinished");
-        var engine = new TemplateEngine(System.IO.Path.Combine(directory.Path, "templates"));
+        using var engine = new TemplateEngine(typeof(Blog.Program).Assembly);
+        var model = new Dictionary<string, object?>
+        {
+            ["page"] = new Dictionary<string, object?> { ["title"] = "Home" },
+            ["posts"] = new[]
+            {
+                new Dictionary<string, object?>
+                {
+                    ["title"] = "First Post",
+                    ["route"] = "/posts/first/",
+                    ["published"] = "2026-01-02",
+                    ["publishedDisplay"] = "January 2, 2026",
+                    ["leadHtml"] = "",
+                    ["excerptHtml"] = "<p>First excerpt</p>",
+                    ["hasTags"] = false,
+                    ["tags"] = Array.Empty<object>()
+                }
+            },
+            ["pagination"] = new Dictionary<string, object?>
+            {
+                ["totalPages"] = 1, ["hasNewer"] = false, ["hasOlder"] = false
+            }
+        };
 
-        Assert.Throws<InvalidDataException>(() => engine.Render("broken", new Dictionary<string, object?>()));
+        var result = engine.Render("index", model);
+
+        Assert.That(result, Does.Contain("<h1>Home</h1>"));
+        Assert.That(result, Does.Contain("First Post"));
+        Assert.That(result, Does.Contain("<p>First excerpt</p>"));
+    }
+
+    [Test]
+    public void RenderReportsMissingCompiledViewsAndRejectsPathsOutsideTemplateDirectory()
+    {
+        using var engine = new TemplateEngine(typeof(Blog.Program).Assembly);
+
         Assert.Throws<FileNotFoundException>(() => engine.Render("missing", new Dictionary<string, object?>()));
+        Assert.Throws<InvalidOperationException>(() => engine.Render("../outside", new Dictionary<string, object?>()));
     }
 }

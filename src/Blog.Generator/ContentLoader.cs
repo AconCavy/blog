@@ -1,4 +1,6 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Text.Json;
+using System.Text.RegularExpressions;
+using Blog.Generator.Yaml;
 
 namespace Blog.Generator;
 
@@ -47,15 +49,23 @@ public static class ContentLoader
         var current = Path.GetDirectoryName(filePath);
         while (current is not null && current.StartsWith(postsDirectory, StringComparison.OrdinalIgnoreCase))
         {
-            var settingsPath = Path.Combine(current, "_directory.yml");
-            if (File.Exists(settingsPath) && Regex.IsMatch(File.ReadAllText(settingsPath),
-                    @"(?im)^\s*Excluded\s*:\s*true\s*(?:#.*)?$"))
+            var settingsPath = Path.Combine(current, "_directory.json");
+            if (File.Exists(settingsPath) && IsDirectoryExcluded(settingsPath))
                 return true;
             if (string.Equals(current, postsDirectory, StringComparison.OrdinalIgnoreCase)) break;
             current = Path.GetDirectoryName(current);
         }
 
         return false;
+    }
+
+    private static bool IsDirectoryExcluded(string settingsPath)
+    {
+        using var document = JsonDocument.Parse(File.ReadAllText(settingsPath));
+        return document.RootElement.ValueKind == JsonValueKind.Object &&
+               document.RootElement.EnumerateObject().Any(property =>
+                   string.Equals(property.Name, "Excluded", StringComparison.OrdinalIgnoreCase) &&
+                   property.Value.ValueKind == JsonValueKind.True);
     }
 }
 

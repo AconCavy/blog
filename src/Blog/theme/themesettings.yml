@@ -1,8 +1,0 @@
-IndexPageSize: 3
-TagPageSize: 10
-FeedSize: 10
-FeedRss: true
-FeedAtom: true
-DateTimeDisplayCulture: ja-JP
-DateFormat: D
-PreviewPort: 5080

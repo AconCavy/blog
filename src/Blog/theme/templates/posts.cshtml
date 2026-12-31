@@ -1,0 +1,21 @@
+@model dynamic
+<h1>@Model.page.title</h1>
+<div class="post-list">
+    @if (Model.years.Length > 0)
+    {
+        @foreach (var year in Model.years)
+        {
+            <section class="post-year">
+                <h2>@year.year</h2>
+                @foreach (var post in year.posts)
+                {
+                    @await Html.PartialAsync("_post-preview", (object)post)
+                }
+            </section>
+        }
+    }
+    else
+    {
+        <p>No posts found.</p>
+    }
+</div>
