@@ -2,14 +2,6 @@
 
 internal sealed partial class InternalParser
 {
-    private sealed class Bracket(LinkedListNode<MarkdownElement> node, int position, bool image)
-    {
-        public LinkedListNode<MarkdownElement> Node { get; } = node;
-        public int Position { get; } = position;
-        public bool Image { get; } = image;
-        public bool Active { get; set; } = true;
-    }
-
     private bool TryCloseBracket(ref int index)
     {
         if (_brackets.Count == 0) return false;
@@ -60,9 +52,14 @@ internal sealed partial class InternalParser
             ? new ImageElement(children, url, title)
             : new LinkElement(children, url, title);
         if (!bracket.Image)
+        {
             foreach (var previous in _brackets)
+            {
                 if (!previous.Image)
                     previous.Active = false;
+            }
+        }
+
         index = end;
         return true;
     }
@@ -167,5 +164,13 @@ internal sealed partial class InternalParser
     private void SkipLinkWhitespace(ref int index)
     {
         while (index < _source.Length && _source[index] is ' ' or '\t' or '\r' or '\n') index++;
+    }
+
+    private sealed class Bracket(LinkedListNode<MarkdownElement> node, int position, bool image)
+    {
+        public LinkedListNode<MarkdownElement> Node { get; } = node;
+        public int Position { get; } = position;
+        public bool Image { get; } = image;
+        public bool Active { get; set; } = true;
     }
 }

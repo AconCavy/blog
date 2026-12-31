@@ -4,13 +4,6 @@ namespace Blog.Markdown.Parsing.Blocks;
 
 internal sealed partial class BlockParser(MarkdownExtensions extensions, bool legacyCmarkHtmlComments)
 {
-    private readonly record struct Line(
-        string Text,
-        bool HasNewline,
-        bool CanSetext = true,
-        int SourceStart = -1,
-        int SourceEnd = -1);
-
     private readonly Dictionary<string, (string Url, string? Title)> _references = new(StringComparer.Ordinal);
     private string _source = string.Empty;
 
@@ -220,4 +213,11 @@ internal sealed partial class BlockParser(MarkdownExtensions extensions, bool le
 
         return result.ToString();
     }
+
+    private readonly record struct Line(
+        string Text,
+        bool HasNewline,
+        bool CanSetext = true,
+        int SourceStart = -1,
+        int SourceEnd = -1);
 }

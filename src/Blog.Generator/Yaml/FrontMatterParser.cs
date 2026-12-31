@@ -10,13 +10,17 @@ public static class FrontMatterParser
         var normalized = source.Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n');
         var lines = normalized.Split('\n');
         if (lines.Length == 0 || !string.Equals(lines[0].Trim(), "---", StringComparison.Ordinal))
+        {
             return new FrontMatterDocument(new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase),
                 normalized);
+        }
 
         var closingLine = Array.FindIndex(lines, 1, line => line.Trim() is "---" or "...");
         if (closingLine < 0)
+        {
             return new FrontMatterDocument(new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase),
                 normalized);
+        }
 
         var parsed = SimpleYaml.Parse(string.Join('\n', lines.Skip(1).Take(closingLine - 1)));
         var values = parsed.ToDictionary(item => item.Key, item => item.Value switch

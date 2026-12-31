@@ -1,6 +1,4 @@
-﻿using Blog.Markdown;
-
-namespace Blog.Markdown.Tests;
+﻿namespace Blog.Markdown.Tests;
 
 public sealed class MarkdownTests
 {

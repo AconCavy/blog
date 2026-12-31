@@ -37,7 +37,8 @@ internal sealed partial class BlockParser
                 if (matchOffset >= 0)
                 {
                     var start = searchOffset + matchOffset;
-                    sourceRange = new Range(sourceLine.SourceStart + start, sourceLine.SourceStart + start + value.Length);
+                    sourceRange = new Range(sourceLine.SourceStart + start,
+                        sourceLine.SourceStart + start + value.Length);
                     searchOffset = start + value.Length;
                 }
             }
@@ -132,8 +133,10 @@ internal sealed partial class BlockParser
         var end = part.Length - (hasRightColon ? 1 : 0);
         if (start >= end) return false;
         for (var i = start; i < end; i++)
+        {
             if (part[i] != '-')
                 return false;
+        }
 
         alignment = (hasLeftColon, hasRightColon) switch
         {

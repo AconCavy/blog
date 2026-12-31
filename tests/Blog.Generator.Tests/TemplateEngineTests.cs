@@ -46,15 +46,16 @@ public sealed class TemplateEngineTests
         using var engine = new TemplateEngine(typeof(TemplateEngineTests).Assembly);
         var model = new Dictionary<string, object?>
         {
-            ["page"] = new Dictionary<string, object?>
-            {
-                ["title"] = "Home",
-                ["description"] = "Test description",
-                ["canonicalUrl"] = "https://example.test/",
-                ["socialImageUrl"] = "https://example.test/image.png",
-                ["ogType"] = "website",
-                ["isArticle"] = false
-            },
+            ["page"] =
+                new Dictionary<string, object?>
+                {
+                    ["title"] = "Home",
+                    ["description"] = "Test description",
+                    ["canonicalUrl"] = "https://example.test/",
+                    ["socialImageUrl"] = "https://example.test/image.png",
+                    ["ogType"] = "website",
+                    ["isArticle"] = false
+                },
             ["posts"] = new[]
             {
                 new Dictionary<string, object?>
@@ -71,11 +72,16 @@ public sealed class TemplateEngineTests
             },
             ["tags"] = new[]
             {
-                new Dictionary<string, object?> { ["name"] = "sample", ["count"] = 1, ["route"] = "/tags/sample/" }
+                new Dictionary<string, object?>
+                {
+                    ["name"] = "sample", ["count"] = 1, ["route"] = "/tags/sample/"
+                }
             },
             ["pagination"] = new Dictionary<string, object?>
             {
-                ["totalPages"] = 1, ["hasNewer"] = false, ["hasOlder"] = false
+                ["totalPages"] = 1,
+                ["hasNewer"] = false,
+                ["hasOlder"] = false
             }
         };
 

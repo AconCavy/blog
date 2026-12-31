@@ -67,6 +67,6 @@ internal sealed partial class BlockParser
             return true;
         }
 
-        return HtmlBlockTag.IsMatch(text) || (!interrupting && HtmlCompleteTag.IsMatch(text));
+        return HtmlBlockTag.IsMatch(text) || !interrupting && HtmlCompleteTag.IsMatch(text);
     }
 }

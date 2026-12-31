@@ -3,7 +3,6 @@ using System.Dynamic;
 using System.Globalization;
 using System.Reflection;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
@@ -22,9 +21,9 @@ public sealed class TemplateEngine : IDisposable, IAsyncDisposable
 {
     private const string TemplateVirtualRoot = "/theme/templates";
     private readonly WebApplication _application;
-    private readonly IRazorViewEngine _viewEngine;
     private readonly IModelMetadataProvider _metadataProvider;
     private readonly ITempDataProvider _tempDataProvider;
+    private readonly IRazorViewEngine _viewEngine;
 
     public TemplateEngine(Assembly templateAssembly, Type[]? updatedTypes = null)
     {
@@ -50,6 +49,10 @@ public sealed class TemplateEngine : IDisposable, IAsyncDisposable
         _tempDataProvider = _application.Services.GetRequiredService<ITempDataProvider>();
     }
 
+    public ValueTask DisposeAsync() => _application.DisposeAsync();
+
+    public void Dispose() => DisposeAsync().AsTask().GetAwaiter().GetResult();
+
     public string Render(string templateName, IReadOnlyDictionary<string, object?> model) =>
         RenderAsync(templateName, model).GetAwaiter().GetResult();
 
@@ -57,11 +60,13 @@ public sealed class TemplateEngine : IDisposable, IAsyncDisposable
     {
         ArgumentNullException.ThrowIfNull(model);
         var viewPath = GetViewPath(templateName);
-        var result = _viewEngine.GetView(executingFilePath: null, viewPath, isMainPage: true);
+        var result = _viewEngine.GetView(null, viewPath, true);
         if (!result.Success || result.View is null)
+        {
             throw new FileNotFoundException(
                 $"Razor template was not found in the compiled application views: {templateName}. " +
                 $"Searched: {string.Join(", ", result.SearchedLocations ?? [])}", viewPath);
+        }
 
         var httpContext = new DefaultHttpContext { RequestServices = _application.Services };
         var actionContext = new ActionContext(httpContext, new RouteData(), new ActionDescriptor());
@@ -76,10 +81,6 @@ public sealed class TemplateEngine : IDisposable, IAsyncDisposable
         await result.View.RenderAsync(viewContext);
         return output.ToString();
     }
-
-    public void Dispose() => DisposeAsync().AsTask().GetAwaiter().GetResult();
-
-    public ValueTask DisposeAsync() => _application.DisposeAsync();
 
     private static string GetViewPath(string templateName)
     {
@@ -106,7 +107,7 @@ public sealed class TemplateEngine : IDisposable, IAsyncDisposable
                 continue;
 
             var updateCache = featureProvider.GetType().GetMethod("UpdateCache",
-                BindingFlags.Instance | BindingFlags.Public, binder: null, [typeof(Type[])], modifiers: null);
+                BindingFlags.Instance | BindingFlags.Public, null, [typeof(Type[])], null);
             updateCache?.Invoke(featureProvider, [updatedTypes]);
         }
     }
@@ -131,8 +132,11 @@ public sealed class TemplateEngine : IDisposable, IAsyncDisposable
         {
             IDictionary<string, object?> result = new ExpandoObject();
             foreach (DictionaryEntry item in untypedDictionary)
+            {
                 if (item.Key is string key)
                     result[key] = ConvertModel(item.Value);
+            }
+
             return result;
         }
 

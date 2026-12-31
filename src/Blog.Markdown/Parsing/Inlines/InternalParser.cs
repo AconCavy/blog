@@ -4,18 +4,18 @@ namespace Blog.Markdown.Parsing.Inlines;
 
 internal sealed partial class InternalParser
 {
+    private readonly bool _allowMalformedHtmlComments;
+    private readonly List<Bracket> _brackets = [];
+    private readonly List<Delimiter> _delimiters = [];
+    private readonly MarkdownExtensions _extensions;
+    private readonly LinkedList<MarkdownElement> _nodes = new();
+    private readonly Dictionary<string, (string Url, string? Title)> _references = new(StringComparer.Ordinal);
     private readonly string _source;
     private readonly int _sourceOffset;
-    private readonly MarkdownExtensions _extensions;
-    private readonly bool _allowMalformedHtmlComments;
-    private readonly Dictionary<string, (string Url, string? Title)> _references = new(StringComparer.Ordinal);
-    private readonly LinkedList<MarkdownElement> _nodes = new();
-    private readonly List<Delimiter> _delimiters = [];
-    private readonly List<Bracket> _brackets = [];
     private readonly StringBuilder _text = new();
-    private int _textSourceStart = -1;
-    private int _textSourceEnd = -1;
     private bool _textHasSourceMapping = true;
+    private int _textSourceEnd = -1;
+    private int _textSourceStart = -1;
 
     public InternalParser(string source, MarkdownExtensions extensions,
         IReadOnlyDictionary<string, (string Url, string? Title)>? references,
@@ -129,8 +129,10 @@ internal sealed partial class InternalParser
         FlushText();
         _nodes.AddLast(new LinkElement([Text(label)], url));
         foreach (var bracket in _brackets)
+        {
             if (!bracket.Image)
                 bracket.Active = false;
+        }
     }
 
     private static TextElement Text(string text) => new(text);

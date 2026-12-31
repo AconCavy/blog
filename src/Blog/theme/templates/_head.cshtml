@@ -1,7 +1,8 @@
 @model dynamic
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://img.shields.io data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="@Model.page.description">
 <title>@Model.page.pageTitle</title>
 <link rel="canonical" href="@Model.page.canonicalUrl">
@@ -25,6 +26,7 @@
     {
         <meta property="article:modified_time" content="@Model.post.updated">
     }
+
     @foreach (var tag in Model.post.tags)
     {
         <meta property="article:tag" content="@tag.name">

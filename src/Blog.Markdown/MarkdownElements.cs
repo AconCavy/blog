@@ -52,10 +52,8 @@ public abstract record MarkdownElement
 public abstract record MarkdownLiteralElement : MarkdownElement
 {
     protected MarkdownLiteralElement(MarkdownElementType type, string? literal, Range? sourceRange = null)
-        : base(type, sourceRange: sourceRange)
-    {
+        : base(type, sourceRange: sourceRange) =>
         Literal = literal;
-    }
 
     public string? Literal { get; init; }
 }
@@ -71,10 +69,8 @@ public sealed record ParagraphElement : MarkdownElement
 public sealed record HeadingElement : MarkdownElement
 {
     public HeadingElement(IReadOnlyList<MarkdownElement> children, int level, Range? sourceRange = null)
-        : base(MarkdownElementType.Heading, children, sourceRange)
-    {
+        : base(MarkdownElementType.Heading, children, sourceRange) =>
         Level = level;
-    }
 
     public int Level { get; init; }
 }
@@ -85,10 +81,8 @@ public sealed record ThematicBreakElement(Range? SourceRange = null)
 public sealed record CodeBlockElement : MarkdownLiteralElement
 {
     public CodeBlockElement(string? literal = null, string? info = null, Range? sourceRange = null)
-        : base(MarkdownElementType.CodeBlock, literal, sourceRange)
-    {
+        : base(MarkdownElementType.CodeBlock, literal, sourceRange) =>
         Info = info;
-    }
 
     public string? Info { get; init; }
 }
@@ -137,10 +131,8 @@ public sealed record ListItemElement : MarkdownElement
 public sealed record TableElement : MarkdownElement
 {
     public TableElement(IReadOnlyList<MarkdownElement> rows, IReadOnlyList<MarkdownAlignment>? alignments = null,
-        Range? sourceRange = null) : base(MarkdownElementType.Table, rows, sourceRange)
-    {
+        Range? sourceRange = null) : base(MarkdownElementType.Table, rows, sourceRange) =>
         Alignments = alignments;
-    }
 
     public IReadOnlyList<MarkdownAlignment>? Alignments { get; init; }
 }

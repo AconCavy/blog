@@ -1,5 +1,4 @@
-﻿using Blog.Generator;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 
 namespace Blog.Generator.Tests;
 
@@ -19,8 +18,8 @@ public sealed class SiteSettingsTests
         Assert.That(settings.IndexPageSize, Is.EqualTo(2));
         Assert.That(settings.TagPageSize, Is.EqualTo(7));
         Assert.That(settings.Values["ThemeValue"], Is.EqualTo("from-theme"));
-        Assert.That(settings.InputPath, Is.EqualTo(System.IO.Path.Combine(directory.Path, "content")));
-        Assert.That(settings.OutputPath, Is.EqualTo(System.IO.Path.Combine(directory.Path, "generated")));
+        Assert.That(settings.InputPath, Is.EqualTo(Path.Combine(directory.Path, "content")));
+        Assert.That(settings.OutputPath, Is.EqualTo(Path.Combine(directory.Path, "generated")));
         Assert.That(settings.SiteTitle, Is.EqualTo("My Site"));
     }
 
@@ -32,7 +31,7 @@ public sealed class SiteSettingsTests
             directory.WriteFile("settings.json", """{"Site":{"OutputPath":"output","PreviewPort":5080}}""");
         var settings = SiteSettings.Load(settingsPath).WithOverrides("override-output", 5090);
 
-        Assert.That(settings.OutputPath, Is.EqualTo(System.IO.Path.GetFullPath("override-output")));
+        Assert.That(settings.OutputPath, Is.EqualTo(Path.GetFullPath("override-output")));
         Assert.That(settings.PreviewPort, Is.EqualTo(5090));
     }
 
@@ -51,7 +50,7 @@ public sealed class SiteSettingsTests
             })
             .Build();
 
-        var settings = SiteSettings.Load(configuration, System.IO.Path.Combine(directory.Path, "settings.json"));
+        var settings = SiteSettings.Load(configuration, Path.Combine(directory.Path, "settings.json"));
 
         Assert.That(settings.BaseUrl, Is.EqualTo("http://example.test"));
         Assert.That(settings.IndexPageSize, Is.EqualTo(4));

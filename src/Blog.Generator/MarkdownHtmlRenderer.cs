@@ -20,7 +20,7 @@ public sealed class MarkdownHtmlRenderer
         ArgumentNullException.ThrowIfNull(document);
         options ??= new MarkdownHtmlRendererOptions();
         var output = new StringBuilder();
-        foreach (var block in document.Blocks) RenderBlock(output, block, document, options, tightList: false);
+        foreach (var block in document.Blocks) RenderBlock(output, block, document, options, false);
         return output.ToString();
     }
 
@@ -50,7 +50,7 @@ public sealed class MarkdownHtmlRenderer
                 break;
             case MarkdownElementType.BlockQuote:
                 output.Append("<blockquote>\n");
-                foreach (var child in element.Children) RenderBlock(output, child, document, options, tightList: false);
+                foreach (var child in element.Children) RenderBlock(output, child, document, options, false);
                 output.Append("</blockquote>\n");
                 break;
             case MarkdownElementType.List:
@@ -63,7 +63,7 @@ public sealed class MarkdownHtmlRenderer
                 RenderTable(output, element, document, options);
                 break;
             case MarkdownElementType.TableRow:
-                foreach (var child in element.Children) RenderBlock(output, child, document, options, tightList: false);
+                foreach (var child in element.Children) RenderBlock(output, child, document, options, false);
                 break;
             case MarkdownElementType.TableCell:
                 RenderInlines(output, element.Children, document, options);
@@ -129,7 +129,7 @@ public sealed class MarkdownHtmlRenderer
             else
             {
                 if (output[^1] != '\n') output.Append('\n');
-                RenderBlock(output, child, document, options, tightList: false);
+                RenderBlock(output, child, document, options, false);
             }
         }
 
@@ -145,7 +145,7 @@ public sealed class MarkdownHtmlRenderer
         if (rows.Count > 0)
         {
             output.Append("<thead>\n");
-            RenderTableRow(output, rows[0], tableElement.Alignments, document, options, header: true);
+            RenderTableRow(output, rows[0], tableElement.Alignments, document, options, true);
             output.Append("</thead>\n");
         }
 
@@ -153,7 +153,7 @@ public sealed class MarkdownHtmlRenderer
         {
             output.Append("<tbody>\n");
             for (var index = 1; index < rows.Count; index++)
-                RenderTableRow(output, rows[index], tableElement.Alignments, document, options, header: false);
+                RenderTableRow(output, rows[index], tableElement.Alignments, document, options, false);
             output.Append("</tbody>\n");
         }
 
@@ -206,8 +206,11 @@ public sealed class MarkdownHtmlRenderer
                     if (ignoreStrongWrapper)
                         RenderInlines(output, inline.Children, document, options, ignoreStrongWrapper: true);
                     else
+                    {
                         RenderWrapped(output, "strong", inline.Children, document, options,
                             options.CollapseNestedStrong);
+                    }
+
                     break;
                 case MarkdownElementType.Strikethrough:
                     RenderWrapped(output, "del", inline.Children, document, options);

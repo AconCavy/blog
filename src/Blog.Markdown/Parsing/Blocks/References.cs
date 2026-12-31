@@ -48,8 +48,11 @@ internal sealed partial class BlockParser
         if (label.Length == 0 || !match.Groups[2].Success && !ValidDestination(url)) return false;
         string? title = null;
         for (var group = 4; group <= 6; group++)
+        {
             if (match.Groups[group].Success)
                 title = Decode(match.Groups[group].Value);
+        }
+
         if (title is null && i + consumed < lines.Count)
         {
             var titleText = new StringBuilder();
@@ -66,8 +69,11 @@ internal sealed partial class BlockParser
                     var next = ReferenceTitle.Match(titleText.ToString());
                     if (!next.Success) continue;
                     for (var group = 1; group <= 3; group++)
+                    {
                         if (next.Groups[group].Success)
                             title = Decode(next.Groups[group].Value);
+                    }
+
                     consumed += titleLines;
                     break;
                 }

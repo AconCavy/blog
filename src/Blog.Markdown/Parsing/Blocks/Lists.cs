@@ -4,15 +4,6 @@ namespace Blog.Markdown.Parsing.Blocks;
 
 internal sealed partial class BlockParser
 {
-    private readonly record struct ListMarker(
-        bool Ordered,
-        char Delimiter,
-        int Start,
-        int Indent,
-        int ContentIndent,
-        string Content
-    );
-
     [GeneratedRegex(@"^( {0,3})(?:([*+-])|([0-9]{1,9})([.)]))(?=$|[ \t])", RegexOptions.Compiled)]
     private static partial Regex Marker { get; }
 
@@ -134,4 +125,13 @@ internal sealed partial class BlockParser
 
     private static bool SameList(ListMarker first, ListMarker next) =>
         first.Ordered == next.Ordered && first.Delimiter == next.Delimiter;
+
+    private readonly record struct ListMarker(
+        bool Ordered,
+        char Delimiter,
+        int Start,
+        int Indent,
+        int ContentIndent,
+        string Content
+    );
 }

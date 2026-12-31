@@ -60,7 +60,7 @@ public sealed record SiteSettings
 
         var settingsDirectory = Path.GetDirectoryName(fullSettingsPath)!;
         var siteConfiguration = new ConfigurationBuilder()
-            .AddJsonFile(fullSettingsPath, optional: false, reloadOnChange: false)
+            .AddJsonFile(fullSettingsPath, false, false)
             .AddEnvironmentVariables("Blog_")
             .Build();
         using var siteConfigurationLifetime = siteConfiguration as IDisposable;
@@ -70,9 +70,9 @@ public sealed record SiteSettings
 
         var configurationBuilder = new ConfigurationBuilder();
         if (File.Exists(themeSettingsPath))
-            configurationBuilder.AddJsonFile(themeSettingsPath, optional: true, reloadOnChange: false);
+            configurationBuilder.AddJsonFile(themeSettingsPath, true, false);
         var configuration = configurationBuilder
-            .AddJsonFile(fullSettingsPath, optional: false, reloadOnChange: false)
+            .AddJsonFile(fullSettingsPath, false, false)
             .AddEnvironmentVariables("Blog_")
             .Build();
         using var configurationLifetime = configuration as IDisposable;
@@ -137,8 +137,10 @@ public sealed record SiteSettings
         if (children.Length == 0) return section.Value;
 
         if (children.All(child => int.TryParse(child.Key, NumberStyles.None, CultureInfo.InvariantCulture, out _)))
+        {
             return children.OrderBy(child => int.Parse(child.Key, CultureInfo.InvariantCulture))
                 .Select(ReadValue).ToArray();
+        }
 
         return children.ToDictionary(child => child.Key, ReadValue, StringComparer.OrdinalIgnoreCase);
     }
@@ -148,8 +150,11 @@ public sealed record SiteSettings
         var scheme = useHttps ? Uri.UriSchemeHttps : Uri.UriSchemeHttp;
         var authority = host.Trim().TrimEnd('/');
         if (Uri.TryCreate(authority, UriKind.Absolute, out var existing))
+        {
             return new UriBuilder(existing) { Scheme = scheme, Port = existing.IsDefaultPort ? -1 : existing.Port }.Uri
                 .ToString().TrimEnd('/');
+        }
+
         return $"{scheme}://{authority}";
     }
 

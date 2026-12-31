@@ -4,22 +4,6 @@ namespace Blog.Markdown.Parsing.Inlines;
 
 internal sealed partial class InternalParser
 {
-    private sealed class Delimiter(
-        LinkedListNode<MarkdownElement> node,
-        char character,
-        int count,
-        bool canOpen,
-        bool canClose,
-        int position)
-    {
-        public LinkedListNode<MarkdownElement> Node { get; } = node;
-        public char Character { get; } = character;
-        public int Count { get; set; } = count;
-        public bool CanOpen { get; } = canOpen;
-        public bool CanClose { get; } = canClose;
-        public int Position { get; } = position;
-    }
-
     private void ReadDelimiter(ref int index)
     {
         var start = index;
@@ -83,7 +67,9 @@ internal sealed partial class InternalParser
 
                 MarkdownElement element = closer.Character == '~'
                     ? new StrikethroughElement(children)
-                    : use == 2 ? new StrongElement(children) : new EmphasisElement(children);
+                    : use == 2
+                        ? new StrongElement(children)
+                        : new EmphasisElement(children);
                 _nodes.AddBefore(closer.Node, element);
                 opening.Count -= use;
                 closer.Count -= use;
@@ -128,5 +114,21 @@ internal sealed partial class InternalParser
             or UnicodeCategory.FinalQuotePunctuation or UnicodeCategory.OtherPunctuation or
             UnicodeCategory.MathSymbol or UnicodeCategory.CurrencySymbol or UnicodeCategory.ModifierSymbol
             or UnicodeCategory.OtherSymbol;
+    }
+
+    private sealed class Delimiter(
+        LinkedListNode<MarkdownElement> node,
+        char character,
+        int count,
+        bool canOpen,
+        bool canClose,
+        int position)
+    {
+        public LinkedListNode<MarkdownElement> Node { get; } = node;
+        public char Character { get; } = character;
+        public int Count { get; set; } = count;
+        public bool CanOpen { get; } = canOpen;
+        public bool CanClose { get; } = canClose;
+        public int Position { get; } = position;
     }
 }

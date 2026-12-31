@@ -7,7 +7,7 @@ internal static class InlineMarkdownParser
     {
         ArgumentNullException.ThrowIfNull(source);
         return new InternalParser(source.Replace('\0', '\uFFFD'), extensions, references,
-            allowMalformedHtmlComments: false, sourceOffset).Parse();
+            false, sourceOffset).Parse();
     }
 
     internal static IReadOnlyList<MarkdownElement> ParseLegacyCmark(string source, MarkdownExtensions extensions,
@@ -15,7 +15,7 @@ internal static class InlineMarkdownParser
     {
         ArgumentNullException.ThrowIfNull(source);
         return new InternalParser(source.Replace('\0', '\uFFFD'), extensions, references,
-            allowMalformedHtmlComments: true, sourceOffset).Parse();
+            true, sourceOffset).Parse();
     }
 
     internal static string NormalizeReference(string label) => InternalParser.NormalizeReference(label);

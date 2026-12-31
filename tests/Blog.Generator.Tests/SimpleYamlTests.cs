@@ -1,5 +1,4 @@
-﻿using Blog.Generator;
-using Blog.Generator.Yaml;
+﻿using Blog.Generator.Yaml;
 
 namespace Blog.Generator.Tests;
 

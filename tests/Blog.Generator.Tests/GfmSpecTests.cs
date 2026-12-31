@@ -51,14 +51,12 @@ public sealed class GfmSpecTests
         bool tagFilter)
     {
         var document =
-            MarkdownParser.Parse(markdown, new MarkdownParserOptions(extensions, LegacyCmarkHtmlComments: true));
+            MarkdownParser.Parse(markdown, new MarkdownParserOptions(extensions, true));
         var html = new MarkdownHtmlRenderer().Render(document,
-            new MarkdownHtmlRendererOptions(TagFilter: tagFilter, CollapseNestedStrong: true));
+            new MarkdownHtmlRendererOptions(tagFilter, CollapseNestedStrong: true));
 
         Assert.That(html, Is.EqualTo(expectedHtml));
     }
-
-    private sealed record PublicExample(int Number, string Section, string Extension, string Markdown, string Html);
 
     private static PublicExample[] ReadPublicExamples()
     {
@@ -95,7 +93,7 @@ public sealed class GfmSpecTests
         bool tagFilter)
     {
         var document = MarkdownParser.Parse(markdown, new MarkdownParserOptions(extensions));
-        var html = new MarkdownHtmlRenderer().Render(document, new MarkdownHtmlRendererOptions(TagFilter: tagFilter));
+        var html = new MarkdownHtmlRenderer().Render(document, new MarkdownHtmlRendererOptions(tagFilter));
 
         Assert.That(html, Is.EqualTo(expectedHtml));
     }
@@ -176,4 +174,6 @@ public sealed class GfmSpecTests
 
         Assert.That(html, Is.EqualTo(expectedHtml));
     }
+
+    private sealed record PublicExample(int Number, string Section, string Extension, string Markdown, string Html);
 }

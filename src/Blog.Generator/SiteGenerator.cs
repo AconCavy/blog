@@ -47,8 +47,10 @@ public sealed class SiteGenerator
         var outputDirectory = Path.GetFullPath(settings.OutputPath);
         var themeDirectory = Path.GetFullPath(settings.ThemeDirectory);
         if (IsSameOrChild(outputDirectory, inputDirectory) || IsSameOrChild(outputDirectory, themeDirectory))
+        {
             throw new InvalidOperationException(
                 "The output directory must not be the input or theme directory, or one of their children.");
+        }
 
         var culture = GetDisplayCulture(settings.DateTimeDisplayCulture);
         var posts = ContentLoader.LoadPosts(inputDirectory)
@@ -59,7 +61,7 @@ public sealed class SiteGenerator
         var tags = BuildTemplateTags(posts);
         var siteRoutes = new List<(string Route, DateTimeOffset? Updated)>();
 
-        if (Directory.Exists(outputDirectory)) Directory.Delete(outputDirectory, recursive: true);
+        if (Directory.Exists(outputDirectory)) Directory.Delete(outputDirectory, true);
         Directory.CreateDirectory(outputDirectory);
         await CopyTemplateDirectoryAsync(settings.ThemeInputPath, outputDirectory, cancellationToken);
         await CopyTemplateDirectoryAsync(Path.Combine(inputDirectory, "posts", "assets"),
@@ -224,13 +226,18 @@ public sealed class SiteGenerator
             ["hasTags"] = post.Tags.Any(tag => Slug.Create(tag).Length > 0),
             ["tags"] = post.Tags.Select(tag => new Dictionary<string, object?>
             {
-                ["name"] = tag, ["slug"] = Slug.Create(tag), ["route"] = $"/tags/{Slug.Create(tag)}/"
+                ["name"] = tag,
+                ["slug"] = Slug.Create(tag),
+                ["route"] = $"/tags/{Slug.Create(tag)}/"
             }).Where(tag => tag["slug"] is string slug && slug.Length > 0).ToArray()
         };
 
     private static IReadOnlyDictionary<string, object?> ToTagModel(SiteTag tag) => new Dictionary<string, object?>
     {
-        ["name"] = tag.Name, ["slug"] = tag.Slug, ["count"] = tag.Count, ["route"] = tag.Route
+        ["name"] = tag.Name,
+        ["slug"] = tag.Slug,
+        ["count"] = tag.Count,
+        ["route"] = tag.Route
     };
 
     private static IReadOnlyDictionary<string, object?> CreatePagination(string rootRoute, int pageNumber,
@@ -278,7 +285,8 @@ public sealed class SiteGenerator
         foreach (var item in data) page[item.Key] = item.Value;
         var model = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase)
         {
-            ["site"] = settings.ToTemplateValues(), ["page"] = page
+            ["site"] = settings.ToTemplateValues(),
+            ["page"] = page
         };
         foreach (var item in page) model[item.Key] = item.Value;
         var content = await engine.RenderAsync(templateName, model);
@@ -359,7 +367,7 @@ public sealed class SiteGenerator
         var siteUri = new Uri(settings.BaseUrl.TrimEnd('/') + "/");
         var urls = routes.Select(route => (route.Route, route.Updated))
             .Concat(
-                posts.Select(post => (Route: post.Route, Updated: (DateTimeOffset?)(post.Updated ?? post.Published))))
+                posts.Select(post => (post.Route, Updated: (DateTimeOffset?)(post.Updated ?? post.Published))))
             .DistinctBy(item => item.Route)
             .Select(item => new XElement(sitemap + "url",
                 new XElement(sitemap + "loc", new Uri(siteUri, item.Route.TrimStart('/')).ToString()),
@@ -383,7 +391,7 @@ public sealed class SiteGenerator
     {
         var destination = Path.Combine(outputDirectory, relativePath.Replace('/', Path.DirectorySeparatorChar));
         Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-        await File.WriteAllTextAsync(destination, content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
+        await File.WriteAllTextAsync(destination, content, new UTF8Encoding(false),
             cancellationToken);
     }
 

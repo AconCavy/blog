@@ -167,7 +167,8 @@ theme/
 
 生成器はページ内容をページテンプレートで描画し、その結果を`Model.content`として`_layout.cshtml`へ渡します。Razorテンプレートは
 ホストアプリケーションのRazor SDKでビルド時にコンパイルし、そのアセンブリを`SiteGenerator`または`GeneratorCommand`へ渡します。
-`Blog.Generator`はアプリケーション固有のテンプレート資材を含まず、渡されたアセンブリ内のビューを描画します。任意の外部テーマディレクトリに置いた`.cshtml`
+`Blog.Generator`はアプリケーション固有のテンプレート資材を含まず、渡されたアセンブリ内のビューを描画します。任意の外部テーマディレクトリに置いた
+`.cshtml`
 はテンプレートとして実行されません。`ThemePath`は`themesettings.json`と`input/`の静的ファイルを指定します。
 `Blog.Generator`はASP.NET Core共有フレームワークを使いますが、テンプレート描画のためにHTTPサーバーを起動することはありません。
 `theme/input/`以下は出力先のルートへ再帰的にコピーされます。出力先は入力ディレクトリまたはテーマディレクトリ自身、およびその配下にはできません。既存の出力先を削除して作り直すため、出力先の指定には注意してください。
@@ -190,10 +191,14 @@ Razorは通常の式出力をHTMLエスケープします。Markdownから生成
 
 - `Model.site`: 設定項目と派生値。`InputPath`、`OutputPath`、`ThemePath`、`ThemeInputPath`、`Host`、`LinksUseHttps`、`BaseUrl`、
   `SiteTitle`、`Description`、`Copyright`、ページ件数、フィード設定、日付設定、`PreviewPort`など。
-- `Model.page`: `title`、`pageTitle`（`SiteTitle - title`）、`route`、`canonicalUrl`、`socialImageUrl`、`description`、`ogType`、`isArticle`、`kind`、`pageNumber`、`totalPages`。
+- `Model.page`: `title`、`pageTitle`（`SiteTitle - title`）、`route`、`canonicalUrl`、`socialImageUrl`、`description`、`ogType`、
+  `isArticle`、`kind`、`pageNumber`、`totalPages`。
 - `Model.content`: ページテンプレート描画後のHTML。共通レイアウト内では`@Html.Raw(Model.content)`のように出力します。
 
-共通headはページのcanonical URL、description、Open Graph、Twitter Cardのメタデータと、現在のテーマ資産に合わせたContent Security Policyを出力します。記事ページは`article`型となり、公開日・更新日・タグも追加されます。ソーシャル画像はテーマ入力の`assets/images/icon.webp`を使い、記事の`Lead`があれば説明文に、なければ本文最初の段落をプレーンテキスト化して使います。CSPのmeta指定では`frame-ancestors`など適用できないディレクティブがあるため、必要な場合はホスティング側のHTTPレスポンスヘッダーにも設定してください。
+共通headはページのcanonical URL、description、Open Graph、Twitter Cardのメタデータと、現在のテーマ資産に合わせたContent
+Security Policyを出力します。記事ページは`article`型となり、公開日・更新日・タグも追加されます。ソーシャル画像はテーマ入力の
+`assets/images/icon.webp`を使い、記事の`Lead`があれば説明文に、なければ本文最初の段落をプレーンテキスト化して使います。CSPのmeta指定では
+`frame-ancestors`など適用できないディレクティブがあるため、必要な場合はホスティング側のHTTPレスポンスヘッダーにも設定してください。
 
 ページごとに追加される主な値:
 

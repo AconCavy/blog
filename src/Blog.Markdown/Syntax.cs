@@ -38,7 +38,7 @@ public sealed record MarkdownDocument(string Source, IReadOnlyList<MarkdownEleme
     {
         ArgumentNullException.ThrowIfNull(element);
         if (element is MarkdownLiteralElement { Literal: not null } literal) return literal.Literal.AsSpan();
-        return element.SourceRange is { } ? GetSourceSpan(element) : ReadOnlySpan<char>.Empty;
+        return element.SourceRange is not null ? GetSourceSpan(element) : ReadOnlySpan<char>.Empty;
     }
 
     public string GetText(MarkdownElement element) => GetTextSpan(element).ToString();

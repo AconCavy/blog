@@ -33,7 +33,7 @@ public sealed class PreviewServer
 
         using var fileProvider = new PhysicalFileProvider(root);
         using var app = builder.Build();
-        app.Use(async (HttpContext context, RequestDelegate next) =>
+        app.Use(async (context, next) =>
         {
             var candidate = ResolveCandidatePath(root, context.Request.Path.Value ?? "/");
             if (candidate is null)

@@ -5,10 +5,10 @@ namespace Blog.Generator.Commands;
 
 public sealed class GeneratorCommand
 {
-    private readonly Assembly _templateAssembly;
     private readonly string _defaultSettingsPath;
-    private readonly TextWriter _output;
     private readonly TextWriter _error;
+    private readonly TextWriter _output;
+    private readonly Assembly _templateAssembly;
 
     public GeneratorCommand(Assembly templateAssembly, string defaultSettingsPath, TextWriter? output = null,
         TextWriter? error = null)

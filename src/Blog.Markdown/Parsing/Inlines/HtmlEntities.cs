@@ -7,6 +7,8 @@ namespace Blog.Markdown.Parsing.Inlines;
 
 internal sealed partial class InternalParser
 {
+    private static readonly Lazy<Dictionary<string, string>> NamedEntities = new(LoadNamedEntities);
+
     [GeneratedRegex(@"\G&(?:#[xX][0-9a-fA-F]{1,6}|#[0-9]{1,7}|[a-zA-Z][a-zA-Z0-9]{1,31});", RegexOptions.Compiled)]
     private static partial Regex Entity { get; }
 
@@ -35,8 +37,6 @@ internal sealed partial class InternalParser
 
     [GeneratedRegex(@"\s+", RegexOptions.Compiled)]
     private static partial Regex Whitespace { get; }
-
-    private static readonly Lazy<Dictionary<string, string>> NamedEntities = new(LoadNamedEntities);
 
     private bool TryEntity(ref int index)
     {
@@ -204,8 +204,11 @@ internal sealed partial class InternalParser
     {
         var count = 0;
         foreach (var candidate in value)
+        {
             if (candidate == character)
                 count++;
+        }
+
         return count;
     }
 
@@ -213,8 +216,11 @@ internal sealed partial class InternalParser
     {
         if (value.Length < 3 || value[0] != '&' || value[^1] != ';') return false;
         foreach (var character in value[1..^1])
+        {
             if (!char.IsAsciiLetterOrDigit(character))
                 return false;
+        }
+
         return true;
     }
 
@@ -254,9 +260,11 @@ internal sealed partial class InternalParser
             var digits = entity.AsSpan(hex ? 3 : 2, entity.Length - (hex ? 4 : 3));
             if (int.TryParse(digits, hex ? NumberStyles.HexNumber : NumberStyles.None, CultureInfo.InvariantCulture,
                     out var value))
+            {
                 return value == 0 || value > 0x10ffff || value is >= 0xd800 and <= 0xdfff
                     ? "\ufffd"
                     : char.ConvertFromUtf32(value);
+            }
         }
 
         if (entity[1] != '#' && NamedEntities.Value.TryGetValue(entity, out var decoded))
@@ -272,8 +280,11 @@ internal sealed partial class InternalParser
         using var document = JsonDocument.Parse(stream);
         var entities = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var entry in document.RootElement.EnumerateObject())
+        {
             if (entry.Name.EndsWith(';'))
                 entities.Add(entry.Name, entry.Value.GetProperty("characters").GetString()!);
+        }
+
         return entities;
     }
 }

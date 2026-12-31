@@ -1,6 +1,4 @@
-﻿using Blog.Generator;
-
-namespace Blog.Generator.Tests;
+﻿namespace Blog.Generator.Tests;
 
 public sealed class ContentLoaderTests
 {

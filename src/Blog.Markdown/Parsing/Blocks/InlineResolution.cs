@@ -18,6 +18,7 @@ internal sealed partial class BlockParser
                 if (start >= 0 && end >= start && end <= _source.Length)
                     sourceText = _source.AsSpan(start, end - start).ToString();
             }
+
             sourceText ??= string.Empty;
             var sourceOffset = FindInlineSourceOffset(element, sourceText);
             var inlines = legacyCmarkHtmlComments

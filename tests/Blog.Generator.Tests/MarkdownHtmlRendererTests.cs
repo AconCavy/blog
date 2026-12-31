@@ -1,5 +1,4 @@
-﻿using Blog.Generator;
-using Blog.Markdown;
+﻿using Blog.Markdown;
 
 namespace Blog.Generator.Tests;
 
@@ -40,7 +39,7 @@ public sealed class MarkdownHtmlRendererTests
     public void RenderCanDisableTagFilter()
     {
         var html = _renderer.Render(MarkdownParser.Parse("<script>unsafe()</script>"),
-            new MarkdownHtmlRendererOptions(TagFilter: false));
+            new MarkdownHtmlRendererOptions(false));
 
         Assert.That(html, Does.Contain("<script>unsafe()</script>"));
     }
