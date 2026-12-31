@@ -45,7 +45,8 @@ public sealed class SiteGeneratorTests
         await new SiteGenerator(typeof(Blog.Program).Assembly).GenerateAsync(settings);
 
         var output = settings.OutputPath;
-        Assert.That(File.ReadAllText(System.IO.Path.Combine(output, "index.html")), Does.Contain("Razor Theme"));
+        var index = File.ReadAllText(System.IO.Path.Combine(output, "index.html"));
+        Assert.That(index, Does.Contain("Razor Theme"));
         Assert.That(File.ReadAllText(System.IO.Path.Combine(output, "posts", "razor-theme", "index.html")),
             Does.Contain("<strong>rendering</strong>"));
         Assert.That(File.Exists(System.IO.Path.Combine(output, "tags", "razor", "index.html")), Is.True);

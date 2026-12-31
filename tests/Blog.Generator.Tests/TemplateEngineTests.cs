@@ -52,6 +52,10 @@ public sealed class TemplateEngineTests
                     ["tags"] = Array.Empty<object>()
                 }
             },
+            ["tags"] = new[]
+            {
+                new Dictionary<string, object?> { ["name"] = "sample", ["count"] = 1, ["route"] = "/tags/sample/" }
+            },
             ["pagination"] = new Dictionary<string, object?>
             {
                 ["totalPages"] = 1, ["hasNewer"] = false, ["hasOlder"] = false
@@ -60,7 +64,7 @@ public sealed class TemplateEngineTests
 
         var result = engine.Render("index", model);
 
-        Assert.That(result, Does.Contain("<h1>Home</h1>"));
+        Assert.That(result, Does.Contain("<h1 id=\"home-title\">Home</h1>"));
         Assert.That(result, Does.Contain("First Post"));
         Assert.That(result, Does.Contain("<p>First excerpt</p>"));
     }
