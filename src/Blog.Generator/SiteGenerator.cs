@@ -1,6 +1,8 @@
 ﻿using System.Globalization;
+using System.Net;
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Blog.Generator.Templating;
 using Blog.Markdown;
@@ -67,7 +69,8 @@ public sealed class SiteGenerator
         {
             var postModel = ToPostModel(post, settings, culture);
             var content = await RenderTemplatePage(templateEngine, settings, "post", post.Title, post.Route,
-                new Dictionary<string, object?> { ["post"] = postModel, ["tags"] = tags.Select(ToTagModel).ToArray() });
+                new Dictionary<string, object?> { ["post"] = postModel, ["tags"] = tags.Select(ToTagModel).ToArray() },
+                description: CreatePostDescription(post, settings.Description));
             await WriteTemplateRouteAsync(outputDirectory, post.Route, content, cancellationToken);
             await WriteTemplateTextAsync(outputDirectory, $"posts/{post.Slug}.html", content, cancellationToken);
             siteRoutes.Add((post.Route, post.Updated ?? post.Published));
@@ -181,6 +184,17 @@ public sealed class SiteGenerator
         return url;
     }
 
+    private static string CreatePostDescription(SitePost post, string fallback)
+    {
+        var source = string.IsNullOrWhiteSpace(post.LeadHtml) ? post.ExcerptHtml : post.LeadHtml;
+        var text = WebUtility.HtmlDecode(Regex.Replace(source, "<[^>]*>", " "));
+        text = Regex.Replace(text, @"\s+", " ").Trim();
+        return text.Length == 0 ? fallback : text;
+    }
+
+    private static string ToAbsoluteUrl(string baseUrl, string route) =>
+        new Uri(new Uri(baseUrl.TrimEnd('/') + "/", UriKind.Absolute), route.TrimStart('/')).AbsoluteUri;
+
     private static IReadOnlyList<SiteTag> BuildTemplateTags(IEnumerable<SitePost> posts) => posts
         .SelectMany(post => post.Tags)
         .GroupBy(tag => tag.Trim(), StringComparer.OrdinalIgnoreCase)
@@ -244,13 +258,19 @@ public sealed class SiteGenerator
         string route,
         IReadOnlyDictionary<string, object?> data,
         int pageNumber = 1,
-        int totalPages = 1)
+        int totalPages = 1,
+        string? description = null)
     {
         var page = new Dictionary<string, object?>(StringComparer.OrdinalIgnoreCase)
         {
             ["title"] = title,
             ["pageTitle"] = $"{settings.SiteTitle} - {title}",
             ["route"] = route,
+            ["canonicalUrl"] = ToAbsoluteUrl(settings.BaseUrl, route),
+            ["socialImageUrl"] = ToAbsoluteUrl(settings.BaseUrl, "/assets/images/icon.webp"),
+            ["description"] = description ?? settings.Description,
+            ["ogType"] = templateName == "post" ? "article" : "website",
+            ["isArticle"] = templateName == "post",
             ["kind"] = templateName,
             ["pageNumber"] = pageNumber,
             ["totalPages"] = totalPages
