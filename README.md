@@ -27,6 +27,8 @@ MarkdownからHTMLを生成する静的サイトジェネレーターです。`B
 
 HTMLは`src/Blog/theme/templates`のRazorテンプレート（`.cshtml`）で構成します。ページテンプレートは`index.cshtml`、`post.cshtml`、`posts.cshtml`、`tags.cshtml`、`tag.cshtml`で、共通レイアウトと部品は`_layout.cshtml`や`_post-preview.cshtml`などの部分テンプレートです。CSSや画像などの静的ファイルは`src/Blog/theme/input`から出力先へコピーします。
 
+本文とUIにはGen Interface JP Variable、コードにはUDEV Gothic 35NFをセルフホストしています。フォント資産とSIL Open Font Licenseは`src/Blog/theme/input/assets/fonts`以下にあり、テーマ資産としてサイトへコピーされます。それぞれの出典と固定バージョンは各フォントディレクトリの`NOTICE.md`を参照してください。
+
 Generatorの全設定項目と既定値、CLIオプション、記事Front Matter、テンプレートモデルについては[`src/Blog.Generator/README.md`](src/Blog.Generator/README.md)を参照してください。
 
 テンプレートはRazor SDKによってビルド時にコンパイルされます。プレビュー用スクリプトは`dotnet watch`を使い、Razor変更をHot Reloadした後に生成済みサイトを再生成します。通常の式出力はHTMLエスケープされ、Markdownから生成したHTMLなどを出力するときは`Html.Raw`を使います。RazorテンプレートはC#コードとして実行されるため、信頼できるコードだけを配置してください。設定項目とモデルの詳細は[`src/Blog.Generator/README.md`](src/Blog.Generator/README.md)を参照してください。
