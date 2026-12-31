@@ -1,0 +1,10 @@
+@model dynamic
+@await Html.PartialAsync("_head", (object)Model)
+<h1 id="home-title">@Model.page.title</h1>
+@foreach (var post in Model.posts)
+{
+    <article>
+        <a href="@post.route">@post.title</a>
+        @Html.Raw(post.excerptHtml)
+    </article>
+}

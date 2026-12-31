@@ -7,13 +7,22 @@ public sealed class TemplateEngineTests
     [Test]
     public void RenderUsesCompiledRazorViewsWithEncodingAndExplicitRawHtml()
     {
-        using var engine = new TemplateEngine(typeof(Blog.Program).Assembly);
+        using var engine = new TemplateEngine(typeof(TemplateEngineTests).Assembly);
         var model = new Dictionary<string, object?>
         {
+            ["page"] = new Dictionary<string, object?>
+            {
+                ["description"] = "Test description",
+                ["canonicalUrl"] = "https://example.test/posts/test/",
+                ["socialImageUrl"] = "https://example.test/image.png",
+                ["ogType"] = "article",
+                ["isArticle"] = true
+            },
             ["post"] = new Dictionary<string, object?>
             {
                 ["title"] = "<title>",
                 ["published"] = "2026-01-02",
+                ["updated"] = null,
                 ["publishedDisplay"] = "January 2, 2026",
                 ["hasTags"] = true,
                 ["tags"] = new[]
@@ -34,10 +43,18 @@ public sealed class TemplateEngineTests
     [Test]
     public void RenderSupportsCompiledRazorLoopsConditionsNestedModelsAndPartials()
     {
-        using var engine = new TemplateEngine(typeof(Blog.Program).Assembly);
+        using var engine = new TemplateEngine(typeof(TemplateEngineTests).Assembly);
         var model = new Dictionary<string, object?>
         {
-            ["page"] = new Dictionary<string, object?> { ["title"] = "Home" },
+            ["page"] = new Dictionary<string, object?>
+            {
+                ["title"] = "Home",
+                ["description"] = "Test description",
+                ["canonicalUrl"] = "https://example.test/",
+                ["socialImageUrl"] = "https://example.test/image.png",
+                ["ogType"] = "website",
+                ["isArticle"] = false
+            },
             ["posts"] = new[]
             {
                 new Dictionary<string, object?>
@@ -72,7 +89,7 @@ public sealed class TemplateEngineTests
     [Test]
     public void RenderReportsMissingCompiledViewsAndRejectsPathsOutsideTemplateDirectory()
     {
-        using var engine = new TemplateEngine(typeof(Blog.Program).Assembly);
+        using var engine = new TemplateEngine(typeof(TemplateEngineTests).Assembly);
 
         Assert.Throws<FileNotFoundException>(() => engine.Render("missing", new Dictionary<string, object?>()));
         Assert.Throws<InvalidOperationException>(() => engine.Render("../outside", new Dictionary<string, object?>()));

@@ -25,7 +25,7 @@ public sealed class GeneratorCommand
     {
         try
         {
-            var rootDirectory = FindProjectRoot();
+            var rootDirectory = FindProjectRoot(_defaultSettingsPath);
             var commandIndex = args.Count > 0 && args[0] == "--" ? 1 : 0;
             var command = commandIndex < args.Count ? args[commandIndex].ToLowerInvariant() : "build";
             var options = ParseOptions(args.Skip(commandIndex + 1).ToArray(), rootDirectory, _defaultSettingsPath);
@@ -33,7 +33,7 @@ public sealed class GeneratorCommand
             if (command is not ("build" or "preview"))
             {
                 _error.WriteLine(
-                    "Usage: Blog [build|preview] [--settings <file>] [--output <directory>] [--port <port>]");
+                    "Usage: <app> [build|preview] [--settings <file>] [--output <directory>] [--port <port>]");
                 return 1;
             }
 
@@ -107,19 +107,19 @@ public sealed class GeneratorCommand
         return new CommandOptions(settingsPath, outputDirectory, port);
     }
 
-    private static string FindProjectRoot()
+    private static string FindProjectRoot(string defaultSettingsPath)
     {
         foreach (var startDirectory in new[] { Environment.CurrentDirectory, AppContext.BaseDirectory })
         {
             var current = new DirectoryInfo(startDirectory);
             while (current is not null)
             {
-                if (File.Exists(Path.Combine(current.FullName, "Blog.sln"))) return current.FullName;
+                if (current.EnumerateFiles("*.sln").Any()) return current.FullName;
                 current = current.Parent;
             }
         }
 
-        throw new DirectoryNotFoundException("Could not find Blog.sln from the current directory.");
+        return Path.GetDirectoryName(defaultSettingsPath) ?? Environment.CurrentDirectory;
     }
 
     private sealed record CommandOptions(string SettingsPath, string? OutputPath, int? Port);

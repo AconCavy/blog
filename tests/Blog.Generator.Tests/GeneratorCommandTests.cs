@@ -22,7 +22,7 @@ public sealed class GeneratorCommandTests
         var outputPath = System.IO.Path.Combine(directory.Path, "command-output");
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var command = new GeneratorCommand(typeof(Blog.Program).Assembly,
+        var command = new GeneratorCommand(typeof(GeneratorCommandTests).Assembly,
             System.IO.Path.Combine(directory.Path, "settings.json"), output, error);
 
         var result = await command.RunAsync([
@@ -52,7 +52,7 @@ public sealed class GeneratorCommandTests
         directory.WriteFile("input/posts/default-settings.md",
             "---\nTitle: Default Settings\nPublished: 2026-01-02\n---\nGenerated using the supplied default.");
         var outputPath = System.IO.Path.Combine(directory.Path, "command-output");
-        var command = new GeneratorCommand(typeof(Blog.Program).Assembly,
+        var command = new GeneratorCommand(typeof(GeneratorCommandTests).Assembly,
             System.IO.Path.Combine(directory.Path, "settings.json"), TextWriter.Null, TextWriter.Null);
 
         var result = await command.RunAsync(["build", "--output", outputPath]);
@@ -67,7 +67,7 @@ public sealed class GeneratorCommandTests
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var command = new GeneratorCommand(typeof(Blog.Program).Assembly,
+        var command = new GeneratorCommand(typeof(GeneratorCommandTests).Assembly,
             System.IO.Path.Combine(AppContext.BaseDirectory, "settings.json"), output, error);
 
         var result = await command.RunAsync(["build", "--port", "0"]);
